@@ -33,6 +33,7 @@
 {{- if eq .Lang.Code "zh"}}
 {{- /* 中文页用小米官方网页字体服务的 MiSans：按字切片，只下载页面上用到的字。
      字体由小米托管，不自己裁剪或分发（MiSans 许可协议第 2 条）；页脚按协议注明了用的是 MiSans。 */}}
+<link rel="preconnect" href="https://cdn-font.hyperos.mi.com">
 <link rel="preconnect" href="https://cdn-file.hyperos.mi.com" crossorigin>
 <link rel="stylesheet" href="https://cdn-font.hyperos.mi.com/font/css?family=MiSans_VF:VF:Chinese_Simplify,Latin&amp;display=swap">
 {{- end}}
