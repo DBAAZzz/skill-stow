@@ -7,6 +7,7 @@ import (
 	"github.com/egoist/mygo/ui"
 
 	"skillmanager/internal/library"
+	"skillmanager/locales"
 )
 
 func TestSettingsLayoutUsesLeftSidebarAndRightContent(t *testing.T) {
@@ -113,8 +114,8 @@ func TestSettingsLayoutScrollsProjectsAndClearsNonMacTitleBar(t *testing.T) {
 	st.SetTitleBar(ui.TitleBar{})
 	st.Frame()
 	st.Scroll(480, 300, 0, 280)
-	if err := st.Click("还有 20 个…"); err != nil {
-		t.Fatalf("滚动后应能点击底部的「还有 20 个…」：%v", err)
+	if err := st.Click(moreDirs()); err != nil {
+		t.Fatalf("滚动后应能点击底部的「还有 N 个…」：%v", err)
 	}
 	if !st.HasText(".agent/skills/") {
 		t.Fatal("展开后应显示全部目录")
@@ -505,4 +506,9 @@ func TestSettingsRescanRespectsNewerWatchAndDefersDuringInteractions(t *testing.
 			t.Fatal("带 reloadUsage 的监听结果落地后，同批次的下一轮监听结果应照常应用")
 		}
 	})
+}
+
+// moreDirs 是设置页项目目录折叠后那个「还有 N 个…」按钮的文字，随目录表变。
+func moreDirs() string {
+	return locales.CommonMoreItems(len(library.ProjectSkillDirs()) - shownDirs)
 }

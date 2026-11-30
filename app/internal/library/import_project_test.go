@@ -20,7 +20,8 @@ func TestProjectTargetDirsTable(t *testing.T) {
 		{"claude and cursor", []string{"claude-code", "cursor"}, []string{".claude/skills"}},
 		{"codex and kiro", []string{"codex", "kiro"}, []string{".agents/skills", ".kiro/skills"}},
 		{"cursor only prefers shared", []string{"cursor"}, []string{".agents/skills"}},
-		{"windsurf and kiro follow catalog order", []string{"kiro", "windsurf"}, []string{".windsurf/skills", ".kiro/skills"}},
+		{"kiro and trae follow catalog order", []string{"trae", "kiro"}, []string{".kiro/skills", ".trae/skills"}},
+		{"windsurf reads the shared folder", []string{"windsurf", "kiro"}, []string{".agents/skills", ".kiro/skills"}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
