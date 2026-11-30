@@ -69,6 +69,38 @@ func runApply(args []string) error {
 	return os.WriteFile(changelogPath, []byte(updated), 0o644)
 }
 
+// runCheck 检查 CHANGELOG 里 "## <版本>" 一节能不能直接作为应用内更新说明发出去，
+// 规则与 apply 收模型输出时相同。Claude 没改写成功时这一节是 commit 原文，会在这里被拦下，
+// 合并发版 PR、打标签和构建前都要跑。
+func runCheck(args []string) error {
+	fs := flag.NewFlagSet("check", flag.ContinueOnError)
+	var version, changelogPath string
+	fs.StringVar(&version, "version", "", "release version whose section is checked (required)")
+	fs.StringVar(&changelogPath, "changelog", "CHANGELOG.md", "path to app/CHANGELOG.md")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 0 {
+		return fmt.Errorf("unexpected arguments: %v", fs.Args())
+	}
+	v, err := parseSemver(version)
+	if err != nil {
+		return err
+	}
+	b, err := os.ReadFile(changelogPath)
+	if err != nil {
+		return fmt.Errorf("read %s: %w", changelogPath, err)
+	}
+	section, err := extractChangelogSection(string(b), v.String())
+	if err != nil {
+		return fmt.Errorf("%s: %w", changelogPath, err)
+	}
+	if err := lintReleaseNotes(section); err != nil {
+		return fmt.Errorf("%s (## %s) is not ready to ship, rewrite it for users first: %w", changelogPath, v, err)
+	}
+	return nil
+}
+
 // extractTaggedNotes 取最后一对 <release-notes> 标签之间的内容。
 func extractTaggedNotes(output string) (string, error) {
 	end := strings.LastIndex(output, notesCloseTag)

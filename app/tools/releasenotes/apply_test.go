@@ -133,6 +133,37 @@ func TestApplyReportsEveryRejectedItemAtOnce(t *testing.T) {
 	}
 }
 
+func TestCheckRejectsAReleaseStillWrittenAsCommitHeaders(t *testing.T) {
+	changelog := filepath.Join(t.TempDir(), "CHANGELOG.md")
+	writeFile(t, changelog, changelogWithDraft)
+
+	err := runCheck([]string{"-version", "0.6.0", "-changelog", changelog})
+	if err == nil || !strings.Contains(err.Error(), "raw commit header") {
+		t.Fatalf("expected the commit-header draft to be rejected, got %v", err)
+	}
+}
+
+func TestCheckAcceptsARewrittenRelease(t *testing.T) {
+	changelog := filepath.Join(t.TempDir(), "CHANGELOG.md")
+	writeFile(t, changelog, strings.Replace(changelogWithDraft,
+		"中文\n\n1. feat(browse): uninstall Codex plugins from the app\n\nEnglish\n\n1. feat(browse): uninstall Codex plugins from the app",
+		goodNotes, 1))
+
+	if err := runCheck([]string{"-version", "0.6.0", "-changelog", changelog}); err != nil {
+		t.Fatalf("runCheck() rejected rewritten notes: %v", err)
+	}
+}
+
+func TestCheckFailsWhenVersionSectionIsMissing(t *testing.T) {
+	changelog := filepath.Join(t.TempDir(), "CHANGELOG.md")
+	writeFile(t, changelog, changelogWithDraft)
+
+	err := runCheck([]string{"-version", "0.7.0", "-changelog", changelog})
+	if err == nil || !strings.Contains(err.Error(), "## 0.7.0") {
+		t.Fatalf("expected missing section error, got %v", err)
+	}
+}
+
 func writeFile(t *testing.T, path, content string) {
 	t.Helper()
 	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {

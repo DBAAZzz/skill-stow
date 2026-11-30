@@ -75,6 +75,9 @@ jobs:
           VERSION: ${{ steps.plan.outputs.next_version }}
           TAG: ${{ steps.plan.outputs.tag }}
         run: |
+          # CHANGELOG 这一节就是应用内更新说明，还是 commit 原文时不打标签，免得照原样构建出去。
+          go run ./tools/releasenotes check -version "$VERSION" -changelog CHANGELOG.md
+
           slug="$(jq -r .slug mygo.json)"
           go run ./tools/releasenotes render \
             -version "$VERSION" \
@@ -138,7 +141,8 @@ jobs:
             -pr-body-out "$RUNNER_TEMP/pr-body.md"
 
       # 让 Claude 把 commit 原文草稿改写成用户看得懂的更新说明。
-      # 没配 token、调用失败或输出没通过 releasenotes apply 的格式检查时，保留 commit 原文草稿，发版不受影响。
+      # 没配 token、调用失败或输出没通过 releasenotes apply 的格式检查时，保留 commit 原文草稿并在 PR 里标明；
+      # 这样的草稿过不了 releasenotes check，要人工改写后才能合并、打标签和构建。
       - name: Polish release notes with Claude
         id: polish
         if: steps.plan.outputs.action == 'pr' && steps.pr.outputs.manual == 'false'
@@ -249,7 +253,8 @@ jobs:
             if [ "$POLISH_STATUS" = "polished" ]; then
               echo "\`app/CHANGELOG.md\` 里 \`## $NEXT_VERSION\` 的中英文说明由 Claude 根据上面的提交和代码改写，已通过格式检查。合并前通读一遍，措辞不对就直接在本 PR 里改。"
             else
-              echo "Claude 没有改写更新说明，\`## $NEXT_VERSION\` 现在是 commit 原文，合并前需要手动润色。"
+              echo "> [!WARNING]"
+              echo "> Claude 没有改写更新说明，\`## $NEXT_VERSION\` 现在是 commit 原文，**不能直接合并**：CI 的 release notes 检查会失败，合并后也不会打标签和构建。在本 PR 里把这一节改写成面向用户的说明再合并。"
               echo
               echo "原因："
               echo

@@ -23,3 +23,7 @@ jobs:
           cache-dependency-path: app/go.sum
       - run: go vet ./...
       - run: go test ./...
+      # 发版 PR 里 CHANGELOG 的这一节会原样进更新窗口，还是 commit 原文时不让它显示为可合并。
+      - name: Check release notes
+        if: github.head_ref == 'release/prepare'
+        run: go run ./tools/releasenotes check -version "$(jq -r .version mygo.json)" -changelog CHANGELOG.md

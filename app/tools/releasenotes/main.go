@@ -35,6 +35,8 @@ func main() {
 		err = runBump(os.Args[2:])
 	case "apply":
 		err = runApply(os.Args[2:])
+	case "check":
+		err = runCheck(os.Args[2:])
 	default:
 		usage()
 		os.Exit(2)
@@ -46,7 +48,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: releasenotes <render|verify|plan|bump|apply> [flags]")
+	fmt.Fprintln(os.Stderr, "usage: releasenotes <render|verify|plan|bump|apply|check> [flags]")
 }
 
 type renderOptions struct {
