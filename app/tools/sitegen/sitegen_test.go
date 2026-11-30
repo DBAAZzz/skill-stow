@@ -332,6 +332,7 @@ func TestAgentDataMustBackItsToggleClaimWithASource(t *testing.T) {
 		info agentInfo
 	}{
 		"the app toggles it, so the agent supports it": {"claude-code", agentInfo{Verified: "2026-11-30", Sources: official, Toggle: toggleNo}},
+		"the app's SelfToggle must agree":              {"cursor", agentInfo{Verified: "2026-11-30", Sources: official, Toggle: toggleYes, Disable: how}},
 		"supported needs the way to do it":             {"pi", agentInfo{Verified: "2026-11-30", Sources: official, Toggle: toggleYes}},
 		"a claim needs an official source":             {"cursor", agentInfo{Verified: "2026-11-30", Sources: community, Toggle: toggleNo}},
 		"text needs both languages":                    {"pi", agentInfo{Verified: "2026-11-30", Sources: official, Toggle: toggleYes, Disable: text{"en": "Run a command."}}},

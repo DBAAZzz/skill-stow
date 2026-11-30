@@ -229,14 +229,22 @@ func (a *app) agentToggle(c *ui.Context, s *library.Skill, ag library.Agent, fir
 			label = st.Kind.Label()
 			color = colDanger
 		case library.StateUnsupported:
-			if !added {
+			switch {
+			case added:
+			case ag.SelfToggle:
+				label = locales.AgentStateSetInAgent()
+			default:
 				label = st.Kind.Label()
 			}
 		}
 		// 状态词靠右，和开关的距离每行一样
 		word := ui.Text(c, label).MinWidth(52).Shrink(0).TextAlign(ui.End).FontSize(12).TextColor(color).SingleLine()
 		if st.Kind == library.StateUnsupported && !added {
-			word.Tooltip(locales.InspectorAlwaysOnTip(ag.DisplayName()))
+			if ag.SelfToggle {
+				word.Tooltip(locales.InspectorSetInAgentTip(ag.DisplayName()))
+			} else {
+				word.Tooltip(locales.InspectorAlwaysOnTip(ag.DisplayName()))
+			}
 		}
 		if removable {
 			if linkButton(c, locales.ActionRemove()).Width(30).Justify(ui.End).Shrink(0).Tooltip(locales.InspectorRemoveLinkTip(ag.DisplayName())).Clicked() {

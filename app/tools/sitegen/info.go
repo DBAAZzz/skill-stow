@@ -107,9 +107,12 @@ func (i *agentInfo) check(id string) error {
 	if !slices.Contains([]string{toggleYes, toggleNo, toggleUnknown}, i.Toggle) {
 		return fmt.Errorf("toggle %q must be yes, no or unknown", i.Toggle)
 	}
-	// 应用能写它的开关配置，说明它自己支持
+	// 应用能写它的开关配置，说明它自己支持；应用界面靠 SelfToggle 提示去 Agent 里改，两边要一致
 	if library.NativeToggleSupported(id) && i.Toggle != toggleYes {
 		return fmt.Errorf("Skill Stow toggles %s natively, so toggle must be yes", id)
+	}
+	if a, _ := catalogAgent(id); a.SelfToggle != (i.Toggle == toggleYes && !library.NativeToggleSupported(id)) {
+		return fmt.Errorf("toggle is %q but library.Catalog has SelfToggle %v for %s; keep them in step", i.Toggle, a.SelfToggle, id)
 	}
 	if i.Toggle == toggleYes && i.Disable == nil {
 		return fmt.Errorf("toggle is yes, so disable must say how")
@@ -129,6 +132,14 @@ func (i *agentInfo) check(id string) error {
 		}
 	}
 	return nil
+}
+
+func catalogAgent(id string) (library.Agent, bool) {
+	i := slices.IndexFunc(library.Catalog, func(a library.Agent) bool { return a.ID == id })
+	if i < 0 {
+		return library.Agent{}, false
+	}
+	return library.Catalog[i], true
 }
 
 // in 取这段文字在页面语言里的版本；资料里的 HTML 是仓库里写的，原样输出。
