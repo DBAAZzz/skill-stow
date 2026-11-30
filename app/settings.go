@@ -289,7 +289,7 @@ func (a *app) generalTab(c *ui.Context) {
 			ui.Row(c).Gap(14).Role(ui.RoleRadioGroup).Label(locales.SettingsTheme()).Children(func() {
 				a.themeTile(c, themeLight, locales.SettingsThemeLight())
 				a.themeTile(c, themeDark, locales.SettingsThemeDark())
-				a.themeTile(c, themeAuto, locales.SettingsLanguageSystem())
+				a.themeTile(c, themeAuto, locales.SettingsThemeSystem())
 			})
 		})
 		setRow(c).Children(func() {

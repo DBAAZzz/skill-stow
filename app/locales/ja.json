@@ -693,6 +693,7 @@
   "settingsTheme": "テーマ",
   "settingsThemeLight": "ライト",
   "settingsThemeDark": "ダーク",
+  "settingsThemeSystem": "システムに従う",
   "settingsInstalledAgents": "この Mac に {count} 個のエージェントがインストールされています",
   "settingsShowInInterface": "画面に表示",
   "settingsHiddenAgentNote": "無効にしたエージェントはボードと詳細パネルで非表示になります。ローカルファイルは変更されません。",

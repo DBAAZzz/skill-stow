@@ -694,6 +694,7 @@
   "settingsTheme": "Theme",
   "settingsThemeLight": "Light",
   "settingsThemeDark": "Dark",
+  "settingsThemeSystem": "System Default",
   "settingsInstalledAgents": "{count, plural, one {# Agent installed on this Mac} other {# Agents installed on this Mac}}",
   "settingsShowInInterface": "Show in the Interface",
   "settingsHiddenAgentNote": "Disabled Agents are hidden from the board and inspector. Their local files remain unchanged.",
