@@ -4,7 +4,9 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
+	"time"
 
 	"github.com/egoist/mygo/ui"
 
@@ -155,6 +157,29 @@ func TestUsageSnapshots(t *testing.T) {
 		tt.Frame()
 		tt.Advance(paneDuration)
 		writePNG(t, filepath.Join(dir, name+".png"), tt)
+	}
+}
+
+func TestUserWithASingleRecordedCallSeesUnitsThatAgreeWithTheNumbers(t *testing.T) {
+	// Given 界面是英文，今天 Claude Code 只调用过一次 test-first
+	a, tt := newUsageTester(t)
+	useLocale(t, tt, "en")
+	now := time.Now()
+	a.lib.SetUsage(&library.UsageLog{Since: now.AddDate(0, 0, -30), Sessions: 1,
+		Events: []library.UsageEvent{{Agent: "claude-code", Name: "test-first", At: now}}})
+
+	// When 打开使用情况页
+	must(t, tt.Click("Usage"))
+
+	// Then 总数、最多的一天是 1 call，有调用的天数是 1 day，日均 0.0 仍是 calls
+	texts := tt.Texts()
+	for _, want := range []string{"call", "day", "calls"} {
+		if !slices.Contains(texts, want) {
+			t.Errorf("单位应跟着数走，缺「%s」：%q", want, texts)
+		}
+	}
+	if slices.Contains(texts, "days") {
+		t.Errorf("只有一天有调用，不该写 days：%q", texts)
 	}
 }
 
