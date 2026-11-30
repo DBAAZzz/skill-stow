@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"skillmanager/locales"
 )
 
 func nativeHome(t *testing.T) (string, func(string) string) {
@@ -411,5 +413,25 @@ func TestGeminiRestrictionInKnownProjectWithoutLocalSkills(t *testing.T) {
 	l := Scan(home)
 	if len(l.Get("demo").State("gemini").Projects) != 1 {
 		t.Fatal("missed known project without local skills")
+	}
+}
+
+// 卡片角标、看板菜单和详情栏都用同一个状态词：自己能停用的 Agent 请人去 Agent 里设置，
+// 其余改不了的才说一直开着。
+func TestStateLabelSendsAgentsWithTheirOwnToggleToTheirSettings(t *testing.T) {
+	for _, c := range []struct {
+		id   string
+		kind StateKind
+		want string
+	}{
+		{"pi", StateUnsupported, locales.AgentStateSetInAgent()},
+		{"cline", StateUnsupported, locales.AgentStateSetInAgent()},
+		{"cursor", StateUnsupported, locales.AgentStateAlwaysOn()},
+		{"dir:/opt/agent/skills", StateUnsupported, locales.AgentStateAlwaysOn()},
+		{"pi", StateEnabled, locales.AgentStateEnabled()},
+	} {
+		if got := StateLabel(c.id, c.kind); got != c.want {
+			t.Errorf("StateLabel(%s, %s) = %q, want %q", c.id, c.kind, got, c.want)
+		}
 	}
 }

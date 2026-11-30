@@ -130,7 +130,7 @@ func tipAction(c *ui.Context, label string) ui.Element {
 }
 func stateBadge(c *ui.Context, s *library.Skill, id string, size float32) {
 	st := s.State(id)
-	wrap := ui.Box(c).Size(size, size).Shrink(0).Tooltip(locales.AgentStateLine(library.AgentName(id), st.Kind.Label()))
+	wrap := ui.Box(c).Size(size, size).Shrink(0).Tooltip(locales.AgentStateLine(library.AgentName(id), library.StateLabel(id, st.Kind)))
 	if st.Kind == library.StateUnknown {
 		wrap.Border(1, colTextMuted).BorderStyle(ui.BorderDashed).Radius(4).Padding(2).Size(size+4, size+4)
 	}
@@ -185,7 +185,7 @@ func (a *app) nativeBoardCard(c *ui.Context, s *library.Skill, id string) {
 						continue
 					}
 					os := s.State(other)
-					fm.action(locales.AgentStateLine(library.AgentName(other), os.Kind.Label()), withDisabled(true))
+					fm.action(locales.AgentStateLine(library.AgentName(other), library.StateLabel(other, os.Kind)), withDisabled(true))
 				}
 			})
 		})

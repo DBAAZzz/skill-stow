@@ -229,12 +229,8 @@ func (a *app) agentToggle(c *ui.Context, s *library.Skill, ag library.Agent, fir
 			label = st.Kind.Label()
 			color = colDanger
 		case library.StateUnsupported:
-			switch {
-			case added:
-			case ag.SelfToggle:
-				label = locales.AgentStateSetInAgent()
-			default:
-				label = st.Kind.Label()
+			if !added {
+				label = library.StateLabel(ag.ID, st.Kind)
 			}
 		}
 		// 状态词靠右，和开关的距离每行一样
@@ -373,7 +369,7 @@ func (a *app) projectSkillPane(c *ui.Context, s *library.Skill) {
 						if st.Kind == library.StateUnknown {
 							color = colDanger
 						}
-						ui.Text(c, st.Kind.Label()).FontSize(12).TextColor(color).SingleLine().Shrink(0)
+						ui.Text(c, library.StateLabel(r.Agent, st.Kind)).FontSize(12).TextColor(color).SingleLine().Shrink(0)
 					}
 				})
 			}
