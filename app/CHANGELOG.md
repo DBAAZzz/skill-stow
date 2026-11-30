@@ -2,6 +2,24 @@
 
 每个版本一节，标题是 `## <版本>`。这一节就是应用内更新窗口里的「更新说明」，先写中文、再写英文。用编号列表，不用 `-`：更新窗口会把无序列表画成圆点。
 
+## 0.7.2
+
+中文
+
+1. fix(library): stop counting folders only some installs read
+2. fix(import): put a project skill for Cline or Continue alone in its own folder
+3. fix(browse): say Set in Agent on card badges and board menus too
+4. fix(inspector): send agents with their own skill switch to their settings
+5. fix(library): read the skill folders each agent's docs list
+
+English
+
+1. fix(library): stop counting folders only some installs read
+2. fix(import): put a project skill for Cline or Continue alone in its own folder
+3. fix(browse): say Set in Agent on card badges and board menus too
+4. fix(inspector): send agents with their own skill switch to their settings
+5. fix(library): read the skill folders each agent's docs list
+
 ## 0.7.1
 
 中文
