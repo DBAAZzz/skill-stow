@@ -1,0 +1,23 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://moonshotai.github.io/kimi-code/en/customization/skills",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "disable": {
+    "en": "The closest option is <code>disableModelInvocation: true</code>, which blocks automatic use while you can still invoke the skill yourself. Built-in product skills can be turned off as a group with <code>builtin_product_skills</code>.",
+    "zh": "最接近的办法是 <code>disableModelInvocation: true</code>：模型不会自动调用，但仍可手动调用。内置产品 Skill 可以通过 <code>builtin_product_skills</code> 整组关闭。"
+  },
+  "precedence": {
+    "en": "More specific scopes win: project, then user, then extra folders, then built-in skills.",
+    "zh": "范围越具体优先级越高：项目、用户、额外目录、内置依次降低。"
+  },
+  "reload": {
+    "en": "Changes in any skill folder reload the catalog automatically.",
+    "zh": "任一 Skill 目录发生变化，列表都会自动重新加载。"
+  }
+}

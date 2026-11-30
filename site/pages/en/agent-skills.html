@@ -53,7 +53,7 @@ Run scripts/extract.py with the file path...</code></pre>
       <thead><tr><th>Agent</th><th>Global folders</th><th>Project folders</th></tr></thead>
       <tbody>
       {{- range $i, $a := .Agents}}{{if lt $i 8}}
-      <tr><th scope="row"><a href="{{link "/agents/"}}{{$a.ID}}/">{{$a.Name}}</a></th><td>{{range $a.Global}}<code>{{home .Path}}</code> {{end}}</td><td>{{range $a.Project}}<code>{{.Path}}</code> {{end}}</td></tr>
+      <tr><th scope="row"><a href="{{href $a}}">{{$a.Name}}</a></th><td>{{range $a.Global}}<code>{{home .Path}}</code> {{end}}</td><td>{{range $a.Project}}<code>{{.Path}}</code> {{end}}</td></tr>
       {{- end}}{{end}}
       </tbody>
     </table>
@@ -70,14 +70,15 @@ Run scripts/extract.py with the file path...</code></pre>
     <p>Newly installed skills are typically loaded on the next session. If an agent is already running, open a new session or restart it.</p>
 
     <h2 id="disable">Disabling a skill</h2>
-    <p>Directories control visibility. Turning a skill off without deleting it requires native configuration support, which currently exists in {{len .Native}} agents:</p>
+    <p>Directories control visibility. Turning a skill off without deleting it needs the agent itself to support it. According to their documentation, {{len .Togglers}} agents do, and each agent's page shows how: {{agentLinks .Togglers}}.</p>
+    <p>Skill Stow writes the setting for you in {{len .Native}} of them:</p>
     {{- range .Native}}
-    <h3><a href="{{link "/agents/"}}{{.ID}}/">{{.Name}}</a></h3>
+    <h3><a href="{{href .}}">{{.Name}}</a></h3>
     <p>Edit <code>{{.Native.File}}</code>.{{if .PathKeyed}} Because the toggle is keyed by the path to <code>SKILL.md</code>, a same-named skill in another directory is unaffected.{{end}}</p>
     <pre><code>{{.Native.Snippet}}</code></pre>
     {{- end}}
-    <p>In all other agents, any skill present in a scanned folder is always on. To disable it for one agent, remove it from that agent's folders. If the skill lives in a shared directory, removing it affects every agent reading that folder; move it out of the shared directory and symlink it only where needed.</p>
-    <p>Skill Stow displays a per-agent toggle for every skill. For the {{len .Native}} agents above, it writes the exact config entry while preserving the rest of the file; for all others, it marks the skill as Always On.</p>
+    <p>In agents without such a setting, any skill present in a scanned folder loads. To disable it for one agent, remove it from that agent's folders. If the skill lives in a shared directory, removing it affects every agent reading that folder; move it out of the shared directory and symlink it only where needed.</p>
+    <p>Skill Stow displays a per-agent toggle for every skill. For the {{len .Native}} agents above, it writes the exact config entry while preserving the rest of the file; for all others, it can't flip the switch and shows the skill as Always On.</p>
 
     <h2 id="security">Pre-install security checks</h2>
     <p>Skills inherit your agent's permissions: their instructions direct agent behavior, and their bundled scripts may execute on your Mac. Before installing a third-party skill, inspect <code>SKILL.md</code> and every accompanying file for:</p>

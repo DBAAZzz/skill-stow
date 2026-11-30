@@ -1,0 +1,30 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "About agent skills",
+      "url": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills",
+      "official": true
+    },
+    {
+      "title": "Adding agent skills for GitHub Copilot CLI",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "In Copilot CLI, run <code>/skills</code>, select the skill and choose Disable, or run <code>copilot skill disable &lt;name&gt;</code> in the terminal. <code>copilot skill enable &lt;name&gt;</code> turns it back on.",
+    "zh": "在 Copilot CLI 中运行 <code>/skills</code>，选中该 Skill 后选择 Disable；也可以在终端运行 <code>copilot skill disable &lt;name&gt;</code>，用 <code>copilot skill enable &lt;name&gt;</code> 重新启用。"
+  },
+  "reload": {
+    "en": "In Copilot CLI, <code>/skills reload</code> picks up a skill added during the session without restarting.",
+    "zh": "在 Copilot CLI 中，<code>/skills reload</code> 可在不重启的情况下加载会话中新增的 Skill。"
+  },
+  "notes": [
+    {
+      "en": "<code>~/.copilot/skills</code> holds your personal skills. Skills work in the Copilot app, Copilot CLI, the cloud agent and code review on GitHub.com, and agent mode in VS Code, Visual Studio and JetBrains IDEs; IDE support depends on the version.",
+      "zh": "<code>~/.copilot/skills</code> 存放个人 Skill。Skill 可用于 Copilot 应用、Copilot CLI、GitHub.com 上的云端 Agent 与代码审查，以及 VS Code、Visual Studio 和 JetBrains IDE 的 Agent 模式；IDE 中是否可用取决于版本。"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Devin Local customizations",
+      "url": "https://docs.devin.ai/desktop/devin-local/customizations",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "notes": [
+    {
+      "en": "Windsurf's Cascade documentation now lives under Devin Local in Devin's docs. Its Customize page has a Skills tab that lists what the agent has loaded.",
+      "zh": "Windsurf Cascade 的文档已并入 Devin 文档站的 Devin Local 部分。Customize 页面中的 Skills 标签会列出 Agent 已加载的 Skill。"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Build skills",
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "Add a <code>[[skills.config]]</code> entry to <code>~/.codex/config.toml</code> with the absolute <code>path</code> of the skill's <code>SKILL.md</code> (or a <code>name</code>) and <code>enabled = false</code>. When several entries match one skill, the last one wins.",
+    "zh": "在 <code>~/.codex/config.toml</code> 中添加 <code>[[skills.config]]</code>，写上该 Skill 的 <code>SKILL.md</code> 绝对路径 <code>path</code>（或 <code>name</code>）并设 <code>enabled = false</code>。多条配置匹配同一个 Skill 时，以最后一条为准。"
+  },
+  "precedence": {
+    "en": "Codex doesn't merge two skills with the same <code>name</code>: both can appear in its skill selectors.",
+    "zh": "Codex 不会合并同名 Skill，两个都可能出现在 Skill 选择列表中。"
+  },
+  "reload": {
+    "en": "Codex detects skill changes automatically. If an update doesn't show up, restart Codex.",
+    "zh": "Codex 会自动发现 Skill 的变化；若改动没有生效，重启 Codex。"
+  },
+  "notes": [
+    {
+      "en": "Bundled system skills can be turned off for a single project with <code>enabled = false</code> under <code>[skills.bundled]</code> in that project's trusted <code>.codex/config.toml</code>, followed by a restart.",
+      "zh": "内置的系统 Skill 可以按项目关闭：在该项目受信任的 <code>.codex/config.toml</code> 中，于 <code>[skills.bundled]</code> 下设 <code>enabled = false</code>，然后重启 Codex。"
+    }
+  ]
+}

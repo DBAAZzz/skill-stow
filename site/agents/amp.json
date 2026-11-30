@@ -1,0 +1,23 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://ampcode.com/docs/customize/skills",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "disable": {
+    "en": "Amp only switches skills off by group: <code>amp.skills.disableClaudeCodeSkills</code> skips the Claude-compatible folders, and <code>amp.skills.disableGlobalAgentsSkills</code> skips <code>~/.config/agents/skills</code> and <code>~/.agents/skills</code>.",
+    "zh": "Amp 只能按来源整组关闭：<code>amp.skills.disableClaudeCodeSkills</code> 跳过与 Claude 兼容的目录，<code>amp.skills.disableGlobalAgentsSkills</code> 跳过 <code>~/.config/agents/skills</code> 和 <code>~/.agents/skills</code>。"
+  },
+  "precedence": {
+    "en": "Amp uses the first skill with a given frontmatter <code>name</code>: personal skills mask workspace skills, and both mask Amp's official skills.",
+    "zh": "Amp 按 frontmatter 中的 <code>name</code> 取第一个找到的 Skill：个人 Skill 会覆盖工作区中的同名 Skill，两者都会覆盖 Amp 官方 Skill。"
+  },
+  "reload": {
+    "en": "The <code>reload_skills</code> tool rescans local folders. Running <code>amp skills list</code> in another shell doesn't reload a session that is already open.",
+    "zh": "<code>reload_skills</code> 工具会重新扫描本地目录；在另一个终端运行 <code>amp skills list</code> 不会刷新已打开的会话。"
+  }
+}

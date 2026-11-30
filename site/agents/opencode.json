@@ -1,0 +1,29 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Agent Skills",
+      "url": "https://opencode.ai/docs/skills",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "Add a permission rule for the skill ID in <code>opencode.json</code> or <code>opencode.jsonc</code>: <code>deny</code> hides the skill from the model and rejects loading it, <code>ask</code> prompts first. Wildcards such as <code>internal-*</code> work, and the last matching rule wins.",
+    "zh": "在 <code>opencode.json</code> 或 <code>opencode.jsonc</code> 中为该 Skill ID 添加权限规则：<code>deny</code> 对模型隐藏并拒绝加载，<code>ask</code> 在加载前询问。支持 <code>internal-*</code> 这样的通配符，多条规则以最后匹配的一条为准。"
+  },
+  "precedence": {
+    "en": "Skills are picked by ID, and explicit <code>skills</code> entries in config rank highest, followed by project <code>.opencode/skills</code>, global <code>~/.config/opencode/skills</code> and then the compatibility folders. Built-in skills rank lowest.",
+    "zh": "按 Skill ID 选择：配置中显式列出的 <code>skills</code> 优先级最高，其次是项目 <code>.opencode/skills</code>、全局 <code>~/.config/opencode/skills</code>，然后是兼容目录，内置 Skill 最低。"
+  },
+  "notes": [
+    {
+      "en": "Project folders are searched from the current directory up to the filesystem root. A skill without a <code>description</code> isn't advertised to the model.",
+      "zh": "项目目录会从当前目录一路向上查找到文件系统根目录。没有 <code>description</code> 的 Skill 不会出现在模型可用的列表中。"
+    },
+    {
+      "en": "Skill Stow writes the <code>permission.skill</code> form shown below and leaves configs that already use the newer <code>permissions</code> array untouched. When both <code>opencode.json</code> and <code>opencode.jsonc</code> exist, it changes neither.",
+      "zh": "Skill Stow 写入的是下方的 <code>permission.skill</code> 写法；已经改用新版 <code>permissions</code> 数组的配置不会被改动。同时存在 <code>opencode.json</code> 和 <code>opencode.jsonc</code> 时，两份都不改。"
+    }
+  ]
+}

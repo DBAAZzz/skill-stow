@@ -7,12 +7,12 @@
 <p class="meta-line"><span>{{t "meta.free"}}</span><span>{{t "meta.macos"}}</span><span>{{t "meta.noTelemetry"}}</span><span>v{{.Version}}</span></p>
 {{end}}
 
-{{/* 全部 Agent 的链接，指向各自的页面。 */}}
+{{/* 一组 Agent 的链接，指向各自的页面。传入 Agent 列表。 */}}
 {{define "agent-chips"}}
 <ul class="chips">
-  {{- range .Agents}}{{if not (and $.Agent (eq .ID $.Agent.ID))}}
-  <li><a href="{{link "/agents/"}}{{.ID}}/">{{.Name}}</a></li>
-  {{- end}}{{end}}
+  {{- range .}}
+  <li><a href="{{href .}}">{{.Name}}</a></li>
+  {{- end}}
 </ul>
 {{end}}
 
@@ -24,10 +24,10 @@
   <tbody>
   {{- range .Agents}}
   <tr>
-    <th scope="row"><a href="{{link "/agents/"}}{{.ID}}/">{{.Name}}</a></th>
+    <th scope="row"><a href="{{href .}}">{{.Name}}</a></th>
     <td>{{range .Global}}<code>{{home .Path}}</code> {{end}}</td>
     <td>{{range .Project}}<code>{{.Path}}</code> {{end}}</td>
-    <td>{{if .Native}}<span class="tag tag-yes">{{t "table.toggleYes"}}</span>{{else}}<span class="tag">{{t "table.toggleNo"}}</span>{{end}}</td>
+    <td>{{if eq .Toggle "yes"}}<span class="tag tag-yes">{{t "table.toggleYes"}}</span>{{else if eq .Toggle "no"}}<span class="tag">{{t "table.toggleNo"}}</span>{{else}}<span class="tag">{{t "table.toggleUnknown"}}</span>{{end}}{{if .Native}} <span class="tag">{{t "table.toggleInApp"}}</span>{{end}}</td>
   </tr>
   {{- end}}
   </tbody>

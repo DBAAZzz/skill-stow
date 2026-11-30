@@ -53,7 +53,7 @@ Run scripts/extract.py with the file path...</code></pre>
       <thead><tr><th>Agent</th><th>全局目录</th><th>项目目录</th></tr></thead>
       <tbody>
       {{- range $i, $a := .Agents}}{{if lt $i 8}}
-      <tr><th scope="row"><a href="{{link "/agents/"}}{{$a.ID}}/">{{$a.Name}}</a></th><td>{{range $a.Global}}<code>{{home .Path}}</code> {{end}}</td><td>{{range $a.Project}}<code>{{.Path}}</code> {{end}}</td></tr>
+      <tr><th scope="row"><a href="{{href $a}}">{{$a.Name}}</a></th><td>{{range $a.Global}}<code>{{home .Path}}</code> {{end}}</td><td>{{range $a.Project}}<code>{{.Path}}</code> {{end}}</td></tr>
       {{- end}}{{end}}
       </tbody>
     </table>
@@ -70,14 +70,15 @@ Run scripts/extract.py with the file path...</code></pre>
     <p>新安装的 Skill 通常会在下一次会话中生效。如果 Agent 正在运行，请新建会话或重启应用。</p>
 
     <h2 id="disable">停用单个 Skill</h2>
-    <p>目录决定 Agent 的可见范围；要在不删除文件的前提下停用单个 Skill，需要 Agent 原生配置支持。目前有 {{len .Native}} 个 Agent 提供该能力：</p>
+    <p>目录决定 Agent 的可见范围；要在不删除文件的前提下停用单个 Skill，需要 Agent 自身支持。根据各自的官方文档，{{len .Togglers}} 个 Agent 提供该能力，具体方法见各 Agent 的页面：{{agentLinks .Togglers}}。</p>
+    <p>其中 {{len .Native}} 个可以由 Skill Stow 直接写入设置：</p>
     {{- range .Native}}
-    <h3><a href="{{link "/agents/"}}{{.ID}}/">{{.Name}}</a></h3>
+    <h3><a href="{{href .}}">{{.Name}}</a></h3>
     <p>编辑 <code>{{.Native.File}}</code>。{{if .PathKeyed}}该开关按 <code>SKILL.md</code> 的完整路径记录，不会影响其他目录中的同名 Skill。{{end}}</p>
     <pre><code>{{.Native.Snippet}}</code></pre>
     {{- end}}
-    <p>其他 Agent 扫描目录中的 Skill 均处于「始终启用」状态。若需阻止某个 Agent 加载特定 Skill，需将其从对应目录移出。如果该 Skill 位于多 Agent 共享目录中，直接移除会影响所有读取方；建议将其移出共享目录，再仅链接至需要的 Agent。</p>
-    <p>Skill Stow 为每个 Skill 提供按 Agent 划分的开关视图。针对上述 {{len .Native}} 个 Agent，应用会直接写入规范的配置项并保留文件其余内容；其余 Agent 则标注为「始终启用」。</p>
+    <p>没有这类设置的 Agent 会加载扫描目录中的全部 Skill。若需阻止某个 Agent 加载特定 Skill，需将其从对应目录移出。如果该 Skill 位于多 Agent 共享目录中，直接移除会影响所有读取方；建议将其移出共享目录，再仅链接至需要的 Agent。</p>
+    <p>Skill Stow 为每个 Skill 提供按 Agent 划分的开关视图。针对上述 {{len .Native}} 个 Agent，应用会直接写入规范的配置项并保留文件其余内容；其余 Agent 应用无法切换，标注为「始终启用」。</p>
 
     <h2 id="security">安装前的安全审查</h2>
     <p>Skill 以当前 Agent 的权限运行：其中的指令会直接影响 Agent 行为，附带的脚本也可能在本机执行。在安装第三方来源的 Skill 前，建议通读 <code>SKILL.md</code> 及同目录下的所有文件，重点排查：</p>

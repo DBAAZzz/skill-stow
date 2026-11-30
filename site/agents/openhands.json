@@ -1,0 +1,29 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills Overview",
+      "url": "https://docs.openhands.dev/overview/skills",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "In Agent Canvas, open Customize &gt; Skills and disable the skill; it is left out of the agent context in new conversations.",
+    "zh": "在 Agent Canvas 中打开 Customize &gt; Skills 停用该 Skill，之后新建的对话不会再载入它。"
+  },
+  "precedence": {
+    "en": "Project skills override user skills, which override public skills. Within one scope <code>.agents/skills</code> beats the legacy <code>.openhands/skills</code>.",
+    "zh": "项目 Skill 覆盖用户 Skill，用户 Skill 覆盖公共 Skill；同一范围内 <code>.agents/skills</code> 优先于旧目录 <code>.openhands/skills</code>。"
+  },
+  "reload": {
+    "en": "Skills aren't hot-reloaded: start a new conversation after changing skill files.",
+    "zh": "Skill 不会热加载，修改后需新建对话。"
+  },
+  "notes": [
+    {
+      "en": "OpenHands now recommends <code>.agents/skills</code> for new skills; <code>.openhands/skills</code> and <code>.openhands/microagents</code> still work.",
+      "zh": "OpenHands 现在推荐把新 Skill 放在 <code>.agents/skills</code>，<code>.openhands/skills</code> 与 <code>.openhands/microagents</code> 仍然可用。"
+    }
+  ]
+}

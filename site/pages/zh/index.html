@@ -27,7 +27,7 @@
   <h2 class="reveal" style="--d:.08s">Claude Code、Codex、Cursor，<br>还有你在用的其他 Agent。</h2>
   <ul class="tiles" aria-label="支持的 Agent">
     {{- range $i, $a := .Agents}}
-    <li style="--i:{{$i}}"><a href="{{link "/agents/"}}{{.ID}}/" data-name="{{.Name}}" aria-label="{{.Name}}">{{.Icon}}</a></li>
+    <li style="--i:{{$i}}"><a href="{{href .}}" data-name="{{.Name}}" aria-label="{{.Name}}">{{.Icon}}</a></li>
     {{- end}}
   </ul>
 </section>
@@ -92,7 +92,7 @@
   <h2 class="reveal">常见问题</h2>
   <div class="reveal" style="--d:.06s">
     <details class="qa"><summary>Skill Stow 是否收费？</summary><div class="a"><p>完全免费。Skill Stow 基于 MIT 协议开源，无需注册账号，也没有付费版本。</p></div></details>
-    <details class="qa"><summary>支持哪些 Agent？</summary><div class="a"><p>支持读取 {{len .Agents}} 个 Agent 的 Skill 目录，包括 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot、OpenCode、Windsurf、Cline、Kiro、Trae、Qwen Code 和通义灵码，也可在「设置 › Agent 管理」中添加自定义目录。按 Skill 独立启停目前支持原生配置允许该操作的 {{len .Native}} 个 Agent：{{range $i, $a := .Native}}{{if $i}}、{{end}}{{$a.Name}}{{end}}。</p></div></details>
+    <details class="qa"><summary>支持哪些 Agent？</summary><div class="a"><p>支持读取 {{len .Agents}} 个 Agent 的 Skill 目录，包括 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot、OpenCode、Windsurf、Cline、Kiro、Trae、Qwen Code 和通义灵码，也可在「设置 › Agent 管理」中添加自定义目录。Skill Stow 目前可以写入 {{len .Native}} 个 Agent 自己的配置来单独启停 Skill：{{range $i, $a := .Native}}{{if $i}}、{{end}}{{$a.Name}}{{end}}。<a href="{{link "/agents/"}}#toggle">查看哪些 Agent 自身支持停用单个 Skill</a>。</p></div></details>
     <details class="qa"><summary>与 <code>npx skills</code> 有什么区别？</summary><div class="a"><p><code>npx skills</code> 负责在命令行中安装 Skill。Skill Stow 则统一呈现所有 Agent 与项目中已安装的 Skill，自动识别由 <code>npx skills</code> 安装的集合，并提供按 Agent 启停、离线安全检查、差异对比更新与目录整理功能。两者可以配合使用。</p></div></details>
     <details class="qa"><summary>会修改我 Mac 上的文件吗？</summary><div class="a"><p>仅在你主动操作时才会写入。启停开关只修改对应 Agent 配置文件中与 Skill 相关的字段；导入、更新、删除与「整理」会变更 Skill 目录，所有被移除的文件默认移至废纸篓。</p></div></details>
     <details class="qa" id="first-launch"><summary>macOS 提示无法打开 Skill Stow，怎么办？</summary><div class="a"><p>应用暂未使用 Apple 开发者 ID 签名，首次打开时 macOS 会要求确认一次。macOS 15 及以上：先打开一次应用，再到「系统设置 › 隐私与安全性」中点击「仍要打开」。macOS 12 至 14：在「应用程序」中按住 Control 点按应用，选择「打开」。之后的更新可在「Skill Stow › 检查应用更新…」中完成，也可以<a href="{{.Repo}}/blob/main/README.zh-CN.md#从源码运行">从源码构建</a>。</p></div></details>

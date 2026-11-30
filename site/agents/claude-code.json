@@ -1,0 +1,29 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Extend Claude with skills",
+      "url": "https://code.claude.com/docs/en/skills",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "Set the skill to <code>\"off\"</code> under <code>skillOverrides</code> in <code>~/.claude/settings.json</code>, or pick it in the <code>/skills</code> menu, which writes the same setting. Plugin skills ignore <code>skillOverrides</code>.",
+    "zh": "在 <code>~/.claude/settings.json</code> 的 <code>skillOverrides</code> 中把该 Skill 设为 <code>\"off\"</code>，或在 <code>/skills</code> 菜单中选择它，菜单写入的是同一项设置。插件中的 Skill 不受 <code>skillOverrides</code> 控制。"
+  },
+  "precedence": {
+    "en": "Enterprise skills win over personal ones, and personal skills win over project ones. Plugin skills are namespaced as <code>/plugin-name:skill-name</code>, so they never clash with the others.",
+    "zh": "企业级 Skill 优先于个人 Skill，个人 Skill 优先于项目 Skill。插件 Skill 以 <code>/插件名:skill-name</code> 命名，不会与其他来源冲突。"
+  },
+  "reload": {
+    "en": "Claude Code watches its skill folders and picks up added, edited or removed skills in the current session. If a new skill doesn't appear, run <code>/reload-skills</code>.",
+    "zh": "Claude Code 会监视 Skill 目录，新增、修改或删除的 Skill 在当前会话中即可生效；若新 Skill 没有出现，运行 <code>/reload-skills</code>。"
+  },
+  "notes": [
+    {
+      "en": "Besides <code>\"off\"</code>, <code>skillOverrides</code> accepts <code>\"name-only\"</code> and <code>\"user-invocable-only\"</code>. Frontmatter <code>disable-model-invocation: true</code> stops Claude from calling a skill on its own while keeping its slash command.",
+      "zh": "除 <code>\"off\"</code> 外，<code>skillOverrides</code> 还支持 <code>\"name-only\"</code> 和 <code>\"user-invocable-only\"</code>。在 frontmatter 中写 <code>disable-model-invocation: true</code>，Claude 不会再自动调用该 Skill，斜杠命令仍可用。"
+    }
+  ]
+}

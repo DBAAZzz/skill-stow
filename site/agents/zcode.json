@@ -1,0 +1,29 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "vercel-labs/skills: supported agents",
+      "url": "https://github.com/vercel-labs/skills/blob/main/docs/agents.md",
+      "official": false
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "ZCode records the switch per <code>SKILL.md</code> path in <code>~/.zcode/cli/config.json</code>.",
+    "zh": "ZCode 在 <code>~/.zcode/cli/config.json</code> 中按 <code>SKILL.md</code> 的路径记录开关。"
+  },
+  "reload": {
+    "en": "ZCode rereads its config every time it lists skills, so a change takes effect without a restart.",
+    "zh": "ZCode 每次列出 Skill 时都会重新读取配置，改动无需重启即可生效。"
+  },
+  "notes": [
+    {
+      "en": "ZCode parses its config as strict JSON: a comment or trailing comma anywhere makes it ignore the whole file.",
+      "zh": "ZCode 按严格 JSON 解析配置：任何位置出现注释或末尾逗号，整份配置都不会生效。"
+    },
+    {
+      "en": "Project settings stack from the project folder up to the git root, reading each level's <code>zcode.json</code> and <code>.zcode/config.json</code>; the level closer to the project wins. The global skill switch only counts in the user config.",
+      "zh": "项目配置从项目目录逐级向上叠加到 git 仓库根，每一级读取 <code>zcode.json</code> 与 <code>.zcode/config.json</code>，离项目越近的优先。Skill 总开关只认用户配置。"
+    }
+  ]
+}

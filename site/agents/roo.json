@@ -1,0 +1,19 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://roocodeinc.github.io/Roo-Code/features/skills",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "precedence": {
+    "en": "A project skill always overrides a global skill with the same name. At the same level <code>.roo</code> beats <code>.agents</code>, and mode-specific folders such as <code>skills-code</code> rank above generic ones.",
+    "zh": "项目 Skill 总是覆盖同名的全局 Skill；同一级中 <code>.roo</code> 优先于 <code>.agents</code>，<code>skills-code</code> 这类按模式区分的目录优先于通用目录。"
+  },
+  "reload": {
+    "en": "Skills are indexed at startup, and file watchers pick up changes to <code>SKILL.md</code>.",
+    "zh": "Skill 在启动时建立索引，<code>SKILL.md</code> 的改动会被文件监视器发现。"
+  }
+}

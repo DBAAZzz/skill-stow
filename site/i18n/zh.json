@@ -25,6 +25,8 @@
     "table.toggle": "按 Skill 启停",
     "table.toggleYes": "支持",
     "table.toggleNo": "始终启用",
+    "table.toggleUnknown": "未确认",
+    "table.toggleInApp": "可在 Skill Stow 中切换",
     "demo.alwaysOn": "始终启用",
     "list.sep": "、",
     "list.and": " 和 ",

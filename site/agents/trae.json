@@ -1,0 +1,21 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://docs.trae.ai/ide/skills",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "In Trae's settings, open the skills list and switch the skill off. Project skills are only loaded from trusted folders.",
+    "zh": "在 IDE 中前往「设置 &gt; 技能与命令」，在列表中启用或禁用 Skill。项目 Skill 只会从受信任的目录加载。"
+  },
+  "notes": [
+    {
+      "en": "Reading the shared <code>.agents/skills</code> folder is off by default; turn it on in Trae's import settings.",
+      "zh": "读取通用目录 <code>.agents/skills</code> 默认关闭，需要在「导入设置」中打开「启用 .agents 技能目录」。"
+    }
+  ]
+}

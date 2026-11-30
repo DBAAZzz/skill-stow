@@ -1,0 +1,19 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Agent Skills",
+      "url": "https://cursor.com/docs/skills",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "disable": {
+    "en": "The closest option is <code>disable-model-invocation: true</code> in the skill's frontmatter: Cursor then includes the skill only when you call it with <code>/skill-name</code>.",
+    "zh": "最接近的办法是在该 Skill 的 frontmatter 中写 <code>disable-model-invocation: true</code>：之后只有通过 <code>/skill-name</code> 显式调用时，Cursor 才会加载它。"
+  },
+  "reload": {
+    "en": "Cursor discovers skills from these folders when it starts.",
+    "zh": "Cursor 在启动时从上述目录发现 Skill。"
+  }
+}

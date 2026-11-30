@@ -11,8 +11,11 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
+
+	"skillmanager/internal/library"
 )
 
 type config struct {
@@ -60,7 +63,8 @@ type view struct {
 	Schema      template.JS
 	Agents      []*agentView
 	Agent       *agentView
-	Native      []*agentView // 能在应用里按技能启停的 Agent
+	Native      []*agentView // 应用能替它按技能启停的 Agent
+	Togglers    []*agentView // 官方文档写了怎么停用单个 Skill 的 Agent
 	Version     string
 	Updated     string // 内容最后修改日期，YYYY-MM-DD
 	Repo        string
@@ -104,13 +108,17 @@ func build(c config) (int, error) {
 	if err != nil {
 		return 0, err
 	}
+	infos, err := loadInfos(c.Site)
+	if err != nil {
+		return 0, err
+	}
 	var all []rendered
 	for _, l := range langs {
 		cat, err := loadCatalog(filepath.Join(c.Site, "i18n", l.Code+".json"))
 		if err != nil {
 			return 0, err
 		}
-		agents := agentViews(cat.AgentNames)
+		agents := agentViews(l, cat.AgentNames, infos)
 		for _, a := range agents {
 			if a.Icon, err = iconHTML(appDir, brands, a.ID, a.Name); err != nil {
 				return 0, err
@@ -132,6 +140,9 @@ func build(c config) (int, error) {
 	if err := writeSitemap(c, all); err != nil {
 		return 0, err
 	}
+	if err := writeRedirects(c, infos); err != nil {
+		return 0, err
+	}
 	if err := writeRobots(c); err != nil {
 		return 0, err
 	}
@@ -143,13 +154,23 @@ func build(c config) (int, error) {
 
 func pagesFor(l lang, agents []*agentView) []page {
 	agentsSrc := "../app/internal/library/agents.go"
+	infosSrc := "agents/*.json" // git 的路径通配：任一 Agent 的资料改了都算
 	ps := []page{
 		{Kind: "home", Path: "/", Template: "index.html"},
-		{Kind: "guide", Path: "/agent-skills/", Template: "agent-skills.html", Sources: []string{agentsSrc}},
-		{Kind: "agents", Path: "/agents/", Template: "agents.html", Sources: []string{agentsSrc}},
+		{Kind: "guide", Path: "/agent-skills/", Template: "agent-skills.html", Sources: []string{agentsSrc, infosSrc}},
+		{Kind: "agents", Path: "/agents/", Template: "agents.html", Sources: []string{agentsSrc, infosSrc}},
 	}
 	for _, a := range agents {
-		ps = append(ps, page{Kind: "agent", Path: "/agents/" + a.ID + "/", Template: "agent.html", Agent: a, Sources: []string{agentsSrc}})
+		if a.MergedInto != nil {
+			continue
+		}
+		// 每页的修改日期只看它自己的资料文件（和模板），不随别的 Agent 一起跳。
+		// 改了 Catalog 里它的目录时，对照官方文档核对一遍，更新资料里的 verified。
+		sources := []string{"agents/" + a.ID + ".json"}
+		for _, v := range a.Variants {
+			sources = append(sources, "agents/"+v.ID+".json")
+		}
+		ps = append(ps, page{Kind: "agent", Path: a.Href, Template: "agent.html", Agent: a, Sources: sources})
 	}
 	if l.Prefix == "" {
 		ps = append(ps, page{Kind: "404", Path: "/404.html", Template: "404.html", NoIndex: true})
@@ -184,7 +205,7 @@ func render(c config, l lang, cat catalog, p page, agents []*agentView, shots ma
 	urlPath := l.Prefix + p.Path
 	v := view{
 		Lang: l, Langs: langs, Page: p, Base: c.Base, URL: c.Base + urlPath,
-		Agents: agents, Agent: p.Agent, Native: nativeAgentsOf(agents), Version: version,
+		Agents: agents, Agent: p.Agent, Native: nativeAgentsOf(agents), Togglers: togglersOf(agents), Version: version,
 		Updated: lastModified(sources...), Repo: repoURL, Download: downloadURL,
 	}
 	if !p.NoIndex {
@@ -238,6 +259,8 @@ func funcs(l lang, cat catalog, agents []*agentView, shots map[string]shot) temp
 		// link 给站内路径加上当前语言的前缀
 		"link": func(p string) string { return l.Prefix + p },
 		"home": func(p string) string { return "~/" + p },
+		// href 是一个 Agent 的页面地址；并进别的页面的 Agent 指向那一页里的小节
+		"href": func(a *agentView) string { return l.Prefix + a.Href },
 		"agent": func(id string) (*agentView, error) {
 			if a, ok := byID[id]; ok {
 				return a, nil
@@ -255,16 +278,19 @@ func funcs(l lang, cat catalog, agents []*agentView, shots map[string]shot) temp
 		"agentLinks": func(list []*agentView) template.HTML {
 			var parts []string
 			for _, a := range list {
-				parts = append(parts, fmt.Sprintf(`<a href="%s/agents/%s/">%s</a>`, l.Prefix, a.ID, template.HTMLEscapeString(a.Name)))
+				parts = append(parts, fmt.Sprintf(`<a href="%s%s">%s</a>`, l.Prefix, a.Href, template.HTMLEscapeString(a.Name)))
 			}
 			return template.HTML(joinList(parts, cat.Strings["list.sep"], cat.Strings["list.and"]))
 		},
 		"sharedReaders": sharedReaders,
-		"crossReads":    crossReads,
-		"add":           func(a, b int) int { return a + b },
-		"mod":           func(a, b int) int { return a % b },
-		"list":          func(xs ...any) []any { return xs },
-		"last":          func(i, n int) bool { return i == n-1 },
+		"hasNative": func(list []*agentView) bool {
+			return slices.ContainsFunc(list, func(a *agentView) bool { return a.Native != nil })
+		},
+		"crossReads": crossReads,
+		"add":        func(a, b int) int { return a + b },
+		"mod":        func(a, b int) int { return a % b },
+		"list":       func(xs ...any) []any { return xs },
+		"last":       func(i, n int) bool { return i == n-1 },
 	}
 }
 
@@ -406,6 +432,23 @@ func lastModified(files ...string) string {
 		return d
 	}
 	return time.Now().Format(time.DateOnly)
+}
+
+// writeRedirects 写 Cloudflare 的 _redirects：并进别的页面的 Agent 原来的地址
+// 永久跳到合并后的页面，已经收录的旧地址不会变成 404。
+func writeRedirects(c config, infos map[string]*agentInfo) error {
+	var b strings.Builder
+	for _, a := range library.Catalog {
+		m := infos[a.ID].MergeInto
+		if m == "" {
+			continue
+		}
+		for _, l := range langs {
+			from, to := l.Prefix+"/agents/"+a.ID, l.Prefix+"/agents/"+m+"/"
+			fmt.Fprintf(&b, "%s %s 301\n%s/ %s 301\n", from, to, from, to)
+		}
+	}
+	return os.WriteFile(filepath.Join(c.Out, "_redirects"), []byte(b.String()), 0o644)
 }
 
 // fileFor 把 URL 路径换成输出文件：目录形式的路径写成 index.html。

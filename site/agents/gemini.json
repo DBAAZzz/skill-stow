@@ -1,0 +1,29 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Agent Skills",
+      "url": "https://geminicli.com/docs/cli/skills/",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "Run <code>/skills disable &lt;name&gt;</code>, which applies to your user scope by default (add <code>--scope workspace</code> for the current project). <code>/skills enable &lt;name&gt;</code> turns it back on.",
+    "zh": "运行 <code>/skills disable &lt;name&gt;</code>，默认作用于用户范围（加 <code>--scope workspace</code> 只作用于当前项目）；<code>/skills enable &lt;name&gt;</code> 可重新启用。"
+  },
+  "precedence": {
+    "en": "From lowest to highest: built-in, extension, user, workspace. On a name clash the higher tier wins, and within the user or workspace tier <code>.agents/skills</code> beats <code>.gemini/skills</code>.",
+    "zh": "优先级从低到高依次为内置、扩展、用户、工作区，同名时取优先级高的一份；同在用户或工作区一级时，<code>.agents/skills</code> 优先于 <code>.gemini/skills</code>。"
+  },
+  "reload": {
+    "en": "<code>/skills reload</code> rescans every tier.",
+    "zh": "<code>/skills reload</code> 会重新扫描所有层级。"
+  },
+  "notes": [
+    {
+      "en": "Names listed in <code>skills.disabled</code> are matched regardless of case.",
+      "zh": "<code>skills.disabled</code> 中的名称不区分大小写。"
+    }
+  ]
+}

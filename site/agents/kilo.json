@@ -1,0 +1,25 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://kilo.ai/docs/customize/skills",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "precedence": {
+    "en": "Project skills in <code>.kilo/skills</code> win over global skills with the same name.",
+    "zh": "项目中 <code>.kilo/skills</code> 的 Skill 优先于同名的全局 Skill。"
+  },
+  "reload": {
+    "en": "Skills are scanned when a session starts; <code>/reload</code> picks up changes without starting a new one.",
+    "zh": "Skill 在会话开始时扫描；<code>/reload</code> 可在不新建会话的情况下加载改动。"
+  },
+  "notes": [
+    {
+      "en": "<code>.claude/skills</code> folders load only with Claude Code compatibility turned on. Extra folders and remote skills can be added with <code>skills.paths</code> and <code>skills.urls</code> in <code>kilo.jsonc</code>.",
+      "zh": "只有打开 Claude Code 兼容后才会加载 <code>.claude/skills</code>。额外目录和远程 Skill 可以通过 <code>kilo.jsonc</code> 中的 <code>skills.paths</code> 与 <code>skills.urls</code> 添加。"
+    }
+  ]
+}

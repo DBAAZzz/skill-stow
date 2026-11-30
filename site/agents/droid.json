@@ -1,0 +1,23 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://docs.factory.com/harness/skills",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "In the <code>/skills</code> manager, select the skill and press Space. The User tab writes <code>disabledSkills</code> in <code>~/.factory/settings.json</code>, and the Project tab writes the project's <code>.factory/settings.json</code>. Setting <code>enabled: false</code> in a skill's frontmatter also keeps it on disk but off.",
+    "zh": "在 <code>/skills</code> 管理界面选中该 Skill 后按空格键。User 标签写入 <code>~/.factory/settings.json</code> 的 <code>disabledSkills</code>，Project 标签写入项目的 <code>.factory/settings.json</code>。也可以在 frontmatter 中写 <code>enabled: false</code>，文件保留但不启用。"
+  },
+  "precedence": {
+    "en": "Droid keeps one effective version per name and shows the rest as overridden: folder-specific and project skills first, then project plugin skills, personal skills, user plugin skills and built-in skills.",
+    "zh": "Droid 每个名称只保留一个生效版本，其余标为已覆盖：顺序依次为目录级与项目 Skill、项目插件 Skill、个人 Skill、用户插件 Skill、内置 Skill。"
+  },
+  "reload": {
+    "en": "Start a new Droid session if a skill isn't visible yet; <code>/skills</code> shows what Droid found.",
+    "zh": "若 Skill 尚未出现，新建一个 Droid 会话；<code>/skills</code> 会列出 Droid 发现的 Skill。"
+  }
+}

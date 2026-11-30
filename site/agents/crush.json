@@ -1,0 +1,26 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Crush README: Agent Skills",
+      "url": "https://github.com/charmbracelet/crush#agent-skills",
+      "official": true
+    },
+    {
+      "title": "Crush v0.55.0 release notes",
+      "url": "https://github.com/charmbracelet/crush/releases/tag/v0.55.0",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "List the skill under <code>options.disabled_skills</code> in Crush's JSON config, for example <code>\"disabled_skills\": [\"crush-config\"]</code>. This works for built-in, global and project skills (Crush v0.55.0 and later).",
+    "zh": "在 Crush 的 JSON 配置中把该 Skill 加入 <code>options.disabled_skills</code>，例如 <code>\"disabled_skills\": [\"crush-config\"]</code>。内置、全局与项目 Skill 都适用（Crush v0.55.0 及以上）。"
+  },
+  "notes": [
+    {
+      "en": "Frontmatter <code>disable-model-invocation: true</code> hides a skill from the model but keeps it callable as a command.",
+      "zh": "frontmatter 中的 <code>disable-model-invocation: true</code> 会对模型隐藏该 Skill，但仍可作为命令调用。"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://docs.qoder.com/cli/Skills",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "In Qoder CLI, run <code>/skills</code>, select the skill and set its State to <code>off</code>. The change is saved to <code>.qoder/settings.local.json</code>; use the <code>skillOverrides</code> setting to apply it to every project or share it with your team.",
+    "zh": "在 Qoder CLI 中运行 <code>/skills</code>，选中该 Skill 并把 State 改为 <code>off</code>，改动默认保存在 <code>.qoder/settings.local.json</code>；要作用于所有项目或与团队共享，使用 <code>skillOverrides</code> 设置。"
+  },
+  "precedence": {
+    "en": "User-level skills override project-level skills with the same name.",
+    "zh": "用户级 Skill 会覆盖同名的项目级 Skill。"
+  },
+  "notes": [
+    {
+      "en": "An <code>off</code> skill disappears from slash command suggestions but stays in <code>/skills</code>, and its files aren't deleted. <code>user-invocable-only</code> hides it from the model while keeping the slash command.",
+      "zh": "处于 <code>off</code> 的 Skill 不会出现在斜杠命令提示中，但仍保留在 <code>/skills</code> 列表里，文件也不会被删除；<code>user-invocable-only</code> 会对模型隐藏，但保留斜杠命令。"
+    }
+  ]
+}

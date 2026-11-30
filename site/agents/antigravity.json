@@ -1,0 +1,17 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://antigravity.google/docs/skills",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "notes": [
+    {
+      "en": "Workspace skills in <code>.agents/skills</code> are also read from each parent folder up to the repository root. In the IDE, the Customizations menu in the agent side panel lists every active skill.",
+      "zh": "工作区中的 <code>.agents/skills</code> 会从当前目录逐级向上读取到仓库根目录。在 IDE 中，Agent 侧栏的 Customizations 菜单会列出所有生效的 Skill。"
+    }
+  ]
+}

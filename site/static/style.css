@@ -197,6 +197,8 @@ body:not(.page-home) section:not(.band):not(.hero) { padding: 56px 0; }
   background: var(--accent-bg); border-radius: var(--radius); padding: 20px 24px; margin: 24px 0 32px;
 }
 .answer p:last-child { margin-bottom: 0; }
+.source { color: var(--text-3); font-size: 14px; }
+.answer + .source { margin: -16px 0 32px; }
 .toc { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; font-size: 15px; }
 .note { color: var(--text-3); font-size: 14px; border-top: 1px solid var(--border); padding-top: 16px; margin-top: 40px; }
 
