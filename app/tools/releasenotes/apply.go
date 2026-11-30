@@ -69,6 +69,38 @@ func runApply(args []string) error {
 	return os.WriteFile(changelogPath, []byte(updated), 0o644)
 }
 
+// runCheck 检查 CHANGELOG 里 "## <版本>" 一节能不能直接作为应用内更新说明发出去，
+// 规则与 apply 收模型输出时相同。Claude 没改写成功时这一节是 commit 原文，会在这里被拦下，
+// 合并发版 PR、打标签和构建前都要跑。
+func runCheck(args []string) error {
+	fs := flag.NewFlagSet("check", flag.ContinueOnError)
+	var version, changelogPath string
+	fs.StringVar(&version, "version", "", "release version whose section is checked (required)")
+	fs.StringVar(&changelogPath, "changelog", "CHANGELOG.md", "path to app/CHANGELOG.md")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 0 {
+		return fmt.Errorf("unexpected arguments: %v", fs.Args())
+	}
+	v, err := parseSemver(version)
+	if err != nil {
+		return err
+	}
+	b, err := os.ReadFile(changelogPath)
+	if err != nil {
+		return fmt.Errorf("read %s: %w", changelogPath, err)
+	}
+	section, err := extractChangelogSection(string(b), v.String())
+	if err != nil {
+		return fmt.Errorf("%s: %w", changelogPath, err)
+	}
+	if err := lintReleaseNotes(section); err != nil {
+		return fmt.Errorf("%s (## %s) is not ready to ship, rewrite it for users first: %w", changelogPath, v, err)
+	}
+	return nil
+}
+
 // extractTaggedNotes 取最后一对 <release-notes> 标签之间的内容。
 func extractTaggedNotes(output string) (string, error) {
 	end := strings.LastIndex(output, notesCloseTag)
@@ -105,32 +137,34 @@ func lintReleaseNotes(notes string) error {
 	if len(zhItems) != len(enItems) {
 		return fmt.Errorf("中文 has %d items but English has %d", len(zhItems), len(enItems))
 	}
+	// 逐条检查完再一起报：发版工作流把报错原样交回给模型重写，一次只报一条它就只会改那一条。
+	var problems []error
 	for i := range zhItems {
 		if !containsHan(zhItems[i]) {
-			return fmt.Errorf("中文 item %d has no Chinese text: %q", i+1, zhItems[i])
+			problems = append(problems, fmt.Errorf("中文 item %d has no Chinese text: %q", i+1, zhItems[i]))
 		}
 		if containsHan(enItems[i]) {
-			return fmt.Errorf("English item %d contains Chinese text: %q", i+1, enItems[i])
+			problems = append(problems, fmt.Errorf("English item %d contains Chinese text: %q", i+1, enItems[i]))
 		}
 		if n := utf8.RuneCountInString(zhItems[i]); n > maxZHItemRunes {
-			return fmt.Errorf("中文 item %d has %d characters, keep it under %d: %q", i+1, n, maxZHItemRunes, zhItems[i])
+			problems = append(problems, fmt.Errorf("中文 item %d has %d characters, keep it under %d: %q", i+1, n, maxZHItemRunes, zhItems[i]))
 		}
 		if strings.Contains(strings.TrimSuffix(zhItems[i], "。"), "。") {
-			return fmt.Errorf("中文 item %d has more than one sentence: %q", i+1, zhItems[i])
+			problems = append(problems, fmt.Errorf("中文 item %d has more than one sentence: %q", i+1, zhItems[i]))
 		}
 		if n := utf8.RuneCountInString(enItems[i]); n > maxENItemRunes {
-			return fmt.Errorf("English item %d has %d characters, keep it under %d: %q", i+1, n, maxENItemRunes, enItems[i])
+			problems = append(problems, fmt.Errorf("English item %d has %d characters, keep it under %d: %q", i+1, n, maxENItemRunes, enItems[i]))
 		}
 		for _, item := range []string{zhItems[i], enItems[i]} {
 			if strings.ContainsAny(item, dotSeparators) {
-				return fmt.Errorf("item %d joins information with a dot separator: %q", i+1, item)
+				problems = append(problems, fmt.Errorf("item %d joins information with a dot separator: %q", i+1, item))
 			}
 			if conventionalHeaderRe.MatchString(item) {
-				return fmt.Errorf("item %d is a raw commit header: %q", i+1, item)
+				problems = append(problems, fmt.Errorf("item %d is a raw commit header: %q", i+1, item))
 			}
 		}
 	}
-	return nil
+	return errors.Join(problems...)
 }
 
 func numberedItems(md string) ([]string, error) {
