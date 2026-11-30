@@ -347,3 +347,21 @@ func TestAgentDataMustBackItsToggleClaimWithASource(t *testing.T) {
 		t.Errorf("valid data rejected: %v", err)
 	}
 }
+
+// 不带结尾斜杠的地址要永久跳转；交给 Cloudflare 自动补斜杠的话是 307，搜索引擎当成临时跳转。
+func TestPageURLsWithoutTrailingSlashRedirectPermanently(t *testing.T) {
+	out, pages := builtSite(t)
+	b, err := os.ReadFile(filepath.Join(out, "_redirects"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for file := range pages {
+		if file == "404.html" || file == "index.html" {
+			continue
+		}
+		dir := "/" + strings.TrimSuffix(file, "index.html")
+		if want := strings.TrimSuffix(dir, "/") + " " + dir + " 301\n"; !strings.Contains(string(b), want) {
+			t.Errorf("_redirects lacks %q", strings.TrimSpace(want))
+		}
+	}
+}

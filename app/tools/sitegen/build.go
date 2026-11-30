@@ -140,7 +140,7 @@ func build(c config) (int, error) {
 	if err := writeSitemap(c, all); err != nil {
 		return 0, err
 	}
-	if err := writeRedirects(c, infos); err != nil {
+	if err := writeRedirects(c, infos, all); err != nil {
 		return 0, err
 	}
 	if err := writeRobots(c); err != nil {
@@ -436,8 +436,15 @@ func lastModified(files ...string) string {
 
 // writeRedirects 写 Cloudflare 的 _redirects：并进别的页面的 Agent 原来的地址
 // 永久跳到合并后的页面，已经收录的旧地址不会变成 404。
-func writeRedirects(c config, infos map[string]*agentInfo) error {
+// 不带结尾斜杠的页面地址也在这里 301 到 canonical；交给 html_handling 的话是 307，
+// 搜索引擎会当成临时跳转。
+func writeRedirects(c config, infos map[string]*agentInfo, pages []rendered) error {
 	var b strings.Builder
+	for _, p := range pages {
+		if !p.Page.NoIndex && p.URLPath != "/" && strings.HasSuffix(p.URLPath, "/") {
+			fmt.Fprintf(&b, "%s %s 301\n", strings.TrimSuffix(p.URLPath, "/"), p.URLPath)
+		}
+	}
 	for _, a := range library.Catalog {
 		m := infos[a.ID].MergeInto
 		if m == "" {
