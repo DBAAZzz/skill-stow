@@ -5,6 +5,11 @@
       "title": "Build skills",
       "url": "https://learn.chatgpt.com/docs/build-skills",
       "official": true
+    },
+    {
+      "title": "codex-rs skills host_roots.rs",
+      "url": "https://github.com/openai/codex/blob/main/codex-rs/ext/skills/src/host_roots.rs",
+      "official": true
     }
   ],
   "toggle": "yes",
@@ -21,6 +26,10 @@
     "zh": "Codex 会自动发现 Skill 的变化；若改动没有生效，重启 Codex。"
   },
   "notes": [
+    {
+      "en": "Codex's docs list only <code>~/.agents/skills</code> for personal skills. <code>~/.codex/skills</code> is the older location, which Codex still reads for backward compatibility.",
+      "zh": "Codex 文档中个人 Skill 只写了 <code>~/.agents/skills</code>。<code>~/.codex/skills</code> 是旧位置，Codex 为兼容仍会读取。"
+    },
     {
       "en": "Bundled system skills can be turned off for a single project with <code>enabled = false</code> under <code>[skills.bundled]</code> in that project's trusted <code>.codex/config.toml</code>, followed by a restart.",
       "zh": "内置的系统 Skill 可以按项目关闭：在该项目受信任的 <code>.codex/config.toml</code> 中，于 <code>[skills.bundled]</code> 下设 <code>enabled = false</code>，然后重启 Codex。"
