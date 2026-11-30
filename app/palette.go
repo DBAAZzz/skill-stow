@@ -180,14 +180,13 @@ func (a *app) paletteSections(now time.Time) []paletteSection {
 	return []paletteSection{{title: locales.CommonActions(), items: acts}, {title: locales.CommonSkills(), items: skills}}
 }
 
-// uiLanguage 是界面显示的语言：设置里选的；跟随系统时是简体中文，因为
-// 界面现在只有这一种。做多语言时改成 mygo 按系统解析出的语言
-// （mygo.App.Locale），搜索的读法会跟着换。
+// uiLanguage 是界面显示的语言：设置里选的；跟随系统时是按系统语言解析出
+// 的那种（uiLocale），搜索的读法跟着它换。
 func (a *app) uiLanguage() string {
 	if l := a.lib.Settings.Language; l != "" {
 		return l
 	}
-	return "zh-Hans"
+	return uiLocale()
 }
 
 // searchPhonetic 是这种语言按读音搜索的读法：简体中文是拼音，没有的为 nil。
