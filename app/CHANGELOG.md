@@ -2,6 +2,16 @@
 
 每个版本一节，标题是 `## <版本>`。这一节就是应用内更新窗口里的「更新说明」，先写中文、再写英文。用编号列表，不用 `-`：更新窗口会把无序列表画成圆点。
 
+## 0.8.0
+
+中文
+
+1. 界面新增日语，可以在设置的语言里选择，系统语言是日语时也会自动显示日语
+
+English
+
+1. The interface now supports Japanese, chosen in Language settings or used automatically when the system is set to Japanese
+
 ## 0.7.2
 
 中文
