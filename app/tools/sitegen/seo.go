@@ -48,11 +48,16 @@ type obj = map[string]any
 func schemaFor(v view, cat catalog, qs []faq) (string, error) {
 	site := v.Base + "/"
 	author := obj{"@type": "Person", "name": "DBAAZzz", "url": "https://github.com/DBAAZzz"}
+	// 中英文首页描述的是同一个网站，@id、url 都用根地址，Google 的网站名只认域名根
+	var tags []string
+	for _, l := range v.Langs {
+		tags = append(tags, l.Tag)
+	}
 	graph := []obj{}
 	switch v.Page.Kind {
 	case "home":
 		graph = append(graph,
-			obj{"@type": "WebSite", "@id": site + "#website", "url": v.Base + v.Lang.Prefix + "/", "name": "Skill Stow", "inLanguage": v.Lang.Tag},
+			obj{"@type": "WebSite", "@id": site + "#website", "url": site, "name": "Skill Stow", "inLanguage": tags},
 			obj{
 				"@type": "SoftwareApplication", "name": "Skill Stow", "url": v.URL,
 				"description": v.Description, "applicationCategory": "DeveloperApplication",
@@ -70,7 +75,7 @@ func schemaFor(v view, cat catalog, qs []faq) (string, error) {
 			"@type": "TechArticle", "headline": v.Title, "description": v.Description,
 			"url": v.URL, "inLanguage": v.Lang.Tag, "dateModified": v.Updated,
 			"author": author, "image": v.Base + "/og.png",
-			"publisher": obj{"@type": "Organization", "name": "Skill Stow", "logo": obj{"@type": "ImageObject", "url": v.Base + "/icon.png"}},
+			"publisher": obj{"@type": "Organization", "name": "Skill Stow", "url": site, "logo": obj{"@type": "ImageObject", "url": v.Base + "/icon.png"}},
 		}
 		// Agent 页的事实出自哪些文档
 		if v.Agent != nil {
@@ -87,7 +92,7 @@ func schemaFor(v view, cat catalog, qs []faq) (string, error) {
 		if v.Page.Kind == "agent" {
 			crumbs = append(crumbs, obj{"@type": "ListItem", "position": 2, "name": cat.Strings["nav.agents"], "item": v.Base + v.Lang.Prefix + "/agents/"})
 		}
-		crumbs = append(crumbs, obj{"@type": "ListItem", "position": len(crumbs) + 1, "name": v.Title, "item": v.URL})
+		crumbs = append(crumbs, obj{"@type": "ListItem", "position": len(crumbs) + 1, "name": crumbName(v, cat), "item": v.URL})
 		graph = append(graph, obj{"@type": "BreadcrumbList", "itemListElement": crumbs})
 	}
 	if len(qs) > 0 {
@@ -99,6 +104,23 @@ func schemaFor(v view, cat catalog, qs []faq) (string, error) {
 	}
 	b, err := json.Marshal(obj{"@context": "https://schema.org", "@graph": graph})
 	return string(b), err
+}
+
+// crumbName 是面包屑最后一级的名字。用页面标题的话会把整句 SEO 标题塞进搜索结果的路径里。
+func crumbName(v view, cat catalog) string {
+	switch {
+	case v.Agent != nil:
+		names := []string{v.Agent.Name}
+		for _, a := range v.Agent.Variants {
+			names = append(names, a.Name)
+		}
+		return strings.Join(names, cat.Strings["list.and"])
+	case v.Page.Kind == "guide":
+		return cat.Strings["nav.guide"]
+	case v.Page.Kind == "agents":
+		return cat.Strings["nav.agents"]
+	}
+	return v.Title
 }
 
 func writeSitemap(c config, pages []rendered) error {

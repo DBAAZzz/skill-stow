@@ -383,3 +383,36 @@ func TestChinesePagesHaveNoSpaceBetweenChineseCharacters(t *testing.T) {
 		}
 	}
 }
+
+// 面包屑会显示在搜索结果的网址那一行，最后一级用页面名，不用整句 SEO 标题。
+func TestBreadcrumbsNameThePageNotItsTitle(t *testing.T) {
+	_, pages := builtSite(t)
+	cases := map[string]string{
+		"agents/claude-code/index.html": "Claude Code",
+		"agents/trae/index.html":        "Trae and Trae CN",
+		"zh/agents/lingma/index.html":   "通义灵码",
+		"agent-skills/index.html":       "Skills Guide",
+	}
+	for file, want := range cases {
+		var ld struct {
+			Graph []struct {
+				Type  string `json:"@type"`
+				Items []struct {
+					Name string `json:"name"`
+				} `json:"itemListElement"`
+			} `json:"@graph"`
+		}
+		if err := json.Unmarshal([]byte(ldRe.FindStringSubmatch(pages[file])[1]), &ld); err != nil {
+			t.Fatalf("%s: %v", file, err)
+		}
+		var got string
+		for _, g := range ld.Graph {
+			if g.Type == "BreadcrumbList" {
+				got = g.Items[len(g.Items)-1].Name
+			}
+		}
+		if got != want {
+			t.Errorf("%s: last breadcrumb is %q, want %q", file, got, want)
+		}
+	}
+}
