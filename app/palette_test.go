@@ -1,18 +1,20 @@
 package main
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/egoist/mygo/ui"
 
 	"skillmanager/internal/library"
+	"skillmanager/locales"
 )
 
 func openPaletteAndType(t *testing.T, tt *ui.Tester, query string) {
 	t.Helper()
 	tt.Key(ui.Cmd, ui.KeyK)
 	tt.HoldModifiers(0) // 松开 ⌘
-	if !tt.HasText("搜索 Skill") {
+	if !tt.HasText(locales.PaletteSearchSkills()) {
 		t.Fatalf("⌘K 应打开搜索弹窗：%q", tt.Texts())
 	}
 	tt.Type(query)
@@ -131,6 +133,29 @@ func TestPinyinFindsChineseSkillsInTheChineseInterface(t *testing.T) {
 	tt.Key(0, ui.KeyEnter)
 	if a.reading == nil || a.reading.Name != "test-first" {
 		t.Errorf("reading = %v", a.reading)
+	}
+}
+
+func TestPinyinIsNotUsedWhenTheSystemShowsJapanese(t *testing.T) {
+	found := func(a *app) bool {
+		return slices.ContainsFunc(a.pal.hits, func(h library.SearchHit) bool { return h.Skill.Name == "test-first" })
+	}
+	// Given 语言跟随系统；系统是中文时 ceshi 能按拼音找到简介里有「测试」的 test-first
+	a, tt := newTester(t)
+	a.lib.Settings.Language = ""
+	openPaletteAndType(t, tt, "ceshi")
+	if !found(a) {
+		t.Fatalf("中文界面应按拼音找到 test-first：%+v", a.pal.hits)
+	}
+	tt.Key(0, ui.KeyEscape)
+
+	// When 系统换成日文，再输入拼音
+	useLocale(t, tt, "ja")
+	openPaletteAndType(t, tt, "ceshi")
+
+	// Then 不按拼音去对中文
+	if found(a) {
+		t.Errorf("日文界面不该按拼音找到「测试」：%+v", a.pal.hits)
 	}
 }
 

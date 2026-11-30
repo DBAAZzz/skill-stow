@@ -388,7 +388,7 @@ func themePreview(c *ui.Context, dark bool) {
 }
 
 // languagePicker 是「语言」的统一弹出选择器（sf6-settings）：跟随系统、
-// 简体中文、English，选了马上换（setLanguage）。
+// 简体中文、English、日本語，选了马上换（setLanguage）。
 func (a *app) languagePicker(c *ui.Context) {
 	current := languageOptions[0].title()
 	for _, l := range languageOptions {
