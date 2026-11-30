@@ -1,19 +1,19 @@
-{{define "title"}}Agent Skill 指南：SKILL.md 目录结构、安装配置与安全审查{{end}}
-{{define "description"}}详解 SKILL.md 在 Claude Code、Codex、Cursor 等 Agent 中的工作机制：全局与项目目录、安装方式、按 Agent 启停、离线安全审查与更新维护。{{end}}
+{{define "title"}}Agent Skill 目录结构指南：SKILL.md、安装配置与安全审查{{end}}
+{{define "description"}}详解 Claude Code、Codex、Cursor 的 Skill 目录结构：必需的 SKILL.md，可选的 scripts、references 与 assets，以及目录路径、启停与安全审查。{{end}}
 
 {{define "main"}}
 <article class="doc">
   <div class="wrap narrow">
     {{template "breadcrumbs" .}}
-    <h1>Agent Skill 指南：目录结构、配置与安全审查</h1>
+    <h1>Agent Skill 目录结构、配置与安全审查</h1>
     <p class="updated">更新于 {{.Updated}}</p>
 
     <div class="answer">
-      <p>Agent Skill 是一个包含 <code>SKILL.md</code> 的目录，用于为 AI Agent 定义特定任务的操作说明与辅助资源。Claude Code、Codex、Cursor 等 Agent 会从用户主目录下的专属目录（例如 <code>~/.claude/skills</code>）、通用目录 <code>~/.agents/skills</code> 以及各项目内的目录加载 Skill。安装只需将目录置于对应路径；如需停用，可在支持该功能的 Agent 配置中关闭，或将其从目录中移出。</p>
+      <p>Agent Skill 是一个独立文件夹，根目录必需包含 <code>SKILL.md</code> 定义任务说明，并可按需附带脚本、参考文档与资源文件。Claude Code、Codex、Cursor 等 Agent 会从用户主目录下的专属目录（例如 <code>~/.claude/skills</code>）、通用目录 <code>~/.agents/skills</code> 以及各项目内的目录加载 Skill。安装只需将目录置于对应路径；如需停用，可在支持该功能的 Agent 配置中关闭，或将其从目录中移出。</p>
     </div>
 
     <nav class="toc" aria-label="本页内容">
-      <a href="#what">Skill 的结构</a>
+      <a href="#what">Skill 的目录结构</a>
       <a href="#where">Skill 的存放位置</a>
       <a href="#install">安装 Skill</a>
       <a href="#disable">停用单个 Skill</a>
@@ -22,8 +22,14 @@
       <a href="#cleanup">清理与整理</a>
     </nav>
 
-    <h2 id="what">Skill 的结构</h2>
-    <p>每个 Skill 都是一个独立文件夹，唯一必需的文件是 <code>SKILL.md</code>：顶部为包含名称与简介的 YAML frontmatter，正文为 Markdown 格式的操作说明。文件夹内还可附带说明中引用的脚本、模板与参考文档。</p>
+    <h2 id="what">Skill 的目录结构</h2>
+    <p>每个 Skill 都是一个以技能名命名的独立文件夹，唯一必需的文件是位于文件夹根目录的 <code>SKILL.md</code>：顶部为包含 <code>name</code> 与 <code>description</code> 的 YAML frontmatter，正文为 Markdown 操作说明。其余文件和子目录均为可选，按需由正文引用：</p>
+    <ul>
+      <li><strong><code>SKILL.md</code>（必需）</strong>：Skill 的清单与正文说明，告诉 Agent 何时触发以及如何执行。</li>
+      <li><strong><code>scripts/</code>（可选）</strong>：供 Agent 执行的辅助脚本，例如 Python 或 Shell 脚本。</li>
+      <li><strong><code>references/</code> 或 Markdown 文档（可选）</strong>：补充参考资料（如 <code>reference.md</code> 或 <code>references/</code> 下的文档），从 <code>SKILL.md</code> 拆出以节省上下文。</li>
+      <li><strong><code>assets/</code>（可选）</strong>：工作流用到的模板、配置样例等静态资源文件。</li>
+    </ul>
     <pre><code>pdf-tools/
   SKILL.md
   scripts/
