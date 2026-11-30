@@ -105,32 +105,34 @@ func lintReleaseNotes(notes string) error {
 	if len(zhItems) != len(enItems) {
 		return fmt.Errorf("中文 has %d items but English has %d", len(zhItems), len(enItems))
 	}
+	// 逐条检查完再一起报：发版工作流把报错原样交回给模型重写，一次只报一条它就只会改那一条。
+	var problems []error
 	for i := range zhItems {
 		if !containsHan(zhItems[i]) {
-			return fmt.Errorf("中文 item %d has no Chinese text: %q", i+1, zhItems[i])
+			problems = append(problems, fmt.Errorf("中文 item %d has no Chinese text: %q", i+1, zhItems[i]))
 		}
 		if containsHan(enItems[i]) {
-			return fmt.Errorf("English item %d contains Chinese text: %q", i+1, enItems[i])
+			problems = append(problems, fmt.Errorf("English item %d contains Chinese text: %q", i+1, enItems[i]))
 		}
 		if n := utf8.RuneCountInString(zhItems[i]); n > maxZHItemRunes {
-			return fmt.Errorf("中文 item %d has %d characters, keep it under %d: %q", i+1, n, maxZHItemRunes, zhItems[i])
+			problems = append(problems, fmt.Errorf("中文 item %d has %d characters, keep it under %d: %q", i+1, n, maxZHItemRunes, zhItems[i]))
 		}
 		if strings.Contains(strings.TrimSuffix(zhItems[i], "。"), "。") {
-			return fmt.Errorf("中文 item %d has more than one sentence: %q", i+1, zhItems[i])
+			problems = append(problems, fmt.Errorf("中文 item %d has more than one sentence: %q", i+1, zhItems[i]))
 		}
 		if n := utf8.RuneCountInString(enItems[i]); n > maxENItemRunes {
-			return fmt.Errorf("English item %d has %d characters, keep it under %d: %q", i+1, n, maxENItemRunes, enItems[i])
+			problems = append(problems, fmt.Errorf("English item %d has %d characters, keep it under %d: %q", i+1, n, maxENItemRunes, enItems[i]))
 		}
 		for _, item := range []string{zhItems[i], enItems[i]} {
 			if strings.ContainsAny(item, dotSeparators) {
-				return fmt.Errorf("item %d joins information with a dot separator: %q", i+1, item)
+				problems = append(problems, fmt.Errorf("item %d joins information with a dot separator: %q", i+1, item))
 			}
 			if conventionalHeaderRe.MatchString(item) {
-				return fmt.Errorf("item %d is a raw commit header: %q", i+1, item)
+				problems = append(problems, fmt.Errorf("item %d is a raw commit header: %q", i+1, item))
 			}
 		}
 	}
-	return nil
+	return errors.Join(problems...)
 }
 
 func numberedItems(md string) ([]string, error) {
