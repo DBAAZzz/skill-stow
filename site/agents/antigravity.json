@@ -12,6 +12,10 @@
     {
       "en": "Workspace skills in <code>.agents/skills</code> are also read from each parent folder up to the repository root. In the IDE, the Customizations menu in the agent side panel lists every active skill.",
       "zh": "工作区中的 <code>.agents/skills</code> 会从当前目录逐级向上读取到仓库根目录。在 IDE 中，Agent 侧栏的 Customizations 菜单会列出所有生效的 Skill。"
+    },
+    {
+      "en": "Antigravity CLI also reads <code>~/.gemini/antigravity-cli/skills</code> and Gemini CLI's <code>~/.gemini/skills</code>; the App and IDE don't. Skill Stow doesn't count those two for Antigravity.",
+      "zh": "Antigravity CLI 还会读取 <code>~/.gemini/antigravity-cli/skills</code> 和 Gemini CLI 的 <code>~/.gemini/skills</code>，App 和 IDE 不读，因此 Skill Stow 不把这两个目录算作 Antigravity 读取的目录。"
     }
   ]
 }

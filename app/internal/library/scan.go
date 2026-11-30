@@ -355,7 +355,7 @@ func (l *Library) resolve(s *Skill) {
 			s.Available = append(s.Available, a.ID)
 			s.targets[a.ID] = filepath.Join(p.real, "SKILL.md")
 			s.nativeNames[a.ID] = readSkillMD(p.real).Name
-			// 技能库不归哪个 Agent：Cline、Kimi 自己的目录就是它，但那一项
+			// 技能库不归哪个 Agent：就算某个 Agent 自己的目录就是它，那一项
 			// 别的 Agent 也在读，不能当成它们的链接去停用或清理
 			if abs == own && abs != l.Root && !p.nested {
 				s.Links[a.ID] = p.path

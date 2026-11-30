@@ -63,8 +63,9 @@ var Catalog = []Agent{
 	{ID: "antigravity", Name: "Antigravity", Home: ".gemini/antigravity",
 		AltHomes: []string{".gemini/antigravity-cli"},
 		Skills:   ".gemini/config/skills",
-		// IDE 旧版的全局目录；CLI 版另外读自己的目录和 Gemini CLI 的 ~/.gemini/skills
-		Reads:   []string{".gemini/antigravity/skills", ".gemini/antigravity-cli/skills", ".gemini/skills"},
+		// IDE 旧版的全局目录。CLI 版另外读 ~/.gemini/antigravity-cli/skills 和 Gemini CLI 的
+		// ~/.gemini/skills，但 App 和 IDE 不读：写进来会把只装 IDE 的人读不到的 Skill 算成读得到
+		Reads:   []string{".gemini/antigravity/skills"},
 		Builtin: []string{".gemini/antigravity/builtin/skills", ".gemini/antigravity-cli/builtin/skills"},
 		Project: []string{sharedDir}},
 	// Cline 不读通用目录：全局只有 ~/.cline/skills，项目里还读 .clinerules/skills 和 .claude/skills
@@ -91,8 +92,8 @@ var Catalog = []Agent{
 	{ID: "goose", Name: "Goose", Home: ".config/goose", Skills: ".config/goose/skills",
 		Reads: []string{sharedDir, ".claude/skills"}, Project: []string{".goose/skills", sharedDir, ".claude/skills"}},
 	{ID: "pi", Name: "Pi", Home: ".pi", Skills: ".pi/agent/skills", Reads: []string{sharedDir}, Project: []string{".pi/skills", sharedDir}, SelfToggle: true},
-	// Kimi Code CLI 的主目录是 ~/.kimi-code（KIMI_CODE_HOME）；~/.kimi 是旧版 Kimi CLI 的
-	{ID: "kimi", Name: "Kimi Code", Home: ".kimi-code", AltHomes: []string{".kimi"}, Skills: ".kimi-code/skills",
+	// Kimi Code CLI 的主目录是 ~/.kimi-code（KIMI_CODE_HOME）
+	{ID: "kimi", Name: "Kimi Code", Home: ".kimi-code", Skills: ".kimi-code/skills",
 		Reads: []string{sharedDir}, Project: []string{".kimi-code/skills", sharedDir}},
 	{ID: "qoder-cn", Name: "Qoder CN", Home: ".qoder-cn", Skills: ".qoder-cn/skills", Project: []string{".qoder/skills"}},
 	{ID: "iflow", Name: "iFlow CLI", Home: ".iflow", Skills: ".iflow/skills", Project: []string{".iflow/skills"}},
