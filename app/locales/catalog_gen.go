@@ -10042,6 +10042,20 @@ func (msgs Messages) SettingsThemeDark() string {
 	return Catalog.Format(msgs.locale, "settingsThemeDark", nil)
 }
 
+// SettingsThemeSystem says "跟随系统"
+// in the language the app shows.
+//
+// 设置的外观主题：跟着系统的浅色/深色。和语言选择器的「跟随系统」分开，有的语言两处说法不同
+func SettingsThemeSystem() string { return In(i18n.Locale()).SettingsThemeSystem() }
+
+// SettingsThemeSystem says "跟随系统"
+// in the language of msgs.
+//
+// 设置的外观主题：跟着系统的浅色/深色。和语言选择器的「跟随系统」分开，有的语言两处说法不同
+func (msgs Messages) SettingsThemeSystem() string {
+	return Catalog.Format(msgs.locale, "settingsThemeSystem", nil)
+}
+
 // SettingsInstalledAgents says "本机装了 {count} 个 Agent"
 // in the language the app shows.
 //

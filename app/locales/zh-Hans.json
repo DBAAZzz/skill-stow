@@ -4523,6 +4523,11 @@
     "description": "设置的界面外观与语言选择区显示的文案。",
     "placeholders": {}
   },
+  "settingsThemeSystem": "跟随系统",
+  "@settingsThemeSystem": {
+    "description": "设置的外观主题：跟着系统的浅色/深色。和语言选择器的「跟随系统」分开，有的语言两处说法不同",
+    "placeholders": {}
+  },
   "settingsInstalledAgents": "本机装了 {count} 个 Agent",
   "@settingsInstalledAgents": {
     "description": "设置的 Agent 管理列表展示、隐藏或移除 Agent 时显示的文案。",
