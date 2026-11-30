@@ -78,7 +78,7 @@ Run scripts/extract.py with the file path...</code></pre>
     <pre><code>{{.Native.Snippet}}</code></pre>
     {{- end}}
     <p>没有这类设置的 Agent 会加载扫描目录中的全部 Skill。若需阻止某个 Agent 加载特定 Skill，需将其从对应目录移出。如果该 Skill 位于多 Agent 共享目录中，直接移除会影响所有读取方；建议将其移出共享目录，再仅链接至需要的 Agent。</p>
-    <p>Skill Stow 为每个 Skill 提供按 Agent 划分的开关视图。针对上述 {{len .Native}} 个 Agent，应用会直接写入规范的配置项并保留文件其余内容；其余 Agent 应用无法切换，标注为「始终启用」。</p>
+    <p>Skill Stow 为每个 Skill 提供按 Agent 划分的开关视图。针对上述 {{len .Native}} 个 Agent，应用会直接写入规范的配置项并保留文件其余内容；自身有开关的 Agent 标注为「在 Agent 中设置」，其余标注为「始终启用」。</p>
 
     <h2 id="security">安装前的安全审查</h2>
     <p>Skill 以当前 Agent 的权限运行：其中的指令会直接影响 Agent 行为，附带的脚本也可能在本机执行。在安装第三方来源的 Skill 前，建议通读 <code>SKILL.md</code> 及同目录下的所有文件，重点排查：</p>

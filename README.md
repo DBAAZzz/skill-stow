@@ -121,7 +121,7 @@ Skill Stow turns a single skill on or off by writing the agent's own config. It 
 | OpenCode | `~/.config/opencode/opencode.jsonc` or `opencode.json` |
 | ZCode | `~/.zcode/cli/config.json` |
 
-Skills in other agents show as Always On in the app, even when the agent has its own switch; [skillstow.xyz/agents](https://skillstow.xyz/agents/#toggle) lists how each agent turns a skill off. If the app can't parse a config file, the skill's state shows as Unknown and the app doesn't write to that file.
+For agents that can turn a skill off themselves (Pi, Cline, GitHub Copilot and others), the app shows Set in Agent; [skillstow.xyz/agents](https://skillstow.xyz/agents/#toggle) lists how each one does it. Skills in the remaining agents show as Always On. If the app can't parse a config file, the skill's state shows as Unknown and the app doesn't write to that file.
 
 ## Files the app changes on your machine
 

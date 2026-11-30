@@ -108,7 +108,7 @@
     <p>正在运行的会话可能需要重启后生效，需要时应用会给出提示。</p>
     {{- end}}
     {{- else}}
-    <p>Skill Stow 目前还不会为 {{$a.Name}} 写入这项设置，请在 {{$a.Name}} 中直接修改。</p>
+    <p>Skill Stow 目前还不会为 {{$a.Name}} 写入这项设置，详情栏会显示「在 Agent 中设置」，请在 {{$a.Name}} 中直接修改。</p>
     {{- end}}
     {{- else}}
     <p>{{if eq $a.Toggle "no"}}{{$a.Name}} 的文档中没有单独停用某个 Skill 的设置，上述目录中的 Skill 都会被加载。{{else}}未找到 {{$a.Name}} 关于单独停用 Skill 的官方文档。{{end}}{{if $a.Disable}}{{$a.Disable}}{{end}}</p>

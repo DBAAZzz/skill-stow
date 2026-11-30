@@ -78,7 +78,7 @@ Run scripts/extract.py with the file path...</code></pre>
     <pre><code>{{.Native.Snippet}}</code></pre>
     {{- end}}
     <p>In agents without such a setting, any skill present in a scanned folder loads. To disable it for one agent, remove it from that agent's folders. If the skill lives in a shared directory, removing it affects every agent reading that folder; move it out of the shared directory and symlink it only where needed.</p>
-    <p>Skill Stow displays a per-agent toggle for every skill. For the {{len .Native}} agents above, it writes the exact config entry while preserving the rest of the file; for all others, it can't flip the switch and shows the skill as Always On.</p>
+    <p>Skill Stow displays a per-agent toggle for every skill. For the {{len .Native}} agents above, it writes the exact config entry while preserving the rest of the file; for agents that have their own switch it shows Set in Agent, and for the rest Always On.</p>
 
     <h2 id="security">Pre-install security checks</h2>
     <p>Skills inherit your agent's permissions: their instructions direct agent behavior, and their bundled scripts may execute on your Mac. Before installing a third-party skill, inspect <code>SKILL.md</code> and every accompanying file for:</p>

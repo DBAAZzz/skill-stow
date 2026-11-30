@@ -108,7 +108,7 @@
     <p>Running sessions may need a restart to reflect the change; the app tells you when.</p>
     {{- end}}
     {{- else}}
-    <p>Skill Stow doesn't write this setting for {{$a.Name}} yet, so make the change in {{$a.Name}} itself.</p>
+    <p>Skill Stow doesn't write this setting for {{$a.Name}} yet: its inspector shows Set in Agent, so make the change in {{$a.Name}} itself.</p>
     {{- end}}
     {{- else}}
     <p>{{if eq $a.Toggle "no"}}{{$a.Name}}'s documentation describes no setting for turning off a single skill, so every skill in the directories above loads.{{else}}We couldn't find official documentation on turning off a single skill in {{$a.Name}}.{{end}}{{if $a.Disable}} {{$a.Disable}}{{end}}</p>
