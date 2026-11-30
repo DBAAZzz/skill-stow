@@ -365,3 +365,21 @@ func TestPageURLsWithoutTrailingSlashRedirectPermanently(t *testing.T) {
 		}
 	}
 }
+
+// 模板在名字和中文之间留了空格；名字本身是中文（通义灵码）时不能剩下「通义灵码 的」。
+func TestChinesePagesHaveNoSpaceBetweenChineseCharacters(t *testing.T) {
+	_, pages := builtSite(t)
+	gap := regexp.MustCompile(`\p{Han} +\p{Han}`)
+	body := pages["zh/agents/lingma/index.html"]
+	if body == "" {
+		t.Fatal("no Chinese page for Lingma")
+	}
+	for file, body := range pages {
+		if !strings.HasPrefix(file, "zh/") {
+			continue
+		}
+		if m := gap.FindString(body); m != "" {
+			t.Errorf("%s has a space between Chinese characters: %q", file, m)
+		}
+	}
+}

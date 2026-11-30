@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -218,14 +219,15 @@ func render(c config, l lang, cat catalog, p page, agents []*agentView, shots ma
 		if err != nil {
 			return rendered{}, err
 		}
-		*dst = strings.Join(strings.Fields(s), " ")
+		*dst = joinHan(l, strings.Join(strings.Fields(s), " "))
 	}
 	main, err := execString(tmpl, "main", v)
 	if err != nil {
 		return rendered{}, err
 	}
+	main = joinHan(l, main)
 	v.Main = template.HTML(main)
-	schema, err := schemaFor(v, cat, faqs(main))
+	schema, err := schemaFor(v, cat, faqs(l, main))
 	if err != nil {
 		return rendered{}, err
 	}
@@ -423,6 +425,18 @@ func appVersion(file string) (string, error) {
 		return "", fmt.Errorf("%s: no version", file)
 	}
 	return m.Version, nil
+}
+
+// hanGap 是两个汉字之间的空格。模板里写成「{{.Name}} 的」，好让 Claude Code 这类西文名
+// 和中文之间留空；名字本身是中文（通义灵码）时这个空格就多余了。
+var hanGap = regexp.MustCompile(`(\p{Han}) +(\p{Han})`)
+
+func joinHan(l lang, s string) string {
+	if l.Code != "zh" {
+		return s
+	}
+	// 「码 的 文」这种首尾相接的空格，一遍替换只去掉一半，再跑一遍
+	return hanGap.ReplaceAllString(hanGap.ReplaceAllString(s, "$1$2"), "$1$2")
 }
 
 // lastModified 是这些文件在 git 里最后一次提交的日期；还没提交（本地预览）时用今天。

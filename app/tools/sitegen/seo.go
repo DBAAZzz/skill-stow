@@ -20,12 +20,23 @@ var (
 	tagRe = regexp.MustCompile(`<[^>]+>`)
 )
 
-func faqs(main string) []faq {
+func faqs(l lang, main string) []faq {
 	var out []faq
 	for _, m := range qaRe.FindAllStringSubmatch(main, -1) {
-		out = append(out, faq{Q: plain(m[1]), A: plain(m[2])})
+		out = append(out, faq{Q: plainIn(l, m[1]), A: plainIn(l, m[2])})
 	}
 	return out
+}
+
+// 去掉标签时换成了空格，中文里链接前后就多出「可以 从源码构建 。」这样的空格
+var hanPunctGap = regexp.MustCompile(` +([，。、：；！？）」])|([（「]) +`)
+
+func plainIn(l lang, s string) string {
+	s = plain(s)
+	if l.Code == "zh" {
+		s = hanPunctGap.ReplaceAllString(joinHan(l, s), "$1$2")
+	}
+	return s
 }
 
 func plain(s string) string {
