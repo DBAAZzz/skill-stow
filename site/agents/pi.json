@@ -1,0 +1,35 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md",
+      "official": true
+    },
+    {
+      "title": "Settings",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/settings.md",
+      "official": true
+    },
+    {
+      "title": "Pi Packages",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "Run <code>pi config</code> to turn discovered resources, including skills, on or off. It starts with your personal configuration; press Tab to switch scope, or run <code>pi config --local</code> to start with project overrides. In <code>settings.json</code>, resource lists also accept <code>-path</code> to drop one exact path and <code>!pattern</code> to drop glob matches.",
+    "zh": "运行 <code>pi config</code> 即可启用或停用已发现的资源（包括 Skill）。它默认打开个人配置，按 Tab 切换范围，或运行 <code>pi config --local</code> 直接编辑项目配置。在 <code>settings.json</code> 中，资源列表还支持用 <code>-path</code> 排除某个确切路径、用 <code>!pattern</code> 排除匹配的路径。"
+  },
+  "notes": [
+    {
+      "en": "Frontmatter <code>disable-model-invocation: true</code> keeps a skill out of automatic selection while its <code>/skill:name</code> command still works.",
+      "zh": "frontmatter 中的 <code>disable-model-invocation: true</code> 会让模型不再自动选用该 Skill，<code>/skill:name</code> 命令仍然可用。"
+    },
+    {
+      "en": "Project <code>.agents/skills</code> folders are found from the working directory up through its parents, stopping at the repository root.",
+      "zh": "项目中的 <code>.agents/skills</code> 会从当前工作目录逐级向上查找，到仓库根目录为止。"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "WorkBuddy 技能系统深度指南",
+      "url": "https://developer.cloud.tencent.com/article/2693324",
+      "official": false
+    },
+    {
+      "title": "vercel-labs/skills: supported agents",
+      "url": "https://github.com/vercel-labs/skills/blob/main/docs/agents.md",
+      "official": false
+    }
+  ],
+  "toggle": "unknown"
+}

@@ -1,0 +1,19 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://docs.cline.bot/customization/skills",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "Open the Skills tab (the scale icon at the bottom of the Cline panel) and switch off the toggle next to the skill. Skills are on by default once Cline discovers them.",
+    "zh": "点击 Cline 面板底部的天平图标，打开 Skills 标签，关闭该 Skill 旁的开关即可。Cline 发现的 Skill 默认处于启用状态。"
+  },
+  "precedence": {
+    "en": "When a global skill and a project skill share a name, the global one wins.",
+    "zh": "全局 Skill 与项目 Skill 同名时，以全局 Skill 为准。"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Agent skills",
+      "url": "https://junie.jetbrains.com/docs/agent-skills.html",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "disable": {
+    "en": "In Junie CLI, <code>/skills</code> lists every discovered skill and lets you turn each one on or off.",
+    "zh": "在 Junie CLI 中，<code>/skills</code> 会列出所有已发现的 Skill，并可逐个开启或关闭。"
+  },
+  "precedence": {
+    "en": "A project skill overrides a user skill with the same name, which is then ignored.",
+    "zh": "项目 Skill 会覆盖同名的用户 Skill，后者将被忽略。"
+  },
+  "notes": [
+    {
+      "en": "On Windows the user folder is <code>%USERPROFILE%\\.junie\\skills</code>. A folder without <code>SKILL.md</code> isn't recognized as a skill.",
+      "zh": "Windows 上的用户目录是 <code>%USERPROFILE%\\.junie\\skills</code>。没有 <code>SKILL.md</code> 的文件夹不会被识别为 Skill。"
+    }
+  ]
+}

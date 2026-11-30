@@ -1,0 +1,21 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://kiro.dev/docs/skills/",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "precedence": {
+    "en": "Workspace skills win over global skills with the same name.",
+    "zh": "工作区 Skill 优先于同名的全局 Skill。"
+  },
+  "notes": [
+    {
+      "en": "Global skills in <code>~/.kiro/skills</code> work in the Kiro IDE and Kiro CLI, but not on the web or mobile. <code>$ARGUMENTS</code> substitution in a skill body is CLI-only.",
+      "zh": "<code>~/.kiro/skills</code> 中的全局 Skill 适用于 Kiro IDE 和 Kiro CLI，Web 与移动端不支持。Skill 正文中的 <code>$ARGUMENTS</code> 参数替换目前只有 CLI 支持。"
+    }
+  ]
+}

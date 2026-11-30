@@ -1,0 +1,19 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Skills",
+      "url": "https://platform.iflow.cn/en/cli/examples/skill",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "precedence": {
+    "en": "Project skills take precedence over global skills.",
+    "zh": "项目 Skill 优先于全局 Skill。"
+  },
+  "reload": {
+    "en": "Run <code>/skills refresh</code> to rescan and register skills; if a skill is unavailable, the registry usually hasn't been refreshed.",
+    "zh": "运行 <code>/skills refresh</code> 重新扫描并注册 Skill；Skill 不可用时，多半是还没有刷新。"
+  }
+}

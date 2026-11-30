@@ -1,0 +1,16 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "技能（Skill）",
+      "url": "https://docs.trae.cn/ide_skills",
+      "official": true
+    }
+  ],
+  "toggle": "yes",
+  "mergeInto": "trae",
+  "disable": {
+    "en": "Trae CN uses the same settings list as Trae to switch a skill off.",
+    "zh": "Trae CN 与 Trae 一样，在「设置 &gt; 技能与命令」中启用或禁用 Skill。"
+  }
+}

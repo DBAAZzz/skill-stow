@@ -111,7 +111,7 @@ If you'd rather not run a downloaded binary, build it yourself as described in [
 
 Skill Stow scans the skill folders of 32 agents, including Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf, Cline, Kiro, Trae, Qwen Code, Qoder, CodeBuddy and ZCode. See [`app/internal/library/agents.go`](app/internal/library/agents.go) for the full list. If yours isn't detected, add its skill folder in Settings › Agents.
 
-Turning a single skill on or off depends on the agent's own config. Five agents support it today:
+Skill Stow turns a single skill on or off by writing the agent's own config. It does this for five agents today:
 
 | Agent | Config written |
 |---|---|
@@ -121,7 +121,7 @@ Turning a single skill on or off depends on the agent's own config. Five agents 
 | OpenCode | `~/.config/opencode/opencode.jsonc` or `opencode.json` |
 | ZCode | `~/.zcode/cli/config.json` |
 
-Skills in other agents show as Always On. If the app can't parse a config file, the skill's state shows as Unknown and the app doesn't write to that file.
+For agents that can turn a skill off themselves (Pi, Cline, GitHub Copilot and others), the app shows Set in Agent; [skillstow.xyz/agents](https://skillstow.xyz/agents/#toggle) lists how each one does it. Skills in the remaining agents show as Always On. If the app can't parse a config file, the skill's state shows as Unknown and the app doesn't write to that file.
 
 ## Files the app changes on your machine
 

@@ -1,0 +1,25 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Agent Skills",
+      "url": "https://docs.augmentcode.com/cli/skills",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "disable": {
+    "en": "Augment only offers broader switches: <code>--no-skills</code> turns off discovery entirely, and <code>enableSkillCommands: false</code> in <code>settings.json</code> removes the slash commands.",
+    "zh": "Augment 只提供整体开关：<code>--no-skills</code> 完全关闭 Skill 发现，<code>settings.json</code> 中的 <code>enableSkillCommands: false</code> 会移除斜杠命令。"
+  },
+  "precedence": {
+    "en": "When names clash, the skill from the higher-precedence location is used, and <code>~/.augment/skills</code> ranks highest.",
+    "zh": "同名时使用优先级更高位置的 Skill，<code>~/.augment/skills</code> 优先级最高。"
+  },
+  "notes": [
+    {
+      "en": "Augment CLI also searches <code>.augment/skills</code>, <code>.claude/skills</code> and <code>.agents/skills</code> in the current directory and its parents, up to the git repository root.",
+      "zh": "Augment CLI 还会在当前目录及其上级目录中查找 <code>.augment/skills</code>、<code>.claude/skills</code> 与 <code>.agents/skills</code>，直到 git 仓库根。"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "loadMarkdownSkills.ts",
+      "url": "https://github.com/continuedev/continue/blob/main/core/config/markdown/loadMarkdownSkills.ts",
+      "official": true
+    }
+  ],
+  "toggle": "unknown"
+}

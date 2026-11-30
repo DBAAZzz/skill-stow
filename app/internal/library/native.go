@@ -44,6 +44,17 @@ func (k StateKind) Label() string {
 	return locales.AgentStateUnknown()
 }
 
+// StateLabel 是 Agent id 对一个技能的状态词。Agent 自己能停用单个技能、只是这里
+// 还不会写它的设置时，不说「始终启用」，说去 Agent 里设置。
+func StateLabel(id string, k StateKind) string {
+	if k == StateUnsupported {
+		if a, ok := agentByID(nil, id); ok && a.SelfToggle {
+			return locales.AgentStateSetInAgent()
+		}
+	}
+	return k.Label()
+}
+
 type AgentState struct {
 	Kind                  StateKind
 	Discoverable, Enabled bool

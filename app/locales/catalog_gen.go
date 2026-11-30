@@ -1498,6 +1498,20 @@ func (msgs Messages) AgentStateAlwaysOn() string {
 	return Catalog.Format(msgs.locale, "agentStateAlwaysOn", nil)
 }
 
+// AgentStateSetInAgent says "在 Agent 中设置"
+// in the language the app shows.
+//
+// Agent 自己能停用单个技能，但这里还不会写它的设置
+func AgentStateSetInAgent() string { return In(i18n.Locale()).AgentStateSetInAgent() }
+
+// AgentStateSetInAgent says "在 Agent 中设置"
+// in the language of msgs.
+//
+// Agent 自己能停用单个技能，但这里还不会写它的设置
+func (msgs Messages) AgentStateSetInAgent() string {
+	return Catalog.Format(msgs.locale, "agentStateSetInAgent", nil)
+}
+
 // AgentStateProjectUnreadable says "无法读取 {project} 的项目配置。"
 // in the language the app shows.
 //
@@ -5616,6 +5630,22 @@ func InspectorAlwaysOnTip(agent string) string { return In(i18n.Locale()).Inspec
 // 详情栏「始终启用」的提示
 func (msgs Messages) InspectorAlwaysOnTip(agent string) string {
 	return Catalog.Format(msgs.locale, "inspectorAlwaysOnTip", map[string]any{"agent": agent})
+}
+
+// InspectorSetInAgentTip says "{agent} 自己可以停用这个 Skill，但 Skill Stow 还不会写这项设置。请在 {agent} …"
+// in the language the app shows.
+//
+// 详情栏「在 Agent 中设置」的提示
+func InspectorSetInAgentTip(agent string) string {
+	return In(i18n.Locale()).InspectorSetInAgentTip(agent)
+}
+
+// InspectorSetInAgentTip says "{agent} 自己可以停用这个 Skill，但 Skill Stow 还不会写这项设置。请在 {agent} …"
+// in the language of msgs.
+//
+// 详情栏「在 Agent 中设置」的提示
+func (msgs Messages) InspectorSetInAgentTip(agent string) string {
+	return Catalog.Format(msgs.locale, "inspectorSetInAgentTip", map[string]any{"agent": agent})
 }
 
 // InspectorRemoveLinkTip says "删除在 {agent} Skill 目录里建的链接"

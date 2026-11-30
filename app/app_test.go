@@ -512,7 +512,7 @@ func TestSettingsWindow(t *testing.T) {
 			t.Errorf("目录不应再用点号连成一行：%q", gone)
 		}
 	}
-	for _, want := range []string{"在项目里查看的目录", ".claude/skills/", "还有 20 个…", "添加文件夹…"} {
+	for _, want := range []string{"在项目里查看的目录", ".claude/skills/", moreDirs(), "添加文件夹…"} {
 		if !st.HasText(want) {
 			t.Errorf("项目缺少 %q：%q", want, st.Texts())
 		}
@@ -525,7 +525,7 @@ func TestSettingsWindow(t *testing.T) {
 		t.Errorf("应显示移除失败的原因：%q", a.set.err)
 	}
 	st.Scroll(480, 300, 0, 280)
-	if err := st.Click("还有 20 个…"); err != nil {
+	if err := st.Click(moreDirs()); err != nil {
 		t.Fatal(err)
 	}
 	if !st.HasText(".agent/skills/") {

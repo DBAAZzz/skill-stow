@@ -1,0 +1,19 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "技能（Skills）",
+      "url": "https://help.aliyun.com/zh/lingma/guide-for-using-skills",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "precedence": {
+    "en": "Project skills override user skills with the same name.",
+    "zh": "同名时，项目级 Skill 覆盖用户级 Skill。"
+  },
+  "reload": {
+    "en": "After copying a skill in by hand, restart the IDE; typing <code>/</code> in the chat then lists the loaded skills.",
+    "zh": "手动拷贝 Skill 后需重启 IDE，之后在对话框输入 <code>/</code> 即可查看已加载的 Skill 列表。"
+  }
+}

@@ -21,8 +21,12 @@ cd ../site && npx wrangler deploy      # 手动部署 dist/（需先 npx wrangle
 ## 页面从哪来
 
 - 首页、`/agent-skills/`（指南长文）、`/agents/`（目录对照表）各一份模板。
-- `/agents/<id>/` 每个 Agent 一页，数据来自 `library.Catalog`：在 `internal/library/agents.go` 加了 Agent，重新生成就多一页。
-- 能按 Skill 开关的 Agent 及其配置写法在 `app/tools/sitegen/agents.go` 的 `nativeConfigs`，测试会核对它和 `library.NativeToggleSupported` 一致。
+- `/agents/<id>/` 每个 Agent 一页，三类事实分开来源：
+  - 目录路径来自 `library.Catalog`（`internal/library/agents.go`），和应用扫描用的是同一份。
+  - Agent 本身的事实写在 `site/agents/<id>.json`，按它的官方文档写：`toggle` 是它自己能不能不删文件就停用单个 Skill（`yes` 文档写了做法，`no` 查过文档没有，`unknown` 找不到官方文档），`disable` 是做法或最接近的办法，`precedence`、`reload`、`notes` 是同名优先级、改动后如何生效等独有说明，`sources` 是出处，`verified` 是核对日期。中英两份都要写，可以带 `<code>`。这里不写目录路径。
+  - Skill Stow 能替它切换开关的 Agent 及写入的配置在 `app/tools/sitegen/agents.go` 的 `nativeConfigs`，测试会核对它和 `library.NativeToggleSupported` 一致。应用能切换的，json 里的 `toggle` 必须是 `yes`；反过来不要求。
+- 在 Catalog 里加了 Agent 要同时加它的 json，否则生成会报错。改了某个 Agent 的目录，对照官方文档核对一遍并更新 `verified`：Agent 页的修改日期只看自己的 json 和模板，不随 `agents.go` 一起变。
+- 同一产品的地区版（Trae CN、Qoder CN）在 json 里写 `mergeInto`，并进主版的页面成为一节；旧地址由生成的 `_redirects` 301 跳到主版页面。
 - 首页的 Agent 图标墙和开关演示里的图标读自应用的 `app/agents.go`（`brands` 表）和 `app/assets/agents/`，和应用里画法一致；表里出现生成器不认识的写法时构建会报错。
 - 首页的特写卡片是截图的一块：`{{crop "security" x0 y0 x1 y1 "说明"}}`，坐标是 2x 截图上的像素，中英文截图版面略有差别，两份页面各写各的坐标。截图重新生成后，对照一下首屏和「检查」那一屏的扫描高亮是否还对得上。
 - `sitemap.xml`（带 hreflang）、`robots.txt`、`llms.txt` 和每页的 JSON-LD 由生成器写出。页面里写成 `<details class="qa">` 的问答会自动进 FAQPage。

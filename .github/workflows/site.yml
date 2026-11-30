@@ -21,6 +21,8 @@ on:
     paths:
       - site/**
       - app/tools/sitegen/**
+      - app/internal/library/agents.go
+      - app/internal/library/native.go
       - app/agents.go
       - .github/workflows/site.yml
   workflow_dispatch:

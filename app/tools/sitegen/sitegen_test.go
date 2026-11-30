@@ -58,8 +58,18 @@ func buildSite() (string, map[string]string, error) {
 	if err != nil {
 		return out, nil, err
 	}
-	if want := (2 * (3 + len(library.Catalog))) + 1; n != want {
-		return out, nil, fmt.Errorf("built %d pages, want %d (home, guide, agent index and one page per agent in each language, plus 404)", n, want)
+	infos, err := loadInfos("../../../site")
+	if err != nil {
+		return out, nil, err
+	}
+	merged := 0
+	for _, info := range infos {
+		if info.MergeInto != "" {
+			merged++
+		}
+	}
+	if want := (2 * (3 + len(library.Catalog) - merged)) + 1; n != want {
+		return out, nil, fmt.Errorf("built %d pages, want %d (home, guide, agent index and one page per agent that isn't merged into another, in each language, plus 404)", n, want)
 	}
 	pages := map[string]string{}
 	err = filepath.WalkDir(out, func(p string, d os.DirEntry, err error) error {
@@ -193,8 +203,11 @@ func TestHomeShowsEveryAgentWithALinkToItsPage(t *testing.T) {
 	for file, prefix := range map[string]string{"index.html": "", "zh/index.html": "/zh"} {
 		body := pages[file]
 		for _, a := range library.Catalog {
-			want := `<a href="` + prefix + `/agents/` + a.ID + `/" data-name=`
-			if !strings.Contains(body, want) {
+			page := `/agents/` + a.ID + `/"`
+			if m := mergedInto(t, a.ID); m != "" {
+				page = `/agents/` + m + `/#` + a.ID + `"`
+			}
+			if want := `<a href="` + prefix + page + ` data-name=`; !strings.Contains(body, want) {
 				t.Errorf("%s: agent wall has no tile linking to %s", file, a.ID)
 			}
 		}
@@ -223,5 +236,114 @@ func TestFaviconWorksInBrowsersAndGoogleResults(t *testing.T) {
 	}
 	if !strings.Contains(pages["index.html"], `href="/favicon.ico"`) {
 		t.Error("pages don't link /favicon.ico")
+	}
+}
+
+func mergedInto(t *testing.T, id string) string {
+	t.Helper()
+	infos, err := loadInfos("../../../site")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return infos[id].MergeInto
+}
+
+// 页面回答「能不能停用单个 Skill」看的是 Agent 自己的文档，不是 Skill Stow 实现了没有：
+// Pi 能用 pi config 停用，应用还不会替它写，页面也不能说它不支持。
+func TestAgentPagesDescribeTheAgentsOwnToggleNotTheApps(t *testing.T) {
+	_, pages := builtSite(t)
+	if library.NativeToggleSupported("pi") {
+		t.Skip("Skill Stow toggles Pi now; pick another agent the app can't toggle yet")
+	}
+	for file, want := range map[string]string{"agents/pi/index.html": "can turn off a single skill", "zh/agents/pi/index.html": "可以在不删除文件的情况下单独停用"} {
+		body := pages[file]
+		if !strings.Contains(body, want) || !strings.Contains(body, "pi config") {
+			t.Errorf("%s doesn't say Pi can turn off a single skill with pi config", file)
+		}
+		for _, wrong := range []string{"does not support per-skill toggles", "describes no setting", "没有单独停用"} {
+			if strings.Contains(body, wrong) {
+				t.Errorf("%s still says Pi can't turn off a skill (%q)", file, wrong)
+			}
+		}
+	}
+}
+
+func TestEveryAgentPageCitesWhereItsFactsComeFrom(t *testing.T) {
+	_, pages := builtSite(t)
+	infos, err := loadInfos("../../../site")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, a := range library.Catalog {
+		page := a.ID
+		if m := infos[a.ID].MergeInto; m != "" {
+			page = m
+		}
+		for _, prefix := range []string{"", "zh/"} {
+			body := pages[prefix+"agents/"+page+"/index.html"]
+			for _, s := range infos[a.ID].Sources {
+				if !strings.Contains(body, `href="`+s.URL+`"`) {
+					t.Errorf("%sagents/%s/ doesn't link %s's source %s", prefix, page, a.ID, s.URL)
+				}
+			}
+			if !strings.Contains(body, `"citation"`) {
+				t.Errorf("%sagents/%s/: JSON-LD has no citation", prefix, page)
+			}
+		}
+	}
+}
+
+// 并进别的页面的 Agent，旧地址要永久跳过去，已经收录的地址不会变成 404。
+func TestMergedAgentPagesRedirectToTheMergedPage(t *testing.T) {
+	out, pages := builtSite(t)
+	b, err := os.ReadFile(filepath.Join(out, "_redirects"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	infos, err := loadInfos("../../../site")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for id, info := range infos {
+		if info.MergeInto == "" {
+			continue
+		}
+		for _, prefix := range []string{"", "/zh"} {
+			want := prefix + "/agents/" + id + "/ " + prefix + "/agents/" + info.MergeInto + "/ 301"
+			if !strings.Contains(string(b), want) {
+				t.Errorf("_redirects lacks %q", want)
+			}
+			if _, ok := pages[strings.TrimPrefix(prefix+"/agents/"+id+"/index.html", "/")]; ok {
+				t.Errorf("%s/agents/%s/ is still generated although it's merged into %s", prefix, id, info.MergeInto)
+			}
+			if body := pages[strings.TrimPrefix(prefix+"/agents/"+info.MergeInto+"/index.html", "/")]; !strings.Contains(body, `id="`+id+`"`) {
+				t.Errorf("%s/agents/%s/ has no section for %s", prefix, info.MergeInto, id)
+			}
+		}
+	}
+}
+
+func TestAgentDataMustBackItsToggleClaimWithASource(t *testing.T) {
+	official := []source{{Title: "Skills", URL: "https://example.com/skills", Official: true}}
+	community := []source{{Title: "A list", URL: "https://example.com/list"}}
+	how := text{"en": "Run a command.", "zh": "运行命令。"}
+	for name, c := range map[string]struct {
+		id   string
+		info agentInfo
+	}{
+		"the app toggles it, so the agent supports it": {"claude-code", agentInfo{Verified: "2026-11-30", Sources: official, Toggle: toggleNo}},
+		"the app's SelfToggle must agree":              {"cursor", agentInfo{Verified: "2026-11-30", Sources: official, Toggle: toggleYes, Disable: how}},
+		"supported needs the way to do it":             {"pi", agentInfo{Verified: "2026-11-30", Sources: official, Toggle: toggleYes}},
+		"a claim needs an official source":             {"cursor", agentInfo{Verified: "2026-11-30", Sources: community, Toggle: toggleNo}},
+		"text needs both languages":                    {"pi", agentInfo{Verified: "2026-11-30", Sources: official, Toggle: toggleYes, Disable: text{"en": "Run a command."}}},
+		"checked on a real past date":                  {"pi", agentInfo{Verified: "2999-01-01", Sources: official, Toggle: toggleYes, Disable: how}},
+	} {
+		if err := c.info.check(c.id); err == nil {
+			t.Errorf("%s: %s data was accepted", name, c.id)
+		}
+	}
+	ok := agentInfo{Verified: "2026-11-30", Sources: official, Toggle: toggleYes, Disable: how}
+	if err := ok.check("pi"); err != nil {
+		t.Errorf("valid data rejected: %v", err)
 	}
 }

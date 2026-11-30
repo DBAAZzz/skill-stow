@@ -7,7 +7,8 @@ import (
 	"skillmanager/internal/library"
 )
 
-// agentView 是 Agent 页面要用的数据，全部由 library.Catalog 推出来。
+// agentView 是 Agent 页面要用的数据：目录来自 library.Catalog，Agent 本身的
+// 能力和出处来自 site/agents/<id>.json，应用能做什么来自 nativeConfigs 等。
 type agentView struct {
 	ID, Name string
 	Home     string
@@ -19,12 +20,31 @@ type agentView struct {
 	// ReadsShared 报告它在全局读通用目录 ~/.agents/skills
 	ReadsShared   bool
 	ProjectShared bool
-	Native        *nativeConfig // 能在应用里按技能启停时才有
-	PathKeyed     bool          // 按 SKILL.md 的路径记停用，不会连带别处的同名技能
-	BuiltinToggle bool          // 内置技能删了会回来，只能在配置里停用
-	Usage         bool          // 应用能从它的会话记录里统计调用次数
 	SharesWith    []*agentView  // 和它读同一个全局目录的其他 Agent
+	Related       []*agentView  // 和它读同一个目录（全局或项目里）的其他 Agent，页面底部推荐
 	Icon          template.HTML // 和应用里一样的方块图标
+
+	// 下面是 Agent 本身的事实，按官方文档写（site/agents/<id>.json）
+	Toggle     string // yes、no、unknown，见 agentInfo.Toggle
+	Disable    template.HTML
+	Precedence template.HTML
+	Reload     template.HTML
+	Notes      []template.HTML
+	Sources    []source
+	Official   bool   // 出处里有官方文档
+	Verified   string // 对照出处核对的日期
+	InfoFile   string // 资料文件，相对仓库根
+	// Href 是它的页面地址（不带语言前缀）；并进别的页面的 Agent 指向那一页里的小节
+	Href       string
+	MergedInto *agentView
+	Variants   []*agentView // 并进本页的地区版
+
+	// 下面是 Skill Stow 的能力，和 Agent 本身支持什么分开
+	Native        *nativeConfig // 应用能替它按技能启停时才有：改它自己的配置文件
+	PathKeyed     bool          // 应用按 SKILL.md 的路径记停用，不会连带别处的同名技能
+	BuiltinToggle bool          // 内置技能删了会回来，应用只能在配置里停用
+	Restart       bool          // 应用改了开关后，正在运行的会话要重启才生效
+	Usage         bool          // 应用能从它的会话记录里统计调用次数
 }
 
 type folderView struct {
@@ -70,15 +90,26 @@ enabled = false`},
 // usageAgents 是应用能从会话记录统计 skill 调用次数的 Agent。
 var usageAgents = []string{"claude-code", "codex"}
 
-func agentViews(localNames map[string]string) []*agentView {
+func agentViews(l lang, localNames map[string]string, infos map[string]*agentInfo) []*agentView {
 	var views []*agentView
+	byID := map[string]*agentView{}
 	for _, a := range library.Catalog {
+		info := infos[a.ID]
 		v := &agentView{
 			ID: a.ID, Name: a.Name, Home: a.Home, Skills: a.Skills,
 			Builtin: a.Builtin, Plugins: a.Plugins,
 			Native: nativeConfigs[a.ID], Usage: slices.Contains(usageAgents, a.ID),
 			// 与 library 的 pathKeyed、codexBuiltin 一致
 			PathKeyed: a.ID == "codex" || a.ID == "zcode", BuiltinToggle: a.ID == "codex" && len(a.Builtin) > 0,
+			// 与 library 的 setNative 一致：Claude Code 和 ZCode 每次都重读配置
+			Restart: nativeConfigs[a.ID] != nil && a.ID != "claude-code" && a.ID != "zcode",
+			Toggle:  info.Toggle, Disable: info.Disable.in(l.Code), Precedence: info.Precedence.in(l.Code),
+			Reload: info.Reload.in(l.Code), Sources: info.Sources, Verified: info.Verified,
+			Official: slices.ContainsFunc(info.Sources, func(s source) bool { return s.Official }),
+			InfoFile: "site/agents/" + a.ID + ".json", Href: "/agents/" + a.ID + "/",
+		}
+		for _, n := range info.Notes {
+			v.Notes = append(v.Notes, n.in(l.Code))
 		}
 		if n := localNames[a.ID]; n != "" {
 			v.Name = n
@@ -92,6 +123,14 @@ func agentViews(localNames map[string]string) []*agentView {
 		v.ReadsShared = slices.Contains(globalDirs(a), library.SharedDir)
 		v.ProjectShared = slices.Contains(a.Project, library.SharedDir)
 		views = append(views, v)
+		byID[a.ID] = v
+	}
+	for _, v := range views {
+		if m := infos[v.ID].MergeInto; m != "" {
+			v.MergedInto = byID[m]
+			v.Href = "/agents/" + m + "/#" + v.ID
+			byID[m].Variants = append(byID[m].Variants, v)
+		}
 	}
 	for i, a := range library.Catalog {
 		v := views[i]
@@ -113,6 +152,28 @@ func agentViews(localNames map[string]string) []*agentView {
 			}
 		}
 	}
+	// 推荐读同一目录的 Agent：先全局后项目里；同一页上的地区版和主版不互相推荐
+	for _, v := range views {
+		page := v
+		if v.MergedInto != nil {
+			page = v.MergedInto
+		}
+		add := func(o *agentView) {
+			if o != page && o.MergedInto != page && !slices.Contains(page.Related, o) {
+				page.Related = append(page.Related, o)
+			}
+		}
+		for _, f := range v.Global {
+			for _, o := range f.Readers {
+				add(o)
+			}
+		}
+		for _, f := range v.Project {
+			for _, o := range f.Readers {
+				add(o)
+			}
+		}
+	}
 	return views
 }
 
@@ -131,6 +192,17 @@ func nativeAgentsOf(agents []*agentView) []*agentView {
 	var out []*agentView
 	for _, a := range agents {
 		if a.Native != nil {
+			out = append(out, a)
+		}
+	}
+	return out
+}
+
+// togglersOf 是官方文档写了怎么停用单个 Skill 的 Agent，不管应用能不能替它切换。
+func togglersOf(agents []*agentView) []*agentView {
+	var out []*agentView
+	for _, a := range agents {
+		if a.Toggle == toggleYes {
 			out = append(out, a)
 		}
 	}

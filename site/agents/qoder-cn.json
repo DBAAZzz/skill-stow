@@ -1,0 +1,12 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "vercel-labs/skills: supported agents",
+      "url": "https://github.com/vercel-labs/skills/blob/main/docs/agents.md",
+      "official": false
+    }
+  ],
+  "toggle": "unknown",
+  "mergeInto": "qoder"
+}

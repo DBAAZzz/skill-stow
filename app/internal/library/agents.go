@@ -27,6 +27,9 @@ type Agent struct {
 	Plugins  string   // 插件目录，有 installed_plugins.json 时从中读内置技能
 	Builtin  []string // Agent 自带的内置技能目录：每个子目录是一个技能
 	Marks    []string // 装了才有的文件；为空时看 Home 里除 skills 以外有没有别的
+	// SelfToggle 报告 Agent 自己能不删文件就停用单个技能，但这里还不会写它的设置：
+	// 界面上提示去 Agent 里改，而不是说它一直开着。各家的做法见 site/agents/<id>.json
+	SelfToggle bool
 }
 
 // 通用目录：遵循 Agent Skills 规范的工具大多会读它。
@@ -50,43 +53,60 @@ var Catalog = []Agent{
 		Reads: []string{sharedDir}, Project: []string{".gemini/skills", sharedDir},
 		Marks: []string{".gemini/settings.json", ".gemini/oauth_creds.json", ".gemini/tmp"}},
 	{ID: "github-copilot", Name: "GitHub Copilot", Home: ".copilot", Skills: ".copilot/skills",
-		Reads: []string{sharedDir}, Project: []string{".github/skills", ".claude/skills", sharedDir}},
+		Reads: []string{sharedDir}, Project: []string{".github/skills", ".claude/skills", sharedDir}, SelfToggle: true},
 	{ID: "opencode", Name: "OpenCode", Home: ".config/opencode", Skills: ".config/opencode/skills",
 		Reads: []string{".claude/skills", sharedDir}, Project: []string{".opencode/skills", ".claude/skills", sharedDir}},
+	// Windsurf 的 Cascade 文档已并入 Devin Local：全局还读 Devin CLI 的目录和通用目录，
+	// 项目里 .devin/skills 是新名字，.windsurf/skills 仍然读
 	{ID: "windsurf", Name: "Windsurf", Home: ".codeium/windsurf", Skills: ".codeium/windsurf/skills",
-		Project: []string{".windsurf/skills"}},
+		Reads: []string{".config/devin/skills", sharedDir}, Project: []string{".windsurf/skills", ".devin/skills", sharedDir}},
 	{ID: "antigravity", Name: "Antigravity", Home: ".gemini/antigravity",
 		AltHomes: []string{".gemini/antigravity-cli"},
 		Skills:   ".gemini/config/skills",
-		Builtin:  []string{".gemini/antigravity/builtin/skills", ".gemini/antigravity-cli/builtin/skills"},
-		Project:  []string{sharedDir}},
-	{ID: "cline", Name: "Cline", Home: ".cline", Skills: sharedDir, Project: []string{sharedDir}},
-	{ID: "amp", Name: "Amp", Home: ".config/amp", Skills: ".config/agents/skills", Project: []string{sharedDir}},
+		// IDE 旧版的全局目录。CLI 版另外读 ~/.gemini/antigravity-cli/skills 和 Gemini CLI 的
+		// ~/.gemini/skills，但 App 和 IDE 不读：写进来会把只装 IDE 的人读不到的 Skill 算成读得到
+		Reads:   []string{".gemini/antigravity/skills"},
+		Builtin: []string{".gemini/antigravity/builtin/skills", ".gemini/antigravity-cli/builtin/skills"},
+		Project: []string{sharedDir}},
+	// Cline 不读通用目录：全局只有 ~/.cline/skills，项目里还读 .clinerules/skills 和 .claude/skills
+	{ID: "cline", Name: "Cline", Home: ".cline", Skills: ".cline/skills",
+		Project: []string{".cline/skills", ".clinerules/skills", ".claude/skills"}, SelfToggle: true},
+	{ID: "amp", Name: "Amp", Home: ".config/amp", Skills: ".config/agents/skills",
+		Reads: []string{".config/amp/skills", sharedDir, ".claude/skills"}, Project: []string{sharedDir, ".claude/skills"}},
 	{ID: "kiro", Name: "Kiro", Home: ".kiro", Skills: ".kiro/skills", Project: []string{".kiro/skills"}},
-	{ID: "trae", Name: "Trae", Home: ".trae", Skills: ".trae/skills", Project: []string{".trae/skills"}},
-	{ID: "trae-cn", Name: "Trae CN", Home: ".trae-cn", Skills: ".trae-cn/skills", Project: []string{".trae/skills"}},
-	{ID: "qwen", Name: "Qwen Code", Home: ".qwen", Skills: ".qwen/skills", Project: []string{".qwen/skills"}},
-	{ID: "qoder", Name: "Qoder", Home: ".qoder", Skills: ".qoder/skills", Project: []string{".qoder/skills"}},
+	{ID: "trae", Name: "Trae", Home: ".trae", Skills: ".trae/skills", Project: []string{".trae/skills"}, SelfToggle: true},
+	{ID: "trae-cn", Name: "Trae CN", Home: ".trae-cn", Skills: ".trae-cn/skills", Project: []string{".trae/skills"}, SelfToggle: true},
+	{ID: "qwen", Name: "Qwen Code", Home: ".qwen", Skills: ".qwen/skills", Reads: []string{sharedDir}, Project: []string{".qwen/skills", sharedDir}, SelfToggle: true},
+	{ID: "qoder", Name: "Qoder", Home: ".qoder", Skills: ".qoder/skills", Project: []string{".qoder/skills"}, SelfToggle: true},
 	{ID: "codebuddy", Name: "CodeBuddy", Home: ".codebuddy", Skills: ".codebuddy/skills",
-		Project: []string{".codebuddy/skills"}, Plugins: ".codebuddy/plugins"},
+		Project: []string{".codebuddy/skills"}, Plugins: ".codebuddy/plugins", SelfToggle: true},
 	{ID: "workbuddy", Name: "WorkBuddy", Home: ".workbuddy", Skills: ".workbuddy/skills",
 		Project: []string{".workbuddy/skills"}, Plugins: ".workbuddy/plugins"},
 	// ZCode 的用户和项目层都同时读 .zcode/skills 与 .agents/skills（apps/zcode-cli 的 skills 适配器）
 	{ID: "zcode", Name: "ZCode", Home: ".zcode", Skills: ".zcode/skills",
 		Reads: []string{sharedDir}, Project: []string{".zcode/skills", sharedDir}},
-	{ID: "droid", Name: "Droid", Home: ".factory", Skills: ".factory/skills", Project: []string{".factory/skills", sharedDir}},
-	{ID: "roo", Name: "Roo Code", Home: ".roo", Skills: ".roo/skills", Project: []string{".roo/skills"}},
-	{ID: "kilo", Name: "Kilo Code", Home: ".kilo", Skills: ".kilo/skills", Project: []string{sharedDir}},
-	{ID: "goose", Name: "Goose", Home: ".config/goose", Skills: ".config/goose/skills", Project: []string{".goose/skills"}},
-	{ID: "pi", Name: "Pi", Home: ".pi", Skills: ".pi/agent/skills", Reads: []string{sharedDir}, Project: []string{".pi/skills", sharedDir}},
-	{ID: "kimi", Name: "Kimi Code", Home: ".kimi", Skills: sharedDir, Project: []string{sharedDir}},
+	{ID: "droid", Name: "Droid", Home: ".factory", Skills: ".factory/skills", Reads: []string{sharedDir}, Project: []string{".factory/skills", sharedDir}, SelfToggle: true},
+	{ID: "roo", Name: "Roo Code", Home: ".roo", Skills: ".roo/skills", Reads: []string{sharedDir}, Project: []string{".roo/skills", sharedDir}},
+	{ID: "kilo", Name: "Kilo Code", Home: ".kilo", Skills: ".kilo/skills", Reads: []string{sharedDir}, Project: []string{".kilo/skills", sharedDir}},
+	// Goose 现在推荐通用目录，自己的和 Claude 的目录为兼容保留
+	{ID: "goose", Name: "Goose", Home: ".config/goose", Skills: ".config/goose/skills",
+		Reads: []string{sharedDir, ".claude/skills"}, Project: []string{".goose/skills", sharedDir, ".claude/skills"}},
+	{ID: "pi", Name: "Pi", Home: ".pi", Skills: ".pi/agent/skills", Reads: []string{sharedDir}, Project: []string{".pi/skills", sharedDir}, SelfToggle: true},
+	// Kimi Code CLI 的主目录是 ~/.kimi-code（KIMI_CODE_HOME）
+	{ID: "kimi", Name: "Kimi Code", Home: ".kimi-code", Skills: ".kimi-code/skills",
+		Reads: []string{sharedDir}, Project: []string{".kimi-code/skills", sharedDir}},
 	{ID: "qoder-cn", Name: "Qoder CN", Home: ".qoder-cn", Skills: ".qoder-cn/skills", Project: []string{".qoder/skills"}},
 	{ID: "iflow", Name: "iFlow CLI", Home: ".iflow", Skills: ".iflow/skills", Project: []string{".iflow/skills"}},
-	{ID: "crush", Name: "Crush", Home: ".config/crush", Skills: ".config/crush/skills", Project: []string{".crush/skills"}},
-	{ID: "augment", Name: "Augment", Home: ".augment", Skills: ".augment/skills", Project: []string{".augment/skills"}},
-	{ID: "continue", Name: "Continue", Home: ".continue", Skills: ".continue/skills", Project: []string{".continue/skills"}},
-	{ID: "openhands", Name: "OpenHands", Home: ".openhands", Skills: ".openhands/skills", Project: []string{".openhands/skills"}},
-	{ID: "junie", Name: "Junie", Home: ".junie", Skills: ".junie/skills", Project: []string{".junie/skills"}},
+	{ID: "crush", Name: "Crush", Home: ".config/crush", Skills: ".config/crush/skills",
+		Reads:   []string{".config/agents/skills", sharedDir, ".claude/skills"},
+		Project: []string{".crush/skills", sharedDir, ".claude/skills", ".cursor/skills"}, SelfToggle: true},
+	{ID: "augment", Name: "Augment", Home: ".augment", Skills: ".augment/skills",
+		Reads: []string{".claude/skills", sharedDir}, Project: []string{".augment/skills", ".claude/skills", sharedDir}},
+	// Continue 没有 Skill 文档，目录按源码 core/config/markdown/loadMarkdownSkills.ts
+	{ID: "continue", Name: "Continue", Home: ".continue", Skills: ".continue/skills", Project: []string{".continue/skills", ".claude/skills"}},
+	// OpenHands 推荐通用目录，.openhands/skills 作为旧目录仍然读
+	{ID: "openhands", Name: "OpenHands", Home: ".openhands", Skills: ".openhands/skills", Reads: []string{sharedDir}, Project: []string{".openhands/skills", sharedDir}, SelfToggle: true},
+	{ID: "junie", Name: "Junie", Home: ".junie", Skills: ".junie/skills", Reads: []string{sharedDir}, Project: []string{".junie/skills", sharedDir}, SelfToggle: true},
 	{ID: "lingma", Name: "Lingma", Local: locales.AgentLingma, Home: ".lingma", Skills: ".lingma/skills", Project: []string{".lingma/skills"}},
 }
 
@@ -185,7 +205,17 @@ func ProjectDirAgent(rel string) string {
 			return a.ID
 		}
 	}
-	return ""
+	// 只有一个 Agent 读的目录也算它的（如 Cline 的 .clinerules/skills）
+	owner := ""
+	for _, a := range Catalog {
+		if slices.Contains(a.Project, rel) {
+			if owner != "" {
+				return ""
+			}
+			owner = a.ID
+		}
+	}
+	return owner
 }
 
 // ProjectDirName 是项目里一个技能目录的叫法：通用目录，或它的主人。

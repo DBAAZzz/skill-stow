@@ -1,0 +1,21 @@
+{
+  "verified": "2026-11-30",
+  "sources": [
+    {
+      "title": "Using Skills",
+      "url": "https://github.com/aaif-goose/goose/blob/main/documentation/docs/guides/context-engineering/using-skills.md",
+      "official": true
+    }
+  ],
+  "toggle": "no",
+  "reload": {
+    "en": "Goose adds the skills it discovers to its instructions when a session starts.",
+    "zh": "Goose 在会话开始时把发现的 Skill 加入指令。"
+  },
+  "notes": [
+    {
+      "en": "Goose's guide now recommends <code>~/.agents/skills</code> and <code>.agents/skills</code>, and keeps the Goose and Claude folders for backward compatibility.",
+      "zh": "Goose 文档现在推荐使用 <code>~/.agents/skills</code> 与 <code>.agents/skills</code>，Goose 和 Claude 的目录作为向后兼容保留。"
+    }
+  ]
+}

@@ -640,6 +640,10 @@
   "@agentStateAlwaysOn": {
     "description": "Agent 读得到这个技能，但这里改不了它的启用设置"
   },
+  "agentStateSetInAgent": "在 Agent 中设置",
+  "@agentStateSetInAgent": {
+    "description": "Agent 自己能停用单个技能，但这里还不会写它的设置"
+  },
   "agentStateProjectUnreadable": "无法读取 {project} 的项目配置。",
   "@agentStateProjectUnreadable": {
     "description": "Gemini：某个项目的配置读不了",
@@ -2621,6 +2625,15 @@
   "inspectorAlwaysOnTip": "{agent} 读得到这个 Skill，但没有可以在这里修改的启用设置，所以一直开着",
   "@inspectorAlwaysOnTip": {
     "description": "详情栏「始终启用」的提示",
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "inspectorSetInAgentTip": "{agent} 自己可以停用这个 Skill，但 Skill Stow 还不会写这项设置。请在 {agent} 中修改，或将它从 {agent} 的目录移出",
+  "@inspectorSetInAgentTip": {
+    "description": "详情栏「在 Agent 中设置」的提示",
     "placeholders": {
       "agent": {
         "type": "String"

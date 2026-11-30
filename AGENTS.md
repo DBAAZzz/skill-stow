@@ -91,7 +91,7 @@ README 的截图在 `docs/screenshots/zh/`、`docs/screenshots/en/`，每个功�
 
 官网 skillstow.xyz 的模板和文案在 `site/`，由 `app/tools/sitegen` 生成，`main` 有改动时由 `.github/workflows/site.yml` 部署到 Cloudflare（只有静态资源的 Worker `skill-stow`，配置在 `site/wrangler.jsonc`）。用法和约定见 [site/README.md](site/README.md)。
 
-- 每个 Agent 一页，数据来自 `internal/library/agents.go`；首页图标墙读应用 `app/agents.go` 的 `brands` 表。改了 Agent 目录、图标或能开关的 Agent，跑一遍 `go test ./tools/sitegen`。
+- 每个 Agent 一页：目录路径来自 `internal/library/agents.go`，Agent 本身能否停用单个 Skill、官方出处和独有说明来自 `site/agents/<id>.json`（按 Agent 的官方文档写，和应用实现了什么无关）；首页图标墙读应用 `app/agents.go` 的 `brands` 表。新增 Agent 要同时加它的 json，改了 Agent 目录要对照官方文档核对并更新 json 里的 `verified`；改了目录、图标或能开关的 Agent，跑一遍 `go test ./tools/sitegen`。
 - README 截图（`docs/screenshots/`）网站也在用，重新生成后网站跟着更新。
 - 官网不是应用界面，不走 `locales/`，但同样中英两份一起改，同样不用点号拼接信息。
 

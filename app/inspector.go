@@ -230,13 +230,17 @@ func (a *app) agentToggle(c *ui.Context, s *library.Skill, ag library.Agent, fir
 			color = colDanger
 		case library.StateUnsupported:
 			if !added {
-				label = st.Kind.Label()
+				label = library.StateLabel(ag.ID, st.Kind)
 			}
 		}
 		// 状态词靠右，和开关的距离每行一样
 		word := ui.Text(c, label).MinWidth(52).Shrink(0).TextAlign(ui.End).FontSize(12).TextColor(color).SingleLine()
 		if st.Kind == library.StateUnsupported && !added {
-			word.Tooltip(locales.InspectorAlwaysOnTip(ag.DisplayName()))
+			if ag.SelfToggle {
+				word.Tooltip(locales.InspectorSetInAgentTip(ag.DisplayName()))
+			} else {
+				word.Tooltip(locales.InspectorAlwaysOnTip(ag.DisplayName()))
+			}
 		}
 		if removable {
 			if linkButton(c, locales.ActionRemove()).Width(30).Justify(ui.End).Shrink(0).Tooltip(locales.InspectorRemoveLinkTip(ag.DisplayName())).Clicked() {
@@ -365,7 +369,7 @@ func (a *app) projectSkillPane(c *ui.Context, s *library.Skill) {
 						if st.Kind == library.StateUnknown {
 							color = colDanger
 						}
-						ui.Text(c, st.Kind.Label()).FontSize(12).TextColor(color).SingleLine().Shrink(0)
+						ui.Text(c, library.StateLabel(r.Agent, st.Kind)).FontSize(12).TextColor(color).SingleLine().Shrink(0)
 					}
 				})
 			}

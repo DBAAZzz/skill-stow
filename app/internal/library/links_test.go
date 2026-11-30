@@ -20,6 +20,14 @@ func linkHome(t *testing.T, agents ...string) (home string, h func(string) strin
 	return home, h
 }
 
+// withAgent 在这个测试里临时多认一个 Agent，用来覆盖目录表里眼下没有的形态。
+func withAgent(t *testing.T, a Agent) {
+	t.Helper()
+	saved := Catalog
+	Catalog = append(slices.Clone(Catalog), a)
+	t.Cleanup(func() { Catalog = saved })
+}
+
 func writeSkill(t *testing.T, dir, body string) {
 	t.Helper()
 	must(t, os.MkdirAll(dir, 0o755))
@@ -50,25 +58,26 @@ func TestStoppingOneAgentKeepsTheLinkAnotherAgentGotFromIt(t *testing.T) {
 }
 
 func TestLinkStaysValidWhenTheAgentDirIsItselfALink(t *testing.T) {
-	// Given dotfiles 管理：~/.codeium/windsurf/skills 是指向 ~/dotfiles/windsurf-skills 的链接
-	home, h := linkHome(t, "windsurf")
+	// Given dotfiles 管理：~/.kiro/skills 是指向 ~/dotfiles/kiro-skills 的链接
+	home, h := linkHome(t, "kiro")
 	writeSkill(t, h(".agents/skills/foo"), "")
-	must(t, os.MkdirAll(h("dotfiles/windsurf-skills"), 0o755))
-	mustLink(t, h("dotfiles/windsurf-skills"), h(".codeium/windsurf/skills"))
+	must(t, os.MkdirAll(h("dotfiles/kiro-skills"), 0o755))
+	mustLink(t, h("dotfiles/kiro-skills"), h(".kiro/skills"))
 	l := Scan(home)
 
-	// When 对 Windsurf 启用
-	must(t, l.AddToAgent(l.ByID("mine:foo"), "windsurf"))
+	// When 对 Kiro 启用
+	must(t, l.AddToAgent(l.ByID("mine:foo"), "kiro"))
 
 	// Then 链接能读到技能
-	if _, err := os.Stat(h(".codeium/windsurf/skills/foo/SKILL.md")); err != nil {
+	if _, err := os.Stat(h(".kiro/skills/foo/SKILL.md")); err != nil {
 		t.Fatalf("Agent 目录是链接时，建的相对链接解析错了：%v", err)
 	}
 }
 
 func TestTidyNeverRemovesTheSkillLibraryEntryForAgentsWhoseOwnDirIsTheLibrary(t *testing.T) {
-	// Given 装了 Cline（自己的目录就是技能库），技能库里那一项是 ~/dev/foo 的链接
-	home, h := linkHome(t, "cline", "cursor")
+	// Given 装了一个自己的目录就是技能库的 Agent，技能库里那一项是 ~/dev/foo 的链接
+	withAgent(t, Agent{ID: "shared-only", Name: "Shared Only", Home: ".shared-only", Skills: sharedDir, Project: []string{sharedDir}})
+	home, h := linkHome(t, "shared-only", "cursor")
 	writeSkill(t, h("dev/foo"), "")
 	must(t, os.MkdirAll(h(".agents/skills"), 0o755))
 	mustLink(t, h("dev/foo"), h(".agents/skills/foo"))
@@ -79,16 +88,16 @@ func TestTidyNeverRemovesTheSkillLibraryEntryForAgentsWhoseOwnDirIsTheLibrary(t 
 	if len(foo.Redundant()) != 0 || len(l.Problems().Extra) != 0 {
 		t.Fatalf("Skill 库里那一项被当成了多余的链接：%v", foo.Redundant())
 	}
-	// When 清理，或者单独停用 Cline
+	// When 清理，或者单独停用它
 	must(t, l.Tidy(foo))
-	if err := l.Enable(foo, "cline", false); err == nil {
-		t.Error("Cline 尚未适配原生停用")
+	if err := l.Enable(foo, "shared-only", false); err == nil {
+		t.Error("它没有原生停用")
 	}
 	// Then 技能库里那一项还在，读技能库的都还读到
 	if _, err := os.Lstat(h(".agents/skills/foo")); err != nil {
 		t.Fatalf("Skill 库里的 Skill 被删了：%v", err)
 	}
-	if !slices.Equal(foo.Enabled, []string{"cursor", "cline"}) || foo.Via["cline"] == "" {
+	if !slices.Equal(foo.Enabled, []string{"cursor", "shared-only"}) || foo.Via["shared-only"] == "" {
 		t.Errorf("Enabled %v Via %v", foo.Enabled, foo.Via)
 	}
 }

@@ -345,3 +345,25 @@ func TestZCodeSnapshots(t *testing.T) {
 		shot("project-unknown", a)
 	}
 }
+
+// Agent 自己能停用单个 Skill、只是应用还不会写它的设置时，不说它「始终启用」，
+// 而是请人去 Agent 里改。
+func TestInspectorSendsAgentsWithTheirOwnToggleToTheirSettings(t *testing.T) {
+	a, tt := newTester(t)
+	var s *library.Skill
+	for _, sk := range a.lib.Skills {
+		if sk.DiscoveredIn("codebuddy") && !a.lib.CanRemoveFromAgent(sk, "codebuddy") {
+			s = sk
+			break
+		}
+	}
+	if s == nil {
+		t.Fatal("sample data has no skill CodeBuddy reads on its own")
+	}
+	a.selected = s
+	tt.Frame()
+	tt.Advance(paneDuration)
+	if !tt.HasText("在 Agent 中设置") {
+		t.Fatalf("CodeBuddy 自己能停用 Skill，应提示去 Agent 里改：%q", tt.Texts())
+	}
+}

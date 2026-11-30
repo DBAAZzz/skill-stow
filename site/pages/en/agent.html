@@ -1,43 +1,89 @@
-{{define "title"}}Where {{.Agent.Name}} Stores Skills: Folders & Config{{end}}
-{{define "description"}}{{.Agent.Name}} loads skills from {{home .Agent.Skills}}{{if gt (len .Agent.Global) 1}} and {{add (len .Agent.Global) -1}} more global path{{if gt (len .Agent.Global) 2}}s{{end}}{{end}}. See all global and project folders, setup, and config options.{{end}}
+{{define "title"}}Where {{.Agent.Name}}{{range .Agent.Variants}} and {{.Name}}{{end}} Store{{if not .Agent.Variants}}s{{end}} Skills{{if eq .Agent.Toggle "yes"}} and How to Disable One{{else}}: Folders & Config{{end}}{{end}}
+{{define "description"}}{{.Agent.Name}} loads skills from {{home .Agent.Skills}}{{if gt (len .Agent.Global) 1}} and {{add (len .Agent.Global) -1}} more global path{{if gt (len .Agent.Global) 2}}s{{end}}{{end}}{{range .Agent.Variants}}, and {{.Name}} from {{home .Skills}}{{end}}. {{if eq .Agent.Toggle "yes"}}See every global and project folder and how to turn off a single skill.{{else if eq .Agent.Toggle "no"}}See every global and project folder, how to install a skill, and why each one stays on.{{else}}See every global and project folder and how to install a skill.{{end}}{{end}}
+
+{{/* 一个 Agent 的目录表；地区版在同一页上各列一张 */}}
+{{define "folders"}}
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Directory</th><th>Scope</th><th>Also read by</th></tr></thead>
+  <tbody>
+  {{- range $i, $f := .Global}}
+  <tr><td><code>{{home $f.Path}}</code></td><td>{{if eq $i 0}}Global (dedicated){{else}}Global (shared){{end}}</td><td>{{if $f.Readers}}{{agentLinks $f.Readers}}{{else}}<span class="muted">None</span>{{end}}</td></tr>
+  {{- end}}
+  {{- range .Project}}
+  <tr><td><code>&lt;project&gt;/{{.Path}}</code></td><td>Project</td><td>{{if .Readers}}{{agentLinks .Readers}}{{else}}<span class="muted">None</span>{{end}}</td></tr>
+  {{- end}}
+  {{- $a := .}}
+  {{- range .Builtin}}
+  <tr><td><code>{{home .}}</code></td><td>Built-in</td><td><span class="muted">Bundled with {{$a.Name}}</span></td></tr>
+  {{- end}}
+  {{- if .Plugins}}
+  <tr><td><code>{{home .Plugins}}</code></td><td>Plugin</td><td><span class="muted">Installed plugins only</span></td></tr>
+  {{- end}}
+  </tbody>
+</table>
+</div>
+{{end}}
+
+{{/* 这些事实出自哪里、哪天核对的 */}}
+{{define "sources"}}
+{{- if .Official}}<p class="source">Checked on {{.Verified}} against official {{.Name}} sources: {{range $i, $s := .Sources}}{{if $i}}{{if last $i (len $.Sources)}} and {{else}}, {{end}}{{end}}<a href="{{$s.URL}}">{{$s.Title}}</a>{{end}}.</p>
+{{- else}}<p class="source">We found no official documentation for {{.Name}}'s skills. The folders follow {{range $i, $s := .Sources}}{{if $i}} and {{end}}<a href="{{$s.URL}}">{{$s.Title}}</a>{{end}}, checked on {{.Verified}}.</p>
+{{- end}}
+{{end}}
+
+{{define "toggle-answer"}}
+{{- if eq .Toggle "yes"}}{{.Name}} can turn off a single skill without deleting it.
+{{- else if eq .Toggle "no"}}{{.Name}}'s documentation describes no setting for turning off a single skill, so every skill in these folders loads.
+{{- else if .Official}}{{.Name}}'s official sources don't say whether it can turn off a single skill.
+{{- else}}We found no official documentation on whether {{.Name}} can turn off a single skill.{{end}}
+{{- end}}
 
 {{define "main"}}
 {{$a := .Agent}}
 <article class="doc">
   <div class="wrap narrow">
     {{template "breadcrumbs" .}}
-    <h1>Where {{$a.Name}} stores skills</h1>
+    <h1>Where {{$a.Name}}{{range $a.Variants}} and {{.Name}}{{end}} store{{if not $a.Variants}}s{{end}} skills</h1>
     <p class="updated">Updated {{.Updated}}</p>
 
     <div class="answer">
       <p>{{$a.Name}} loads global skills from <code>{{home $a.Skills}}</code>{{if gt (len $a.Global) 1}}, and also scans {{range $i, $f := $a.Global}}{{if $i}}{{if gt $i 1}}, {{end}}<code>{{home $f.Path}}</code>{{end}}{{end}}{{end}}.
       {{- if $a.Project}} Within a project, it reads {{range $i, $f := $a.Project}}{{if $i}}, {{end}}<code>{{$f.Path}}</code>{{end}} relative to the repository root.{{end}}
       Each skill is a directory containing a <code>SKILL.md</code> file.</p>
-      <p>{{if $a.Native}}Individual skills can be disabled in <code>{{$a.Native.File}}</code>.{{else}}{{$a.Name}} does not support per-skill toggles, so every skill in these directories is always on.{{end}}</p>
+      {{- if or $a.Official (ne $a.Toggle "unknown")}}
+      <p>{{template "toggle-answer" $a}}{{if ne $a.Toggle "unknown"}} <a href="#disable">See how to disable one</a>.{{end}}</p>
+      {{- end}}
     </div>
+    {{template "sources" $a}}
 
     <h2 id="folders">Skill directories for {{$a.Name}}</h2>
-    <div class="table-wrap">
-    <table>
-      <thead><tr><th>Directory</th><th>Scope</th><th>Also read by</th></tr></thead>
-      <tbody>
-      {{- range $i, $f := $a.Global}}
-      <tr><td><code>{{home $f.Path}}</code></td><td>{{if eq $i 0}}Global (dedicated){{else}}Global (shared){{end}}</td><td>{{if $f.Readers}}{{agentLinks $f.Readers}}{{else}}<span class="muted">None</span>{{end}}</td></tr>
-      {{- end}}
-      {{- range $a.Project}}
-      <tr><td><code>&lt;project&gt;/{{.Path}}</code></td><td>Project</td><td>{{if .Readers}}{{agentLinks .Readers}}{{else}}<span class="muted">None</span>{{end}}</td></tr>
-      {{- end}}
-      {{- range $a.Builtin}}
-      <tr><td><code>{{home .}}</code></td><td>Built-in</td><td><span class="muted">Bundled with {{$a.Name}}</span></td></tr>
-      {{- end}}
-      {{- if $a.Plugins}}
-      <tr><td><code>{{home $a.Plugins}}</code></td><td>Plugin</td><td><span class="muted">Installed plugins only</span></td></tr>
-      {{- end}}
-      </tbody>
-    </table>
-    </div>
+    {{template "folders" $a}}
     <p>Skill Stow detects {{$a.Name}} as installed when <code>{{home $a.Home}}</code> exists on your Mac.
     {{- if $a.SharesWith}} Because {{$a.Name}} shares {{if gt (len $a.Global) 1}}global folders{{else}}its global folder{{end}} with {{agentLinks $a.SharesWith}}, any skill placed there becomes active across all of them.{{end}}</p>
+
+    {{- range $a.Variants}}
+    <h2 id="{{.ID}}">{{.Name}}</h2>
+    <p>{{.Name}} is a separate edition of {{$a.Name}} with its own home folder, <code>{{home .Home}}</code>. It loads global skills from <code>{{home .Skills}}</code>{{if .Project}} and project skills from {{range $i, $f := .Project}}{{if $i}}, {{end}}<code>{{$f.Path}}</code>{{end}}{{end}}.</p>
+    {{template "folders" .}}
+    <p>{{if eq .Toggle "yes"}}{{.Disable}}{{else}}{{template "toggle-answer" .}}{{end}}</p>
+    {{template "sources" .}}
+    {{- end}}
+
+    {{- if or $a.Precedence $a.Reload $a.Notes}}
+    <h2 id="behavior">How {{$a.Name}} loads skills</h2>
+    <ul>
+      {{- if $a.Precedence}}
+      <li><strong>Same-named skills:</strong> {{$a.Precedence}}</li>
+      {{- end}}
+      {{- if $a.Reload}}
+      <li><strong>After a change:</strong> {{$a.Reload}}</li>
+      {{- end}}
+      {{- range $a.Notes}}
+      <li>{{.}}</li>
+      {{- end}}
+    </ul>
+    {{- end}}
 
     <h2 id="install">Installing a skill for {{$a.Name}}</h2>
     <ol>
@@ -45,19 +91,28 @@
       {{- if and $a.ReadsShared (gt (len $a.Global) 1)}}
       <li>Alternatively, install into the shared <code>~/.agents/skills</code> folder, which {{$a.Name}} also scans. Use this path for skills you want available across multiple agents.</li>
       {{- end}}
-      <li>With <a href="{{link "/"}}">Skill Stow</a>: click Add Skills, paste a GitHub URL, <code>owner/repo</code>, or <code>npx skills add …</code> command, and select {{$a.Name}} as the target. Every skill runs through an offline security check before it is written to disk.</li>
+      <li>With <a href="{{link "/"}}">Skill Stow</a>: click Add Skills, paste a GitHub URL, <code>owner/repo</code>, or <code>npx skills add …</code> command, and select {{$a.Name}} as the target.</li>
     </ol>
+    <p>Skills can include scripts that {{$a.Name}} runs with your permissions, so read <code>SKILL.md</code> and its scripts before installing one from the internet. Skill Stow checks every file offline before writing anything; see the <a href="{{link "/agent-skills/"}}#security">security checklist</a>.</p>
 
     <h2 id="disable">Disabling a skill in {{$a.Name}}</h2>
+    {{- if eq $a.Toggle "yes"}}
+    <p>{{$a.Disable}}</p>
     {{- if $a.Native}}
-    <p>{{$a.Name}} stores per-skill toggle state in <code>{{$a.Native.File}}</code>. To disable a skill named <code>pdf-tools</code>, add:</p>
+    <p>When you flip the {{$a.Name}} switch in Skill Stow's inspector, the app writes this entry to <code>{{$a.Native.File}}</code> and keeps the rest of the file as it was. For a skill named <code>pdf-tools</code>:</p>
     <pre><code>{{$a.Native.Snippet}}</code></pre>
     {{- if $a.PathKeyed}}
-    <p>Because {{$a.Name}} keys the setting by the path to <code>SKILL.md</code>, a same-named skill in another directory remains unaffected.</p>
+    <p>Because the entry is keyed by the path to <code>SKILL.md</code>, a same-named skill in another directory remains unaffected.</p>
     {{- end}}
-    <p>In Skill Stow, toggling the {{$a.Name}} switch in the inspector writes this exact entry while preserving the rest of the file. Running sessions may require a restart to reflect the change; the app notifies you when needed.</p>
+    {{- if $a.Restart}}
+    <p>Running sessions may need a restart to reflect the change; the app tells you when.</p>
+    {{- end}}
     {{- else}}
-    <p>{{$a.Name}} has no native setting to disable individual skills, so every skill in the directories above is always on. To stop {{$a.Name}} from loading a skill, remove it from those folders. Skill Stow moves removed items to the Trash so they can be restored.</p>
+    <p>Skill Stow doesn't write this setting for {{$a.Name}} yet: its inspector shows Set in Agent, so make the change in {{$a.Name}} itself.</p>
+    {{- end}}
+    {{- else}}
+    <p>{{if eq $a.Toggle "no"}}{{$a.Name}}'s documentation describes no setting for turning off a single skill, so every skill in the directories above loads.{{else}}We couldn't find official documentation on turning off a single skill in {{$a.Name}}.{{end}}{{if $a.Disable}} {{$a.Disable}}{{end}}</p>
+    <p>To stop {{$a.Name}} from loading a skill, remove it from those folders. Skill Stow moves removed items to the Trash so they can be restored.</p>
     {{- if $a.SharesWith}}
     <p>If the skill resides in a shared directory, removing it affects every agent that reads that folder. Store it outside the shared folder and link it only to the agents that need it via Add to Another Agent… in Skill Stow.</p>
     {{- end}}
@@ -71,9 +126,6 @@
     <h2 id="plugins">Plugin skills</h2>
     <p>Skills bundled with {{$a.Name}} plugins live under <code>{{home $a.Plugins}}</code>. Skill Stow reads installed plugins and displays their skills grouped by plugin alongside your own.</p>
     {{- end}}
-
-    <h2 id="check">Security checks before running skills</h2>
-    <p>Skills can include scripts that {{$a.Name}} may execute with your permissions. Before installing a skill from the internet, review <code>SKILL.md</code> and every script for remote code execution, access to SSH keys or credentials, and prompt instructions attempting to bypass confirmations. Skill Stow performs these checks offline across every file and links each finding to the exact line. <a href="{{link "/agent-skills/"}}#security">Read the full security checklist →</a></p>
     {{- if $a.Usage}}
     <p>Skill Stow also tracks how often {{$a.Name}} invokes each skill using local session logs on your Mac, helping you identify skills that are never used.</p>
     {{- end}}
@@ -82,11 +134,13 @@
       <h2>Frequently asked questions</h2>
       <details class="qa"><summary>Where does {{$a.Name}} store skills?</summary><p>Global skills are stored in <code>{{home $a.Skills}}</code>{{if $a.Project}}, and project-scoped skills live in {{range $i, $f := $a.Project}}{{if $i}} or {{end}}<code>{{$f.Path}}</code>{{end}} inside the repository{{end}}. Each skill is a folder containing a <code>SKILL.md</code> file.</p></details>
       <details class="qa"><summary>Does {{$a.Name}} read ~/.agents/skills?</summary><p>{{if $a.ReadsShared}}Yes. {{$a.Name}} scans the shared <code>~/.agents/skills</code> directory globally, so skills placed there are available to it.{{else}}Not globally. {{$a.Name}} only scans its own global folder, <code>{{home $a.Skills}}</code>.{{if $a.ProjectShared}} Within projects, however, it does read <code>.agents/skills</code>.{{end}}{{end}}</p></details>
-      <details class="qa"><summary>Can I disable a single skill in {{$a.Name}}?</summary><p>{{if $a.Native}}Yes, by adding an entry to <code>{{$a.Native.File}}</code>. Skill Stow updates this config automatically when you toggle the switch.{{else}}Not via configuration. Every skill in its scanned folders is always on, so remove the skill from those directories to prevent {{$a.Name}} from loading it.{{end}}</p></details>
-      <details class="qa"><summary>How can I view every {{$a.Name}} skill on my Mac?</summary><p>Skill Stow aggregates every skill {{$a.Name}} loads—from its own folder, shared directories, and your projects—into a single board column. Manually, you would inspect each path listed in the table above.</p></details>
+      <details class="qa"><summary>Can I disable a single skill in {{$a.Name}}?</summary><p>{{if eq $a.Toggle "yes"}}Yes. {{$a.Disable}}{{else if eq $a.Toggle "no"}}Not with a setting. Every skill in its scanned folders loads, so remove a skill from those directories to stop {{$a.Name}} from loading it.{{else}}We couldn't confirm it from official documentation. Removing a skill from the folders above always stops {{$a.Name}} from loading it.{{end}}</p></details>
+      {{- if $a.Precedence}}
+      <details class="qa"><summary>Which skill wins when two {{$a.Name}} skills share a name?</summary><p>{{$a.Precedence}}</p></details>
+      {{- end}}
     </section>
 
-    <p class="note">Generated from the agent catalog in Skill Stow's <a href="{{.Repo}}/blob/main/app/internal/library/agents.go">source code</a>, maintained against each agent's official documentation. If your version of {{$a.Name}} uses a custom path, add it under Settings › Agents or <a href="{{.Repo}}/issues">open an issue</a>.</p>
+    <p class="note">Folder paths on this page come from the agent catalog in Skill Stow's <a href="{{.Repo}}/blob/main/app/internal/library/agents.go">source code</a>; everything else comes from <a href="{{.Repo}}/blob/main/{{$a.InfoFile}}">this page's data file</a>{{range $a.Variants}} and <a href="{{$.Repo}}/blob/main/{{.InfoFile}}">{{.Name}}'s</a>{{end}}, checked against the sources above. If your version of {{$a.Name}} uses a different path, add it under Settings › Agents or <a href="{{.Repo}}/issues">open an issue</a>.</p>
   </div>
 </article>
 
@@ -99,8 +153,11 @@
 
 <section>
   <div class="wrap">
-    <h2 class="center">Skill directories for other agents</h2>
-    {{template "agent-chips" .}}
+    {{- if $a.Related}}
+    <h2 class="center">Agents that read the same folders</h2>
+    {{template "agent-chips" $a.Related}}
+    {{- end}}
+    <p class="center"><a href="{{link "/agents/"}}">Skill folders for all {{len .Agents}} agents →</a></p>
   </div>
 </section>
 {{end}}

@@ -55,12 +55,23 @@ func schemaFor(v view, cat catalog, qs []faq) (string, error) {
 	case "404":
 		return "{}", nil
 	default:
-		graph = append(graph, obj{
+		article := obj{
 			"@type": "TechArticle", "headline": v.Title, "description": v.Description,
 			"url": v.URL, "inLanguage": v.Lang.Tag, "dateModified": v.Updated,
 			"author": author, "image": v.Base + "/og.png",
 			"publisher": obj{"@type": "Organization", "name": "Skill Stow", "logo": obj{"@type": "ImageObject", "url": v.Base + "/icon.png"}},
-		})
+		}
+		// Agent 页的事实出自哪些文档
+		if v.Agent != nil {
+			var cites []obj
+			for _, a := range append([]*agentView{v.Agent}, v.Agent.Variants...) {
+				for _, s := range a.Sources {
+					cites = append(cites, obj{"@type": "CreativeWork", "name": s.Title, "url": s.URL})
+				}
+			}
+			article["citation"] = cites
+		}
+		graph = append(graph, article)
 		crumbs := []obj{{"@type": "ListItem", "position": 1, "name": "Skill Stow", "item": v.Base + v.Lang.Prefix + "/"}}
 		if v.Page.Kind == "agent" {
 			crumbs = append(crumbs, obj{"@type": "ListItem", "position": 2, "name": cat.Strings["nav.agents"], "item": v.Base + v.Lang.Prefix + "/agents/"})

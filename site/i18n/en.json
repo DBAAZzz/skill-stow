@@ -25,6 +25,8 @@
     "table.toggle": "Per-skill toggle",
     "table.toggleYes": "Supported",
     "table.toggleNo": "Always on",
+    "table.toggleUnknown": "Unconfirmed",
+    "table.toggleInApp": "Switch in Skill Stow",
     "demo.alwaysOn": "Always On",
     "list.sep": ", ",
     "list.and": " and ",
