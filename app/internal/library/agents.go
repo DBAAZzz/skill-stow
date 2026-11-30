@@ -204,7 +204,17 @@ func ProjectDirAgent(rel string) string {
 			return a.ID
 		}
 	}
-	return ""
+	// 只有一个 Agent 读的目录也算它的（如 Cline 的 .clinerules/skills）
+	owner := ""
+	for _, a := range Catalog {
+		if slices.Contains(a.Project, rel) {
+			if owner != "" {
+				return ""
+			}
+			owner = a.ID
+		}
+	}
+	return owner
 }
 
 // ProjectDirName 是项目里一个技能目录的叫法：通用目录，或它的主人。

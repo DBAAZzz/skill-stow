@@ -22,6 +22,9 @@ func TestProjectTargetDirsTable(t *testing.T) {
 		{"cursor only prefers shared", []string{"cursor"}, []string{".agents/skills"}},
 		{"kiro and trae follow catalog order", []string{"trae", "kiro"}, []string{".kiro/skills", ".trae/skills"}},
 		{"windsurf reads the shared folder", []string{"windsurf", "kiro"}, []string{".agents/skills", ".kiro/skills"}},
+		{"cline alone gets its own folder", []string{"cline"}, []string{".cline/skills"}},
+		{"continue alone gets its own folder", []string{"continue"}, []string{".continue/skills"}},
+		{"cline and claude share claude's folder", []string{"cline", "claude-code"}, []string{".claude/skills"}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -425,5 +428,19 @@ func TestProjectDeleteChecksCurrentLocation(t *testing.T) {
 	mustLink(t, h("archived-skills"), dir)
 	if err := l.CanDelete(s); err == nil {
 		t.Fatal("stale project selection still allows deletion after its directory moved")
+	}
+}
+
+func TestProjectDirAgentNamesTheAgentThatOwnsOrAloneReadsAFolder(t *testing.T) {
+	for rel, want := range map[string]string{
+		".claude/skills":     "claude-code",
+		".clinerules/skills": "cline",
+		".devin/skills":      "windsurf",
+		".agents/skills":     "",
+		".unknown/skills":    "",
+	} {
+		if got := ProjectDirAgent(rel); got != want {
+			t.Errorf("ProjectDirAgent(%q) = %q, want %q", rel, got, want)
+		}
 	}
 }

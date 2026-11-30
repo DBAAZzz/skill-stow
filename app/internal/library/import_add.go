@@ -196,12 +196,20 @@ func projectTargetDirs(custom []Agent, agents []string) ([]string, error) {
 		}
 		chosen = append(chosen, a)
 	}
-	// 候选目录排序：.agents/skills 在最前，其余按 Catalog（projectSkillDirs）顺序。
+	// 候选目录排序：.agents/skills 在最前，其次是所选 Agent 自己的目录（Project[0]），
+	// 其余按 Catalog（projectSkillDirs）顺序：只选 Cline 时放进 .cline/skills，
+	// 不放进它也读的 .claude/skills。
 	dirRank := make(map[string]int, len(projectSkillDirs)+1)
 	dirRank[sharedDir] = 0
 	rank := 1
 	for _, d := range projectSkillDirs {
-		if d != sharedDir {
+		if d != sharedDir && slices.ContainsFunc(chosen, func(a Agent) bool { return a.Project[0] == d }) {
+			dirRank[d] = rank
+			rank++
+		}
+	}
+	for _, d := range projectSkillDirs {
+		if _, ok := dirRank[d]; !ok {
 			dirRank[d] = rank
 			rank++
 		}
