@@ -111,7 +111,7 @@
 
 能扫描 32 个 Agent 的 Skill 目录，包括 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot、OpenCode、Windsurf、Cline、Kiro、Trae、Qwen Code、Qoder、CodeBuddy、ZCode 等，完整列表见 [`app/internal/library/agents.go`](app/internal/library/agents.go)。没认出你用的 Agent，可以在「设置 › Agent 管理」里手动添加它的 Skill 目录。
 
-单个 Skill 的启用、停用要靠 Agent 自己的配置支持，目前有 5 个：
+Skill Stow 通过写入 Agent 自己的配置来单独启用、停用 Skill，目前支持 5 个：
 
 | Agent | 写入的配置 |
 |---|---|
@@ -121,7 +121,7 @@
 | OpenCode | `~/.config/opencode/opencode.jsonc` 或 `opencode.json` |
 | ZCode | `~/.zcode/cli/config.json` |
 
-其他 Agent 里的 Skill 显示为「始终启用」。配置格式认不出来时状态显示为「未知」，不会写入。
+其他 Agent 里的 Skill 在应用中显示为「始终启用」，即使该 Agent 本身有开关；各 Agent 自己的停用方法见 [skillstow.xyz/zh/agents](https://skillstow.xyz/zh/agents/#toggle)。配置格式认不出来时状态显示为「未知」，不会写入。
 
 ## 会改动本机哪些文件
 
