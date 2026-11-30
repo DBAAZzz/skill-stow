@@ -109,9 +109,10 @@ func (a *app) overview(c *ui.Context, now time.Time, used []*library.Skill) {
 				ui.Column(c).Children(func() {
 					ui.Text(c, locales.UsageCallsInWeeks(usageWeeks)).FontSize(12).FontWeight(500).TextColor(colTextSecondary).SingleLine()
 					ui.Row(c).Gap(5).AlignItems(ui.Baseline).Margin(2, 0, 0, 0).Children(func() {
-						ui.Text(c, fmt.Sprint(st.total)).FontSize(30).FontWeight(600).LetterSpacing(-0.6).
+						total := fmt.Sprint(st.total)
+						ui.Text(c, total).FontSize(30).FontWeight(600).LetterSpacing(-0.6).
 							TextColor(colTextPrimary).FontFeatures("tnum").SingleLine()
-						ui.Text(c, locales.UsageCallsUnit()).FontSize(13).TextColor(colTextSecondary).SingleLine()
+						ui.Text(c, locales.UsageCallsUnit(total)).FontSize(13).TextColor(colTextSecondary).SingleLine()
 					})
 				})
 				ui.Spacer(c)
@@ -317,13 +318,15 @@ func statsStrip(c *ui.Context, st usageStats) {
 	}
 	// 日期换了行的那格会高一些：各格拉到一样高，标签都从顶上排起
 	ui.Row(c).Shrink(0).AlignItems(ui.Stretch).BorderWidth(edgeSpread, 0, 0, 0).BorderColor(colBorderSubtle).Children(func() {
-		cell("avg", locales.UsageDailyAverage(), fmt.Sprintf("%.1f", st.avg), locales.UsageCallsUnit(), "", true)
-		cell("active", locales.UsageActiveDays(), fmt.Sprint(st.active), locales.UsageDaysUnit(), "", false)
+		// 单位按旁边显示的那串数字选复数：日均 1.0 和 1 在有的语言里说法不同
+		avg := fmt.Sprintf("%.1f", st.avg)
+		cell("avg", locales.UsageDailyAverage(), avg, locales.UsageCallsUnit(avg), "", true)
+		cell("active", locales.UsageActiveDays(), fmt.Sprint(st.active), locales.UsageDaysUnit(st.active), "", false)
 		peak, note := "—", ""
 		if st.peak > 0 {
 			peak, note = fmt.Sprint(st.peak), monthDay(st.peakDay, st.peakDay)
 		}
-		cell("peak", locales.UsageBusiestDay(), peak, locales.UsageCallsUnit(), note, false)
+		cell("peak", locales.UsageBusiestDay(), peak, locales.UsageCallsUnit(st.peak), note, false)
 	})
 }
 

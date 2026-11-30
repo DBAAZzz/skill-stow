@@ -436,10 +436,14 @@
       }
     }
   },
-  "usageCallsUnit": "次",
+  "usageCallsUnit": "{n, plural, other {次}}",
   "@usageCallsUnit": {
-    "description": "usage_page.go:135",
-    "placeholders": {}
+    "description": "使用情况页数字后面的单位「次」。n 传旁边显示的那串数字（日均是 \"1.6\" 这样带一位小数的），复数按显示的数来选",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
   },
   "usageProjectSkillsUsed": "项目里的 Skill 另有 {n} 个用过，不计入库内。",
   "@usageProjectSkillsUsed": {
@@ -470,10 +474,14 @@
     "description": "usage_page.go:339",
     "placeholders": {}
   },
-  "usageDaysUnit": "天",
+  "usageDaysUnit": "{n, plural, other {天}}",
   "@usageDaysUnit": {
-    "description": "usage_page.go:339",
-    "placeholders": {}
+    "description": "使用情况页「有调用的天数」数字后面的单位「天」",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   },
   "usageBusiestDay": "最多的一天",
   "@usageBusiestDay": {
