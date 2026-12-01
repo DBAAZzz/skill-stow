@@ -3,6 +3,8 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  # 只管 skillstow.xyz 本身，不带 includeSubDomains：子域名以后未必都上 https
+  Strict-Transport-Security: max-age=31536000
 
 /img/*
   Cache-Control: public, max-age=86400

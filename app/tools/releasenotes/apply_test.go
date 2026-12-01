@@ -114,6 +114,56 @@ func TestApplyFailsWhenVersionSectionIsMissing(t *testing.T) {
 	}
 }
 
+func TestApplyReportsEveryRejectedItemAtOnce(t *testing.T) {
+	dir := t.TempDir()
+	changelog := filepath.Join(dir, "CHANGELOG.md")
+	notes := filepath.Join(dir, "notes.txt")
+	writeFile(t, changelog, changelogWithDraft)
+	long := strings.Repeat("卸", 51)
+	writeFile(t, notes, "<release-notes>\n中文\n\n1. "+long+"\n2. 修复图标\n3. "+long+"\n\nEnglish\n\n1. Uninstall plugins\n2. Fix icons\n3. Refresh the list\n</release-notes>")
+
+	err := runApply([]string{"-version", "0.6.0", "-changelog", changelog, "-notes", notes})
+	if err == nil {
+		t.Fatal("runApply() accepted two overlong items")
+	}
+	for _, want := range []string{"中文 item 1 has 51 characters", "中文 item 3 has 51 characters"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("error does not mention %q:\n%v", want, err)
+		}
+	}
+}
+
+func TestCheckRejectsAReleaseStillWrittenAsCommitHeaders(t *testing.T) {
+	changelog := filepath.Join(t.TempDir(), "CHANGELOG.md")
+	writeFile(t, changelog, changelogWithDraft)
+
+	err := runCheck([]string{"-version", "0.6.0", "-changelog", changelog})
+	if err == nil || !strings.Contains(err.Error(), "raw commit header") {
+		t.Fatalf("expected the commit-header draft to be rejected, got %v", err)
+	}
+}
+
+func TestCheckAcceptsARewrittenRelease(t *testing.T) {
+	changelog := filepath.Join(t.TempDir(), "CHANGELOG.md")
+	writeFile(t, changelog, strings.Replace(changelogWithDraft,
+		"中文\n\n1. feat(browse): uninstall Codex plugins from the app\n\nEnglish\n\n1. feat(browse): uninstall Codex plugins from the app",
+		goodNotes, 1))
+
+	if err := runCheck([]string{"-version", "0.6.0", "-changelog", changelog}); err != nil {
+		t.Fatalf("runCheck() rejected rewritten notes: %v", err)
+	}
+}
+
+func TestCheckFailsWhenVersionSectionIsMissing(t *testing.T) {
+	changelog := filepath.Join(t.TempDir(), "CHANGELOG.md")
+	writeFile(t, changelog, changelogWithDraft)
+
+	err := runCheck([]string{"-version", "0.7.0", "-changelog", changelog})
+	if err == nil || !strings.Contains(err.Error(), "## 0.7.0") {
+		t.Fatalf("expected missing section error, got %v", err)
+	}
+}
+
 func writeFile(t *testing.T, path, content string) {
 	t.Helper()
 	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {

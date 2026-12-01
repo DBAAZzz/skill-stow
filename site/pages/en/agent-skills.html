@@ -1,19 +1,19 @@
-{{define "title"}}Agent Skills Guide: SKILL.md Folders, Config & Security{{end}}
-{{define "description"}}How SKILL.md works in Claude Code, Codex, Cursor, and more: skill folders, installation, per-agent toggles, security checks, and updates on Mac.{{end}}
+{{define "title"}}Agent Skills Directory Structure: SKILL.md & Security{{end}}
+{{define "description"}}Skill directory structure for Claude Code, Codex, and Cursor: SKILL.md, optional scripts, references, and assets, plus folder paths, toggles, and security.{{end}}
 
 {{define "main"}}
 <article class="doc">
   <div class="wrap narrow">
     {{template "breadcrumbs" .}}
-    <h1>Agent skills: folders, configuration, and security</h1>
+    <h1>Agent skills: directory structure, folders, and security</h1>
     <p class="updated">Updated {{.Updated}}</p>
 
     <div class="answer">
-      <p>An agent skill is a directory containing a <code>SKILL.md</code> file that defines instructions and assets for a specific task. Agents such as Claude Code, Codex, and Cursor load skills from a home-directory folder (for example <code>~/.claude/skills</code>), the shared <code>~/.agents/skills</code> directory, and per-project folders. Installing a skill places its directory in one of those paths; disabling one requires either a native agent config entry or removing it from the folder.</p>
+      <p>An agent skill is a folder whose required <code>SKILL.md</code> file defines instructions for a specific task, alongside optional files such as scripts, references, and assets. Agents such as Claude Code, Codex, and Cursor load skills from a home-directory folder (for example <code>~/.claude/skills</code>), the shared <code>~/.agents/skills</code> directory, and per-project folders. Installing a skill places its directory in one of those paths; disabling one requires either a native agent config entry or removing it from the folder.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
-      <a href="#what">Skill structure</a>
+      <a href="#what">Skill directory structure</a>
       <a href="#where">Where skills are stored</a>
       <a href="#install">Installing skills</a>
       <a href="#disable">Disabling a skill</a>
@@ -22,8 +22,14 @@
       <a href="#cleanup">Cleaning up your library</a>
     </nav>
 
-    <h2 id="what">Skill structure</h2>
-    <p>Every skill is a folder whose only required file is <code>SKILL.md</code>: YAML frontmatter with a name and description, followed by Markdown instructions. The directory may also bundle scripts, templates, and reference documents referenced by those instructions.</p>
+    <h2 id="what">Skill directory structure</h2>
+    <p>Every agent skill is a standalone folder named after the skill. Only one file is required: <code>SKILL.md</code> directly inside the folder root, with YAML frontmatter (<code>name</code> and <code>description</code>) followed by Markdown instructions. Everything else is optional and loaded only when the instructions point to it:</p>
+    <ul>
+      <li><strong><code>SKILL.md</code> (required)</strong>: the manifest and instructions that tell the agent when and how to run the skill.</li>
+      <li><strong><code>scripts/</code> (optional)</strong>: executable helpers the instructions ask the agent to run, such as Python or shell scripts.</li>
+      <li><strong><code>references/</code> or Markdown docs (optional)</strong>: extra reference documentation (for example <code>reference.md</code> or files under <code>references/</code>) kept out of <code>SKILL.md</code> to save context.</li>
+      <li><strong><code>assets/</code> (optional)</strong>: templates, schemas, or other static files the workflow uses.</li>
+    </ul>
     <pre><code>pdf-tools/
   SKILL.md
   scripts/

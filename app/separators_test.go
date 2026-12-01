@@ -30,7 +30,11 @@ func TestUITextDoesNotJoinInformationWithDots(t *testing.T) {
 			}
 		}
 	}
-	for _, path := range []string{"locales/zh-Hans.json", "locales/en.json"} {
+	catalogs, err := filepath.Glob("locales/*.json")
+	if err != nil || len(catalogs) == 0 {
+		t.Fatalf("找不到文案目录：%v", err)
+	}
+	for _, path := range catalogs {
 		b, err := os.ReadFile(path)
 		if err != nil {
 			t.Fatal(err)

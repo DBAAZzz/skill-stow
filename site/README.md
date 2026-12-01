@@ -29,7 +29,7 @@ cd ../site && npx wrangler deploy      # 手动部署 dist/（需先 npx wrangle
 - 同一产品的地区版（Trae CN、Qoder CN）在 json 里写 `mergeInto`，并进主版的页面成为一节；旧地址由生成的 `_redirects` 301 跳到主版页面。
 - 首页的 Agent 图标墙和开关演示里的图标读自应用的 `app/agents.go`（`brands` 表）和 `app/assets/agents/`，和应用里画法一致；表里出现生成器不认识的写法时构建会报错。
 - 首页的特写卡片是截图的一块：`{{crop "security" x0 y0 x1 y1 "说明"}}`，坐标是 2x 截图上的像素，中英文截图版面略有差别，两份页面各写各的坐标。截图重新生成后，对照一下首屏和「检查」那一屏的扫描高亮是否还对得上。
-- `sitemap.xml`（带 hreflang）、`robots.txt`、`llms.txt` 和每页的 JSON-LD 由生成器写出。页面里写成 `<details class="qa">` 的问答会自动进 FAQPage。
+- `sitemap.xml`（带 hreflang）、`robots.txt`、`llms.txt` 和每页的 JSON-LD 由生成器写出。页面里写成 `<details class="qa">` 的问答会自动进 FAQPage（Google 已不再为它显示问答富结果，留着是给其他搜索引擎和 AI 读）。不带结尾斜杠的页面地址由 `_redirects` 301 到带斜杠的版本。
 
 ## 写页面时
 

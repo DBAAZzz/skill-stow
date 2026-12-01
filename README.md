@@ -84,7 +84,7 @@ Counts how often each skill was called, based on Claude Code and Codex session l
 - ⌘K from any page searches skill names, descriptions and full text, and jumps to Tidy Up, Skill Updates or Settings. In the Chinese interface, pinyin works too.
 - The window follows the disk: install a skill from the terminal and it shows up without a refresh.
 - Deleting moves skills to the Trash, with Undo (⌘Z) right in the notification.
-- Back and forward history (⌘[ and ⌘]), drag and drop, light and dark appearance, English and Simplified Chinese.
+- Back and forward history (⌘[ and ⌘]), drag and drop, light and dark appearance, English, Simplified Chinese and Japanese.
 
 ![⌘K search across names, descriptions and full text](docs/screenshots/en/search.png)
 

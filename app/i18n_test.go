@@ -39,6 +39,27 @@ func useLocale(t *testing.T, tt *ui.Tester, tag string) {
 	t.Cleanup(func() { testLocale.Store("") })
 }
 
+func TestUserSwitchesTheInterfaceToJapaneseInSettings(t *testing.T) {
+	// Given 在设置里，界面是中文
+	a, _ := newTester(t)
+	t.Cleanup(func() { testLocale.Store("") })
+	st := newUITester(a.settingsView, settingsWidth, settingsHeight)
+
+	// When 在「语言」里选日本語
+	clickMenuButton(t, st, "语言")
+	clickMenuItem(t, st, "日本語")
+	st.Frame()
+
+	// Then 存进设置，下一帧就用日语说：选择器的名字和「跟随系统」都换了
+	if a.lib.Settings.Language != "ja" {
+		t.Errorf("应存下 ja：%q", a.lib.Settings.Language)
+	}
+	clickMenuButton(t, st, "言語")
+	if !st.HasText("システムに従う") {
+		t.Errorf("语言菜单应换成日语：%q", st.Texts())
+	}
+}
+
 func TestUserSwitchesTheInterfaceToEnglishInSettings(t *testing.T) {
 	// Given 在设置里，界面是中文
 	a, _ := newTester(t)
@@ -60,7 +81,7 @@ func TestUserSwitchesTheInterfaceToEnglishInSettings(t *testing.T) {
 	}
 }
 
-func TestSystemLanguagePicksChineseEnglishOrFallsBackToEnglish(t *testing.T) {
+func TestSystemLanguagePicksAWrittenLanguageOrFallsBackToEnglish(t *testing.T) {
 	// mygo 在系统语言都对不上时用 appLanguages 的第一个
 	shown := func(preferred ...string) string {
 		if m := i18n.Match(preferred, appLanguages); m != "" {
@@ -75,7 +96,9 @@ func TestSystemLanguagePicksChineseEnglishOrFallsBackToEnglish(t *testing.T) {
 		{[]string{"zh-Hans-CN", "en-US"}, "zh-Hans"},
 		{[]string{"en-GB"}, "en"},
 		{[]string{"de-DE"}, "en"},
-		{[]string{"ja-JP", "zh-Hans-CN"}, "zh-Hans"},
+		{[]string{"ja-JP", "zh-Hans-CN"}, "ja"},
+		{[]string{"ja-JP", "en-US"}, "ja"},
+		{[]string{"ko-KR", "zh-Hans-CN"}, "zh-Hans"},
 	} {
 		if got := shown(c.preferred...); got != c.want {
 			t.Errorf("系统语言 %v 应显示 %s，实际 %s", c.preferred, c.want, got)
@@ -163,7 +186,7 @@ func TestUIStringsLiveInTheCatalogs(t *testing.T) {
 	}
 }
 
-func TestEveryMessageHasAnEnglishTranslation(t *testing.T) {
+func TestEveryMessageIsTranslatedIntoEveryLanguage(t *testing.T) {
 	keys := func(path string) []string {
 		b, err := os.ReadFile(path)
 		if err != nil {
@@ -182,10 +205,29 @@ func TestEveryMessageHasAnEnglishTranslation(t *testing.T) {
 		slices.Sort(out)
 		return out
 	}
-	en := keys("locales/en.json")
-	for _, k := range keys("locales/zh-Hans.json") {
-		if _, ok := slices.BinarySearch(en, k); !ok {
-			t.Errorf("locales/en.json 缺 %q 的翻译", k)
+	paths, err := filepath.Glob("locales/*.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	source := keys("locales/" + sourceLocale + ".json")
+	for _, path := range paths {
+		lang := strings.TrimSuffix(filepath.Base(path), ".json")
+		if lang == sourceLocale {
+			continue
+		}
+		// 缺了的条目会退回源语言，界面上冒出中文，所以每种语言都要齐
+		translated := keys(path)
+		for _, k := range source {
+			if _, ok := slices.BinarySearch(translated, k); !ok {
+				t.Errorf("%s 缺 %q 的翻译", path, k)
+			}
+		}
+		// 目录里有的语言，设置里要能选、跟随系统时要能对上
+		if !slices.Contains(appLanguages, lang) {
+			t.Errorf("%s 的语言 %s 不在 appLanguages 里，跟随系统时永远显示不出来", path, lang)
+		}
+		if !slices.ContainsFunc(languageOptions, func(o languageOption) bool { return o.id == lang }) {
+			t.Errorf("%s 的语言 %s 不在 languageOptions 里，设置里选不到", path, lang)
 		}
 	}
 }

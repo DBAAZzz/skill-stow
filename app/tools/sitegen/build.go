@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -140,7 +141,7 @@ func build(c config) (int, error) {
 	if err := writeSitemap(c, all); err != nil {
 		return 0, err
 	}
-	if err := writeRedirects(c, infos); err != nil {
+	if err := writeRedirects(c, infos, all); err != nil {
 		return 0, err
 	}
 	if err := writeRobots(c); err != nil {
@@ -218,14 +219,15 @@ func render(c config, l lang, cat catalog, p page, agents []*agentView, shots ma
 		if err != nil {
 			return rendered{}, err
 		}
-		*dst = strings.Join(strings.Fields(s), " ")
+		*dst = joinHan(l, strings.Join(strings.Fields(s), " "))
 	}
 	main, err := execString(tmpl, "main", v)
 	if err != nil {
 		return rendered{}, err
 	}
+	main = joinHan(l, main)
 	v.Main = template.HTML(main)
-	schema, err := schemaFor(v, cat, faqs(main))
+	schema, err := schemaFor(v, cat, faqs(l, main))
 	if err != nil {
 		return rendered{}, err
 	}
@@ -425,6 +427,18 @@ func appVersion(file string) (string, error) {
 	return m.Version, nil
 }
 
+// hanGap 是两个汉字之间的空格。模板里写成「{{.Name}} 的」，好让 Claude Code 这类西文名
+// 和中文之间留空；名字本身是中文（通义灵码）时这个空格就多余了。
+var hanGap = regexp.MustCompile(`(\p{Han}) +(\p{Han})`)
+
+func joinHan(l lang, s string) string {
+	if l.Code != "zh" {
+		return s
+	}
+	// 「码 的 文」这种首尾相接的空格，一遍替换只去掉一半，再跑一遍
+	return hanGap.ReplaceAllString(hanGap.ReplaceAllString(s, "$1$2"), "$1$2")
+}
+
 // lastModified 是这些文件在 git 里最后一次提交的日期；还没提交（本地预览）时用今天。
 func lastModified(files ...string) string {
 	out, err := exec.Command("git", append([]string{"log", "-1", "--format=%cs", "--"}, files...)...).Output()
@@ -436,8 +450,15 @@ func lastModified(files ...string) string {
 
 // writeRedirects 写 Cloudflare 的 _redirects：并进别的页面的 Agent 原来的地址
 // 永久跳到合并后的页面，已经收录的旧地址不会变成 404。
-func writeRedirects(c config, infos map[string]*agentInfo) error {
+// 不带结尾斜杠的页面地址也在这里 301 到 canonical；交给 html_handling 的话是 307，
+// 搜索引擎会当成临时跳转。
+func writeRedirects(c config, infos map[string]*agentInfo, pages []rendered) error {
 	var b strings.Builder
+	for _, p := range pages {
+		if !p.Page.NoIndex && p.URLPath != "/" && strings.HasSuffix(p.URLPath, "/") {
+			fmt.Fprintf(&b, "%s %s 301\n", strings.TrimSuffix(p.URLPath, "/"), p.URLPath)
+		}
+	}
 	for _, a := range library.Catalog {
 		m := infos[a.ID].MergeInto
 		if m == "" {

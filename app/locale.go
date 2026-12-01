@@ -10,13 +10,13 @@ import (
 	"skillmanager/locales"
 )
 
-// 界面语言。文案在 locales/ 的目录里（zh-Hans.json 是源语言，en.json 是
-// 翻译），`go tool mygo generate` 为每条生成一个函数，按当前语言说。
+// 界面语言。文案在 locales/ 的目录里（zh-Hans.json 是源语言，en.json、
+// ja.json 是翻译），`go tool mygo generate` 为每条生成一个函数，按当前语言说。
 // 设置里的 Language 是唯一的来源：启动时和改的时候交给 mygo.App.SetLocale，
 // 下一帧整个界面就换成新语言，不重建、不读盘。
 
 // languageOption 是「语言」选择器里的一项；name 为空时用 label 现取，
-// 语言自己的名字（简体中文、English）不随界面语言变。
+// 语言自己的名字（简体中文、English、日本語）不随界面语言变。
 type languageOption struct {
 	id    string // BCP 47；空为跟随系统
 	name  string
@@ -27,6 +27,7 @@ var languageOptions = []languageOption{
 	{id: "", label: locales.SettingsLanguageSystem},
 	{id: "zh-Hans", name: "简体中文"}, //i18n:ignore 语言用它自己的文字写
 	{id: "en", name: "English"},
+	{id: "ja", name: "日本語"}, //i18n:ignore 语言用它自己的文字写
 	{id: "ru", name: "Русский"}, //i18n:ignore 语言用它自己的文字写
 }
 
@@ -38,7 +39,7 @@ func (o languageOption) title() string {
 }
 
 // appLanguages 是界面写成的语言，对不上系统语言时退回第一个。
-var appLanguages = []string{"en", "ru", sourceLocale}
+var appLanguages = []string{"en", sourceLocale, "ja", "ru"}
 
 // applyLanguage 让界面换成 id 的语言（空为跟随系统）。测试里换成只改测试
 // 用的语言，不去动系统里记住的应用语言。

@@ -1,5 +1,5 @@
 {{define "title"}}{{.Agent.Name}}{{range .Agent.Variants}} 与 {{.Name}}{{end}} 的 Skill 目录{{if eq .Agent.Toggle "yes"}}与停用方法{{else}}：存放路径、安装与配置{{end}}{{end}}
-{{define "description"}}{{.Agent.Name}} 从 {{home .Agent.Skills}} {{if gt (len .Agent.Global) 1}}等 {{len .Agent.Global}} 个全局目录{{end}}加载 Skill{{range .Agent.Variants}}，{{.Name}} 则从 {{home .Skills}} 加载{{end}}。{{if eq .Agent.Toggle "yes"}}查看其全部全局与项目路径，以及如何单独停用某个 Skill。{{else if eq .Agent.Toggle "no"}}查看其全部全局与项目路径、安装方法，以及为什么 Skill 始终启用。{{else}}查看其全部全局与项目路径和安装方法。{{end}}{{end}}
+{{define "description"}}{{.Agent.Name}} 从 {{home .Agent.Skills}} {{if gt (len .Agent.Global) 1}}等 {{len .Agent.Global}} 个全局目录{{end}}加载 Skill{{range .Agent.Variants}}，{{.Name}} 则从 {{home .Skills}} 加载{{end}}。{{if eq .Agent.Toggle "yes"}}查看其全部全局与项目路径，以及如何单独停用某个 Skill。{{else if eq .Agent.Toggle "no"}}查看其全部全局与项目路径。本身不支持单独停用某个 Skill，停用需移走文件。{{else}}查看其全部全局与项目路径和安装方法。{{end}}{{end}}
 
 {{/* 一个 Agent 的目录表；地区版在同一页上各列一张 */}}
 {{define "folders"}}

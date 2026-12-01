@@ -2,23 +2,33 @@
 
 每个版本一节，标题是 `## <版本>`。这一节就是应用内更新窗口里的「更新说明」，先写中文、再写英文。用编号列表，不用 `-`：更新窗口会把无序列表画成圆点。
 
+## 0.8.0
+
+中文
+
+1. 界面新增日语，可以在设置的语言里选择，系统语言是日语时也会自动显示日语
+
+English
+
+1. The interface now supports Japanese, chosen in Language settings or used automatically when the system is set to Japanese
+
 ## 0.7.2
 
 中文
 
-1. fix(library): stop counting folders only some installs read
-2. fix(import): put a project skill for Cline or Continue alone in its own folder
-3. fix(browse): say Set in Agent on card badges and board menus too
-4. fix(inspector): send agents with their own skill switch to their settings
-5. fix(library): read the skill folders each agent's docs list
+1. Cline、Kimi、Windsurf 等十几个 Agent 能读到哪些 Skill，显示得更准确了
+2. Pi、Cline 等自己能停用单个 Skill 的 Agent，现在显示“在 Agent 中设置”
+3. 在项目里只给 Cline 或 Continue 添加 Skill 时，会放进它自己的目录
+4. 只装 Antigravity App 或 IDE 时，也能添加 Gemini CLI 的 Skill
+5. 给 Kimi 添加 Skill 时，会放进它真正读取的目录
 
 English
 
-1. fix(library): stop counting folders only some installs read
-2. fix(import): put a project skill for Cline or Continue alone in its own folder
-3. fix(browse): say Set in Agent on card badges and board menus too
-4. fix(inspector): send agents with their own skill switch to their settings
-5. fix(library): read the skill folders each agent's docs list
+1. Skill Stow now shows more accurately which skills Cline, Kimi, Windsurf and a dozen other agents can actually read
+2. Agents such as Pi and Cline that can turn off a single skill themselves now show Set in Agent
+3. Adding a project skill for only Cline or Continue now puts it in that agent's own folder
+4. With only the Antigravity App or IDE installed, you can now add Gemini CLI skills
+5. Skills added for Kimi now go into the folder it actually reads
 
 ## 0.7.1
 

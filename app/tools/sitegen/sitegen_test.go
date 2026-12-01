@@ -347,3 +347,72 @@ func TestAgentDataMustBackItsToggleClaimWithASource(t *testing.T) {
 		t.Errorf("valid data rejected: %v", err)
 	}
 }
+
+// 不带结尾斜杠的地址要永久跳转；交给 Cloudflare 自动补斜杠的话是 307，搜索引擎当成临时跳转。
+func TestPageURLsWithoutTrailingSlashRedirectPermanently(t *testing.T) {
+	out, pages := builtSite(t)
+	b, err := os.ReadFile(filepath.Join(out, "_redirects"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for file := range pages {
+		if file == "404.html" || file == "index.html" {
+			continue
+		}
+		dir := "/" + strings.TrimSuffix(file, "index.html")
+		if want := strings.TrimSuffix(dir, "/") + " " + dir + " 301\n"; !strings.Contains(string(b), want) {
+			t.Errorf("_redirects lacks %q", strings.TrimSpace(want))
+		}
+	}
+}
+
+// 模板在名字和中文之间留了空格；名字本身是中文（通义灵码）时不能剩下「通义灵码 的」。
+func TestChinesePagesHaveNoSpaceBetweenChineseCharacters(t *testing.T) {
+	_, pages := builtSite(t)
+	gap := regexp.MustCompile(`\p{Han} +\p{Han}`)
+	body := pages["zh/agents/lingma/index.html"]
+	if body == "" {
+		t.Fatal("no Chinese page for Lingma")
+	}
+	for file, body := range pages {
+		if !strings.HasPrefix(file, "zh/") {
+			continue
+		}
+		if m := gap.FindString(body); m != "" {
+			t.Errorf("%s has a space between Chinese characters: %q", file, m)
+		}
+	}
+}
+
+// 面包屑会显示在搜索结果的网址那一行，最后一级用页面名，不用整句 SEO 标题。
+func TestBreadcrumbsNameThePageNotItsTitle(t *testing.T) {
+	_, pages := builtSite(t)
+	cases := map[string]string{
+		"agents/claude-code/index.html": "Claude Code",
+		"agents/trae/index.html":        "Trae and Trae CN",
+		"zh/agents/lingma/index.html":   "通义灵码",
+		"agent-skills/index.html":       "Skills Guide",
+	}
+	for file, want := range cases {
+		var ld struct {
+			Graph []struct {
+				Type  string `json:"@type"`
+				Items []struct {
+					Name string `json:"name"`
+				} `json:"itemListElement"`
+			} `json:"@graph"`
+		}
+		if err := json.Unmarshal([]byte(ldRe.FindStringSubmatch(pages[file])[1]), &ld); err != nil {
+			t.Fatalf("%s: %v", file, err)
+		}
+		var got string
+		for _, g := range ld.Graph {
+			if g.Type == "BreadcrumbList" {
+				got = g.Items[len(g.Items)-1].Name
+			}
+		}
+		if got != want {
+			t.Errorf("%s: last breadcrumb is %q, want %q", file, got, want)
+		}
+	}
+}

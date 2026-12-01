@@ -17,7 +17,7 @@ import (
 
 func main() {
 	initAppIdentity()
-	// 系统语言里既没有中文也没有英文时（如德语、日语）用英文：mygo 在都对不上
+	// 系统语言里没有中文、英文、日文时（如德语、韩语）用英文：mygo 在都对不上
 	// 时用第一个语言，默认是目录的源语言中文
 	mygo.App.SetLanguages(appLanguages...)
 	a, ok := startSingleInstance(mygo.App.RequestSingleInstanceLock, func() *library.Library {
