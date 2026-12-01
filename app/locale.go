@@ -28,6 +28,7 @@ var languageOptions = []languageOption{
 	{id: "zh-Hans", name: "简体中文"}, //i18n:ignore 语言用它自己的文字写
 	{id: "en", name: "English"},
 	{id: "ja", name: "日本語"}, //i18n:ignore 语言用它自己的文字写
+	{id: "ru", name: "Русский"}, //i18n:ignore 语言用它自己的文字写
 }
 
 func (o languageOption) title() string {
@@ -38,7 +39,7 @@ func (o languageOption) title() string {
 }
 
 // appLanguages 是界面写成的语言，对不上系统语言时退回第一个。
-var appLanguages = []string{"en", sourceLocale, "ja"}
+var appLanguages = []string{"en", sourceLocale, "ja", "ru"}
 
 // applyLanguage 让界面换成 id 的语言（空为跟随系统）。测试里换成只改测试
 // 用的语言，不去动系统里记住的应用语言。

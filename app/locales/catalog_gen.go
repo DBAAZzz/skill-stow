@@ -15,8 +15,8 @@ import (
 //go:embed *.json
 var files embed.FS
 
-// Catalog holds the messages in zh-Hans, the source language, and en and
-// ja. It is registered with package i18n, which makes its languages the
+// Catalog holds the messages in zh-Hans, the source language, and en, ja
+// and ru. It is registered with package i18n, which makes its languages the
 // app's.
 var Catalog *i18n.Catalog
 
