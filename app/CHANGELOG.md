@@ -2,6 +2,20 @@
 
 每个版本一节，标题是 `## <版本>`。这一节就是应用内更新窗口里的「更新说明」，先写中文、再写英文。用编号列表，不用 `-`：更新窗口会把无序列表画成圆点。
 
+## 0.9.0
+
+中文
+
+1. 新增俄语界面，可在语言设置里切换，日期按俄语习惯显示
+2. 使用情况页里“次”“天”等单位会跟着数字变化，各语言的单复数都读得通顺
+3. 外观主题的“跟随系统”文字与语言选择分开，各语言的翻译互不影响
+
+English
+
+1. Russian is now available as an interface language in the language settings, with dates shown in Russian order
+2. Units on the usage page such as calls and days now match the number shown, so plurals read correctly in every language
+3. The theme setting's follow-system option now has its own wording, separate from the language picker
+
 ## 0.8.0
 
 中文
