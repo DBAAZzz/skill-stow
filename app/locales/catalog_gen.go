@@ -968,18 +968,22 @@ func (msgs Messages) UsageCallsInWeeks(usageWeeks int) string {
 	return Catalog.Format(msgs.locale, "usageCallsInWeeks", map[string]any{"usageWeeks": usageWeeks})
 }
 
-// UsageCallsUnit says "次"
+// UsageCallsUnit says "{n, plural, other {次}}"
 // in the language the app shows.
 //
-// usage_page.go:135
-func UsageCallsUnit() string { return In(i18n.Locale()).UsageCallsUnit() }
+// 使用情况页数字后面的单位「次」。n
+// 传旁边显示的那串数字（日均是 "1.6"
+// 这样带一位小数的），复数按显示的数来选
+func UsageCallsUnit(n any) string { return In(i18n.Locale()).UsageCallsUnit(n) }
 
-// UsageCallsUnit says "次"
+// UsageCallsUnit says "{n, plural, other {次}}"
 // in the language of msgs.
 //
-// usage_page.go:135
-func (msgs Messages) UsageCallsUnit() string {
-	return Catalog.Format(msgs.locale, "usageCallsUnit", nil)
+// 使用情况页数字后面的单位「次」。n
+// 传旁边显示的那串数字（日均是 "1.6"
+// 这样带一位小数的），复数按显示的数来选
+func (msgs Messages) UsageCallsUnit(n any) string {
+	return Catalog.Format(msgs.locale, "usageCallsUnit", map[string]any{"n": n})
 }
 
 // UsageProjectSkillsUsed says "项目里的 Skill 另有 {n} 个用过，不计入库内。"
@@ -1052,18 +1056,18 @@ func (msgs Messages) UsageActiveDays() string {
 	return Catalog.Format(msgs.locale, "usageActiveDays", nil)
 }
 
-// UsageDaysUnit says "天"
+// UsageDaysUnit says "{n, plural, other {天}}"
 // in the language the app shows.
 //
-// usage_page.go:339
-func UsageDaysUnit() string { return In(i18n.Locale()).UsageDaysUnit() }
+// 使用情况页「有调用的天数」数字后面的单位「天」
+func UsageDaysUnit(n int) string { return In(i18n.Locale()).UsageDaysUnit(n) }
 
-// UsageDaysUnit says "天"
+// UsageDaysUnit says "{n, plural, other {天}}"
 // in the language of msgs.
 //
-// usage_page.go:339
-func (msgs Messages) UsageDaysUnit() string {
-	return Catalog.Format(msgs.locale, "usageDaysUnit", nil)
+// 使用情况页「有调用的天数」数字后面的单位「天」
+func (msgs Messages) UsageDaysUnit(n int) string {
+	return Catalog.Format(msgs.locale, "usageDaysUnit", map[string]any{"n": n})
 }
 
 // UsageBusiestDay says "最多的一天"
@@ -10036,6 +10040,20 @@ func SettingsThemeDark() string { return In(i18n.Locale()).SettingsThemeDark() }
 // 设置的界面外观与语言选择区显示的文案。
 func (msgs Messages) SettingsThemeDark() string {
 	return Catalog.Format(msgs.locale, "settingsThemeDark", nil)
+}
+
+// SettingsThemeSystem says "跟随系统"
+// in the language the app shows.
+//
+// 设置的外观主题：跟着系统的浅色/深色。和语言选择器的「跟随系统」分开，有的语言两处说法不同
+func SettingsThemeSystem() string { return In(i18n.Locale()).SettingsThemeSystem() }
+
+// SettingsThemeSystem says "跟随系统"
+// in the language of msgs.
+//
+// 设置的外观主题：跟着系统的浅色/深色。和语言选择器的「跟随系统」分开，有的语言两处说法不同
+func (msgs Messages) SettingsThemeSystem() string {
+	return Catalog.Format(msgs.locale, "settingsThemeSystem", nil)
 }
 
 // SettingsInstalledAgents says "本机装了 {count} 个 Agent"
