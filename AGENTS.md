@@ -47,9 +47,9 @@ README 的截图在 `docs/screenshots/zh/`、`docs/screenshots/en/`，每个功�
 
 ## 界面文案（i18n）
 
-- 界面上的字同时写进 `app/locales/` 下的每种语言：`zh-Hans.json`（源语言）、`en.json`、`ja.json`，在 `app/` 下执行 `go tool mygo generate`，代码里调用生成的函数，比如 `locales.ActionDetectAgain()`。
+- 界面上的字同时写进 `app/locales/` 下的每种语言：`zh-Hans.json`（源语言）、`en.json`、`ja.json`、`ru.json`，在 `app/` 下执行 `go tool mygo generate`，代码里调用生成的函数，比如 `locales.ActionDetectAgain()`。
 - Go 代码里不写中文字面量，不拼句子，也不拿界面文字做比较。示例数据 `internal/library/sample.go` 不受这条限制。
-- 批量搬运旧文案用 `app/tools/i18nextract`（先 `scan` 出计划，改完再 `apply`），用法见 [它的 README](app/tools/i18nextract/README.md)。它只写中文和英文，`ja.json` 要手动补；缺了的条目会退回中文显示。
+- 批量搬运旧文案用 `app/tools/i18nextract`（先 `scan` 出计划，改完再 `apply`），用法见 [它的 README](app/tools/i18nextract/README.md)。它只写中文和英文，`ja.json`、`ru.json` 要手动补；缺了的条目会退回中文显示。
 - 新增语言：在 `app/locales/` 加 `<tag>.json`，在 `app/` 下执行 `go tool mygo generate`（这样才会带上 MyGo 自带控件的这种语言），再把它加进 `app/locale.go` 的 `languageOptions` 和 `appLanguages`。
 
 由 `TestUIStringsLiveInTheCatalogs`、`TestEveryMessageIsTranslatedIntoEveryLanguage` 检查。
