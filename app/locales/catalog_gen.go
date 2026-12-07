@@ -6554,32 +6554,20 @@ func (msgs Messages) CollectCopiesIndependent() string {
 	return Catalog.Format(msgs.locale, "collectCopiesIndependent", nil)
 }
 
-// CollectAdditionalReaders says "Skill 库会被直接读到，收进后这些 Agent 也会读到它："
+// CollectAdditionalReaders says "这些 Agent 也会读到它，之后可在详情栏停用："
 // in the language the app shows.
 //
-// 收进项目技能的确认对话框中，解释复制与保留链接的选择显示的文案。
+// 收进类确认框：收进后哪些 Agent
+// 也会读到它，以及之后可以在详情栏停用
 func CollectAdditionalReaders() string { return In(i18n.Locale()).CollectAdditionalReaders() }
 
-// CollectAdditionalReaders says "Skill 库会被直接读到，收进后这些 Agent 也会读到它："
+// CollectAdditionalReaders says "这些 Agent 也会读到它，之后可在详情栏停用："
 // in the language of msgs.
 //
-// 收进项目技能的确认对话框中，解释复制与保留链接的选择显示的文案。
+// 收进类确认框：收进后哪些 Agent
+// 也会读到它，以及之后可以在详情栏停用
 func (msgs Messages) CollectAdditionalReaders() string {
 	return Catalog.Format(msgs.locale, "collectAdditionalReaders", nil)
-}
-
-// CollectDisableAfterward says "需要的话，收进后在详情栏里停用。"
-// in the language the app shows.
-//
-// 收进项目技能的确认对话框中，解释复制与保留链接的选择显示的文案。
-func CollectDisableAfterward() string { return In(i18n.Locale()).CollectDisableAfterward() }
-
-// CollectDisableAfterward says "需要的话，收进后在详情栏里停用。"
-// in the language of msgs.
-//
-// 收进项目技能的确认对话框中，解释复制与保留链接的选择显示的文案。
-func (msgs Messages) CollectDisableAfterward() string {
-	return Catalog.Format(msgs.locale, "collectDisableAfterward", nil)
 }
 
 // ActionCancel says "取消"
@@ -18782,22 +18770,36 @@ func (msgs Messages) CollectionBuiltinToggleEach(agent string) string {
 	return Catalog.Format(msgs.locale, "collectionBuiltinToggleEach", map[string]any{"agent": agent})
 }
 
-// InspectorAdoptHint says "这份放在 {agent} 的目录里，别的 Agent 都链接到这里。收进 Skill 库，统一在 {dir} 维护。"
+// InspectorAdoptHint says "只有一份，在 {agent} 的目录里"
 // in the language the app shows.
 //
 // 详情栏：技能只有一份、放在某个 Agent 的目录里、别的
-// Agent 链接过来时的提示
-func InspectorAdoptHint(agent string, dir string) string {
-	return In(i18n.Locale()).InspectorAdoptHint(agent, dir)
-}
+// Agent 链接过来时提示的主句
+func InspectorAdoptHint(agent string) string { return In(i18n.Locale()).InspectorAdoptHint(agent) }
 
-// InspectorAdoptHint says "这份放在 {agent} 的目录里，别的 Agent 都链接到这里。收进 Skill 库，统一在 {dir} 维护。"
+// InspectorAdoptHint says "只有一份，在 {agent} 的目录里"
 // in the language of msgs.
 //
 // 详情栏：技能只有一份、放在某个 Agent 的目录里、别的
-// Agent 链接过来时的提示
-func (msgs Messages) InspectorAdoptHint(agent string, dir string) string {
-	return Catalog.Format(msgs.locale, "inspectorAdoptHint", map[string]any{"agent": agent, "dir": dir})
+// Agent 链接过来时提示的主句
+func (msgs Messages) InspectorAdoptHint(agent string) string {
+	return Catalog.Format(msgs.locale, "inspectorAdoptHint", map[string]any{"agent": agent})
+}
+
+// InspectorAdoptOutcome says "收进后统一在 {dir} 维护"
+// in the language the app shows.
+//
+// 详情栏：收进 Skill
+// 库提示里主句下面一行，说收进后在哪里维护
+func InspectorAdoptOutcome(dir string) string { return In(i18n.Locale()).InspectorAdoptOutcome(dir) }
+
+// InspectorAdoptOutcome says "收进后统一在 {dir} 维护"
+// in the language of msgs.
+//
+// 详情栏：收进 Skill
+// 库提示里主句下面一行，说收进后在哪里维护
+func (msgs Messages) InspectorAdoptOutcome(dir string) string {
+	return Catalog.Format(msgs.locale, "inspectorAdoptOutcome", map[string]any{"dir": dir})
 }
 
 // ActionAdoptIntoLibrary says "收进 Skill 库"
@@ -18828,13 +18830,13 @@ func (msgs Messages) AdoptTitle(name string) string {
 	return Catalog.Format(msgs.locale, "adoptTitle", map[string]any{"name": name})
 }
 
-// AdoptMoveDescription says "移到 {path}，原来那份放进废纸篓，之后只在这一处修改。"
+// AdoptMoveDescription says "移到 {path}，原文件进废纸篓。"
 // in the language the app shows.
 //
 // 收进 Skill 库确认框：移到哪、原来那份怎么办
 func AdoptMoveDescription(path string) string { return In(i18n.Locale()).AdoptMoveDescription(path) }
 
-// AdoptMoveDescription says "移到 {path}，原来那份放进废纸篓，之后只在这一处修改。"
+// AdoptMoveDescription says "移到 {path}，原文件进废纸篓。"
 // in the language of msgs.
 //
 // 收进 Skill 库确认框：移到哪、原来那份怎么办
@@ -18842,34 +18844,68 @@ func (msgs Messages) AdoptMoveDescription(path string) string {
 	return Catalog.Format(msgs.locale, "adoptMoveDescription", map[string]any{"path": path})
 }
 
-// AdoptLinked says "{agents} 不读 Skill 库，改成链接到那里。"
+// AdoptLinkedLabel says "改成链接到 Skill 库"
 // in the language the app shows.
 //
-// 收进 Skill 库确认框：这些 Agent 不读技能库，改成链接
-func AdoptLinked(agents string) string { return In(i18n.Locale()).AdoptLinked(agents) }
+// 收进 Skill 库确认框的变化表：这些 Agent
+// 不读技能库，那一项改成链接
+func AdoptLinkedLabel() string { return In(i18n.Locale()).AdoptLinkedLabel() }
 
-// AdoptLinked says "{agents} 不读 Skill 库，改成链接到那里。"
+// AdoptLinkedLabel says "改成链接到 Skill 库"
 // in the language of msgs.
 //
-// 收进 Skill 库确认框：这些 Agent 不读技能库，改成链接
-func (msgs Messages) AdoptLinked(agents string) string {
-	return Catalog.Format(msgs.locale, "adoptLinked", map[string]any{"agents": agents})
+// 收进 Skill 库确认框的变化表：这些 Agent
+// 不读技能库，那一项改成链接
+func (msgs Messages) AdoptLinkedLabel() string {
+	return Catalog.Format(msgs.locale, "adoptLinkedLabel", nil)
 }
 
-// AdoptDropped says "{agents} 直接读 Skill 库，自己目录里的那一项会删掉。"
+// AdoptDroppedLabel says "删掉自己目录里那一项"
 // in the language the app shows.
 //
-// 收进 Skill 库确认框：这些 Agent
+// 收进 Skill 库确认框的变化表：这些 Agent
 // 直接读技能库，自己目录里那一项删掉
-func AdoptDropped(agents string) string { return In(i18n.Locale()).AdoptDropped(agents) }
+func AdoptDroppedLabel() string { return In(i18n.Locale()).AdoptDroppedLabel() }
 
-// AdoptDropped says "{agents} 直接读 Skill 库，自己目录里的那一项会删掉。"
+// AdoptDroppedLabel says "删掉自己目录里那一项"
 // in the language of msgs.
 //
-// 收进 Skill 库确认框：这些 Agent
+// 收进 Skill 库确认框的变化表：这些 Agent
 // 直接读技能库，自己目录里那一项删掉
-func (msgs Messages) AdoptDropped(agents string) string {
-	return Catalog.Format(msgs.locale, "adoptDropped", map[string]any{"agents": agents})
+func (msgs Messages) AdoptDroppedLabel() string {
+	return Catalog.Format(msgs.locale, "adoptDroppedLabel", nil)
+}
+
+// AdoptReadersLabel says "也会读到它"
+// in the language the app shows.
+//
+// 收进 Skill 库确认框的变化表：这些 Agent
+// 直接读技能库，收进后会多读到它
+func AdoptReadersLabel() string { return In(i18n.Locale()).AdoptReadersLabel() }
+
+// AdoptReadersLabel says "也会读到它"
+// in the language of msgs.
+//
+// 收进 Skill 库确认框的变化表：这些 Agent
+// 直接读技能库，收进后会多读到它
+func (msgs Messages) AdoptReadersLabel() string {
+	return Catalog.Format(msgs.locale, "adoptReadersLabel", nil)
+}
+
+// AdoptReadersHint says "不想让它被读到，收进后在详情栏里停用。"
+// in the language the app shows.
+//
+// 收进 Skill 库确认框的变化表下面一句：多读到的 Agent
+// 之后可以停用
+func AdoptReadersHint() string { return In(i18n.Locale()).AdoptReadersHint() }
+
+// AdoptReadersHint says "不想让它被读到，收进后在详情栏里停用。"
+// in the language of msgs.
+//
+// 收进 Skill 库确认框的变化表下面一句：多读到的 Agent
+// 之后可以停用
+func (msgs Messages) AdoptReadersHint() string {
+	return Catalog.Format(msgs.locale, "adoptReadersHint", nil)
 }
 
 // AdoptCompleted says "已收进 Skill 库"

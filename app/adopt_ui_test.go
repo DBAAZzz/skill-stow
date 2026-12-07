@@ -39,8 +39,8 @@ func TestInspectorOffersToMoveAScatteredSkillIntoTheLibrary(t *testing.T) {
 	a.selected = a.lib.Get("team")
 	tt.Frame()
 	tt.Advance(paneDuration)
-	hint := locales.InspectorAdoptHint("Claude Code", "~/.agents/skills")
-	if !tt.HasText(hint) {
+	hint := locales.InspectorAdoptHint("Claude Code")
+	if !tt.HasText(hint) || !tt.HasText(locales.InspectorAdoptOutcome("~/.agents/skills")) {
 		t.Fatalf("详情栏应提示收进 Skill 库：%q", tt.Texts())
 	}
 	shot(t, tt, "a1-adopt-hint")
@@ -49,14 +49,16 @@ func TestInspectorOffersToMoveAScatteredSkillIntoTheLibrary(t *testing.T) {
 	must(t, tt.Click(locales.ActionAdoptIntoLibrary()))
 	tt.Advance(300 * time.Millisecond)
 
-	// Then 先确认：写清移到哪、谁改成链接、谁的链接删掉
+	// Then 先确认：写清移到哪，各 Agent 那边怎么变
 	if !a.adoptOpen || !tt.HasText(locales.AdoptTitle("team")) {
 		t.Fatalf("应弹出确认框：%q", tt.Texts())
 	}
 	for _, want := range []string{
 		locales.AdoptMoveDescription("~/.agents/skills/team"),
-		locales.AdoptLinked(library.JoinAnd([]string{"Claude Code", "CodeBuddy"})),
-		locales.AdoptDropped(library.JoinAnd([]string{"Codex", "Gemini CLI"})),
+		locales.AdoptLinkedLabel(),
+		locales.AdoptDroppedLabel(),
+		library.AgentName("claude-code"),
+		library.AgentName("codex"),
 	} {
 		if !tt.HasText(want) {
 			t.Errorf("确认框缺少 %q：%q", want, tt.Texts())

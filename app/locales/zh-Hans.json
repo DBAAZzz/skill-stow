@@ -3073,14 +3073,9 @@
     "description": "收进项目技能的确认对话框中，解释复制与保留链接的选择显示的文案。",
     "placeholders": {}
   },
-  "collectAdditionalReaders": "Skill 库会被直接读到，收进后这些 Agent 也会读到它：",
+  "collectAdditionalReaders": "这些 Agent 也会读到它，之后可在详情栏停用：",
   "@collectAdditionalReaders": {
-    "description": "收进项目技能的确认对话框中，解释复制与保留链接的选择显示的文案。",
-    "placeholders": {}
-  },
-  "collectDisableAfterward": "需要的话，收进后在详情栏里停用。",
-  "@collectDisableAfterward": {
-    "description": "收进项目技能的确认对话框中，解释复制与保留链接的选择显示的文案。",
+    "description": "收进类确认框：收进后哪些 Agent 也会读到它，以及之后可以在详情栏停用",
     "placeholders": {}
   },
   "actionCancel": "取消",
@@ -8046,13 +8041,19 @@
       }
     }
   },
-  "inspectorAdoptHint": "这份放在 {agent} 的目录里，别的 Agent 都链接到这里。收进 Skill 库，统一在 {dir} 维护。",
+  "inspectorAdoptHint": "只有一份，在 {agent} 的目录里",
   "@inspectorAdoptHint": {
-    "description": "详情栏：技能只有一份、放在某个 Agent 的目录里、别的 Agent 链接过来时的提示",
+    "description": "详情栏：技能只有一份、放在某个 Agent 的目录里、别的 Agent 链接过来时提示的主句",
     "placeholders": {
       "agent": {
         "type": "String"
-      },
+      }
+    }
+  },
+  "inspectorAdoptOutcome": "收进后统一在 {dir} 维护",
+  "@inspectorAdoptOutcome": {
+    "description": "详情栏：收进 Skill 库提示里主句下面一行，说收进后在哪里维护",
+    "placeholders": {
       "dir": {
         "type": "String"
       }
@@ -8072,7 +8073,7 @@
       }
     }
   },
-  "adoptMoveDescription": "移到 {path}，原来那份放进废纸篓，之后只在这一处修改。",
+  "adoptMoveDescription": "移到 {path}，原文件进废纸篓。",
   "@adoptMoveDescription": {
     "description": "收进 Skill 库确认框：移到哪、原来那份怎么办",
     "placeholders": {
@@ -8081,23 +8082,25 @@
       }
     }
   },
-  "adoptLinked": "{agents} 不读 Skill 库，改成链接到那里。",
-  "@adoptLinked": {
-    "description": "收进 Skill 库确认框：这些 Agent 不读技能库，改成链接",
-    "placeholders": {
-      "agents": {
-        "type": "String"
-      }
-    }
+  "adoptLinkedLabel": "改成链接到 Skill 库",
+  "@adoptLinkedLabel": {
+    "description": "收进 Skill 库确认框的变化表：这些 Agent 不读技能库，那一项改成链接",
+    "placeholders": {}
   },
-  "adoptDropped": "{agents} 直接读 Skill 库，自己目录里的那一项会删掉。",
-  "@adoptDropped": {
-    "description": "收进 Skill 库确认框：这些 Agent 直接读技能库，自己目录里那一项删掉",
-    "placeholders": {
-      "agents": {
-        "type": "String"
-      }
-    }
+  "adoptDroppedLabel": "删掉自己目录里那一项",
+  "@adoptDroppedLabel": {
+    "description": "收进 Skill 库确认框的变化表：这些 Agent 直接读技能库，自己目录里那一项删掉",
+    "placeholders": {}
+  },
+  "adoptReadersLabel": "也会读到它",
+  "@adoptReadersLabel": {
+    "description": "收进 Skill 库确认框的变化表：这些 Agent 直接读技能库，收进后会多读到它",
+    "placeholders": {}
+  },
+  "adoptReadersHint": "不想让它被读到，收进后在详情栏里停用。",
+  "@adoptReadersHint": {
+    "description": "收进 Skill 库确认框的变化表下面一句：多读到的 Agent 之后可以停用",
+    "placeholders": {}
   },
   "adoptCompleted": "已收进 Skill 库",
   "@adoptCompleted": {
