@@ -189,6 +189,7 @@ func (a *app) isWatchApplyDeferred() bool {
 		a.plug.running ||
 		a.confirmOpen ||
 		a.collectOpen ||
+		a.adoptOpen ||
 		a.linkedOpen ||
 		a.cmp != nil ||
 		a.anyMenuOpen() ||

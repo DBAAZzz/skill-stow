@@ -99,10 +99,12 @@ type app struct {
 	plug          pluginState
 	enableConfirm *enableConfirmation
 	collect       *library.Skill          // 待确认收进技能库的项目技能
+	adopt         *library.Skill          // 待确认收进技能库的、放在 Agent 目录里的我的技能
 	filters       map[string]*skillFilter // 浏览页工具栏按作用域保存的筛选条件
 	menus         map[string]*menuEntry
 	menuBuildWin  menuWin
 	collectOpen   bool
+	adoptOpen     bool
 	confirmOpen   bool
 	md            markdown.Options
 
@@ -306,6 +308,9 @@ func (a *app) view(c *ui.Context) {
 	}
 	if a.collectOpen {
 		a.collectDialog(c)
+	}
+	if a.adoptOpen {
+		a.adoptDialog(c)
 	}
 	if a.linkedOpen {
 		a.linkedDialog(c)

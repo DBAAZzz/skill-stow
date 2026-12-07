@@ -18781,3 +18781,107 @@ func CollectionBuiltinToggleEach(agent string) string {
 func (msgs Messages) CollectionBuiltinToggleEach(agent string) string {
 	return Catalog.Format(msgs.locale, "collectionBuiltinToggleEach", map[string]any{"agent": agent})
 }
+
+// InspectorAdoptHint says "这份放在 {agent} 的目录里，别的 Agent 都链接到这里。收进 Skill 库，统一在 {dir} 维护。"
+// in the language the app shows.
+//
+// 详情栏：技能只有一份、放在某个 Agent 的目录里、别的
+// Agent 链接过来时的提示
+func InspectorAdoptHint(agent string, dir string) string {
+	return In(i18n.Locale()).InspectorAdoptHint(agent, dir)
+}
+
+// InspectorAdoptHint says "这份放在 {agent} 的目录里，别的 Agent 都链接到这里。收进 Skill 库，统一在 {dir} 维护。"
+// in the language of msgs.
+//
+// 详情栏：技能只有一份、放在某个 Agent 的目录里、别的
+// Agent 链接过来时的提示
+func (msgs Messages) InspectorAdoptHint(agent string, dir string) string {
+	return Catalog.Format(msgs.locale, "inspectorAdoptHint", map[string]any{"agent": agent, "dir": dir})
+}
+
+// ActionAdoptIntoLibrary says "收进 Skill 库"
+// in the language the app shows.
+//
+// 把放在 Agent 目录里的技能收进技能库的按钮
+func ActionAdoptIntoLibrary() string { return In(i18n.Locale()).ActionAdoptIntoLibrary() }
+
+// ActionAdoptIntoLibrary says "收进 Skill 库"
+// in the language of msgs.
+//
+// 把放在 Agent 目录里的技能收进技能库的按钮
+func (msgs Messages) ActionAdoptIntoLibrary() string {
+	return Catalog.Format(msgs.locale, "actionAdoptIntoLibrary", nil)
+}
+
+// AdoptTitle says "把 {name} 收进 Skill 库？"
+// in the language the app shows.
+//
+// 收进 Skill 库确认框的标题
+func AdoptTitle(name string) string { return In(i18n.Locale()).AdoptTitle(name) }
+
+// AdoptTitle says "把 {name} 收进 Skill 库？"
+// in the language of msgs.
+//
+// 收进 Skill 库确认框的标题
+func (msgs Messages) AdoptTitle(name string) string {
+	return Catalog.Format(msgs.locale, "adoptTitle", map[string]any{"name": name})
+}
+
+// AdoptMoveDescription says "移到 {path}，原来那份放进废纸篓，之后只在这一处修改。"
+// in the language the app shows.
+//
+// 收进 Skill 库确认框：移到哪、原来那份怎么办
+func AdoptMoveDescription(path string) string { return In(i18n.Locale()).AdoptMoveDescription(path) }
+
+// AdoptMoveDescription says "移到 {path}，原来那份放进废纸篓，之后只在这一处修改。"
+// in the language of msgs.
+//
+// 收进 Skill 库确认框：移到哪、原来那份怎么办
+func (msgs Messages) AdoptMoveDescription(path string) string {
+	return Catalog.Format(msgs.locale, "adoptMoveDescription", map[string]any{"path": path})
+}
+
+// AdoptLinked says "{agents} 不读 Skill 库，改成链接到那里。"
+// in the language the app shows.
+//
+// 收进 Skill 库确认框：这些 Agent 不读技能库，改成链接
+func AdoptLinked(agents string) string { return In(i18n.Locale()).AdoptLinked(agents) }
+
+// AdoptLinked says "{agents} 不读 Skill 库，改成链接到那里。"
+// in the language of msgs.
+//
+// 收进 Skill 库确认框：这些 Agent 不读技能库，改成链接
+func (msgs Messages) AdoptLinked(agents string) string {
+	return Catalog.Format(msgs.locale, "adoptLinked", map[string]any{"agents": agents})
+}
+
+// AdoptDropped says "{agents} 直接读 Skill 库，自己目录里的那一项会删掉。"
+// in the language the app shows.
+//
+// 收进 Skill 库确认框：这些 Agent
+// 直接读技能库，自己目录里那一项删掉
+func AdoptDropped(agents string) string { return In(i18n.Locale()).AdoptDropped(agents) }
+
+// AdoptDropped says "{agents} 直接读 Skill 库，自己目录里的那一项会删掉。"
+// in the language of msgs.
+//
+// 收进 Skill 库确认框：这些 Agent
+// 直接读技能库，自己目录里那一项删掉
+func (msgs Messages) AdoptDropped(agents string) string {
+	return Catalog.Format(msgs.locale, "adoptDropped", map[string]any{"agents": agents})
+}
+
+// AdoptCompleted says "已收进 Skill 库"
+// in the language the app shows.
+//
+// 收进 Skill 库成功后详情栏顶部绿色提示的标题
+func AdoptCompleted() string { return In(i18n.Locale()).AdoptCompleted() }
+
+// AdoptCompleted says "已收进 Skill 库"
+// in the language of msgs.
+//
+// 收进 Skill 库成功后详情栏顶部绿色提示的标题
+func (msgs Messages) AdoptCompleted() string {
+	return Catalog.Format(msgs.locale, "adoptCompleted", nil)
+}
