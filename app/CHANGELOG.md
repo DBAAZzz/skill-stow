@@ -2,6 +2,16 @@
 
 每个版本一节，标题是 `## <版本>`。这一节就是应用内更新窗口里的「更新说明」，先写中文、再写英文。用编号列表，不用 `-`：更新窗口会把无序列表画成圆点。
 
+## 0.10.0
+
+中文
+
+1. 只放在一个 Agent 文件夹里的 Skill，现在可以点“收进 Skill 库”统一维护
+
+English
+
+1. A skill kept in just one Agent's folder can now be moved into the Skill Library with Move to Library and maintained in one place
+
 ## 0.9.0
 
 中文
