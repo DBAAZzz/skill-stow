@@ -1300,5 +1300,12 @@
   "pluginUninstallNoCodex": "codex コマンドが見つかりません。先に Codex CLI をインストールするか、Codex のプラグイン管理からアンインストールしてください。",
   "inspectorBuiltinDisableOnly": "組み込みスキルは削除できず、{agent} の起動時に毎回復元されます。無効化は {agent} の設定に保存され、いつでも再度有効にできます。",
   "pluginUninstallFailedNoReason": "コマンドはアンインストール失敗を報告しましたが、理由が示されませんでした。",
-  "collectionBuiltinToggleEach": "組み込みスキルは削除できず、{agent} の起動時に毎回復元されます。含まれるスキルを無効にするには、各スキルの詳細画面から個別に無効にしてください。"
+  "collectionBuiltinToggleEach": "組み込みスキルは削除できず、{agent} の起動時に毎回復元されます。含まれるスキルを無効にするには、各スキルの詳細画面から個別に無効にしてください。",
+  "inspectorAdoptHint": "このスキルは {agent} のフォルダにあり、他のエージェントはここへのリンクで読み込んでいます。ライブラリに移すと {dir} でまとめて管理できます。",
+  "actionAdoptIntoLibrary": "ライブラリに移す",
+  "adoptTitle": "{name} をライブラリに移しますか？",
+  "adoptMoveDescription": "{path} に移し、元のフォルダはゴミ箱に入れます。以後はここだけを編集します。",
+  "adoptLinked": "{agents} はライブラリを読み込まないため、そこへのリンクに置き換えます。",
+  "adoptDropped": "{agents} はライブラリを直接読み込むため、自身のフォルダ内の項目は削除します。",
+  "adoptCompleted": "ライブラリに移しました"
 }

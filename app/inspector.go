@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"slices"
 	"strings"
 
@@ -56,7 +57,7 @@ func defectsCallout(c *ui.Context, s *library.Skill) {
 func (a *app) mineSkillPane(c *ui.Context, s *library.Skill) {
 	a.paneHeader(c, s, nil, func(fm *frostedMenu) { a.paneMenu(fm, s) })
 	if a.notice != nil && a.notice.skill == s.ID {
-		doneBox(c, locales.MergeCompleted(), a.notice.result)
+		doneBox(c, cmp.Or(a.notice.title, locales.MergeCompleted()), a.notice.result)
 		a.notice.started = true
 	}
 	if s.MissingDescription() {
@@ -115,6 +116,7 @@ func (a *app) mineSkillPane(c *ui.Context, s *library.Skill) {
 	if redundant := s.Redundant(); len(redundant) > 0 {
 		a.redundantNote(c, s, redundant)
 	}
+	a.adoptNote(c, s)
 	if a.err != "" && a.errAgent == "" {
 		errorLine(c, a.err)
 	}
@@ -319,17 +321,24 @@ func (a *app) redundantNote(c *ui.Context, s *library.Skill, agents []string) {
 	if len(names) > 1 {
 		text = locales.InspectorDupLinkMany(library.JoinAnd(names))
 	}
-	// 操作单独一列在右边，竖直居中，和提示区的「重试」一样
+	if actionNote(c, text, locales.ActionCleanUp()).Tooltip(locales.InspectorRemoveExtraLinksHint()).Clicked() {
+		a.err = ""
+		defer a.changed()
+		if err := a.lib.Tidy(s); err != nil {
+			a.err = err.Error()
+		}
+	}
+}
+
+// actionNote 是灰色提示框，操作单独一列在右边，竖直居中，和提示区的「重试」
+// 一样。返回那个操作。
+func actionNote(c *ui.Context, text, action string) ui.Element {
+	var btn ui.Element
 	ui.Row(c).Margin(10, 0, 0, 0).Padding(9, 12).Gap(10).Radius(9).Background(colBgFill).AlignItems(ui.Start).Children(func() {
 		ui.Text(c, text).FontSize(12).LineHeight(1.5).TextColor(colTextSecondary).Grow(1).MinWidth(0)
-		if tipAction(c, locales.ActionCleanUp()).Tooltip(locales.InspectorRemoveExtraLinksHint()).Clicked() {
-			a.err = ""
-			defer a.changed()
-			if err := a.lib.Tidy(s); err != nil {
-				a.err = err.Error()
-			}
-		}
+		btn = tipAction(c, action)
 	})
+	return btn
 }
 
 // labelNote 是带灰色说明的分组标题。

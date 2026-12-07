@@ -8045,5 +8045,63 @@
         "type": "String"
       }
     }
+  },
+  "inspectorAdoptHint": "这份放在 {agent} 的目录里，别的 Agent 都链接到这里。收进 Skill 库，统一在 {dir} 维护。",
+  "@inspectorAdoptHint": {
+    "description": "详情栏：技能只有一份、放在某个 Agent 的目录里、别的 Agent 链接过来时的提示",
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      },
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "actionAdoptIntoLibrary": "收进 Skill 库",
+  "@actionAdoptIntoLibrary": {
+    "description": "把放在 Agent 目录里的技能收进技能库的按钮",
+    "placeholders": {}
+  },
+  "adoptTitle": "把 {name} 收进 Skill 库？",
+  "@adoptTitle": {
+    "description": "收进 Skill 库确认框的标题",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adoptMoveDescription": "移到 {path}，原来那份放进废纸篓，之后只在这一处修改。",
+  "@adoptMoveDescription": {
+    "description": "收进 Skill 库确认框：移到哪、原来那份怎么办",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "adoptLinked": "{agents} 不读 Skill 库，改成链接到那里。",
+  "@adoptLinked": {
+    "description": "收进 Skill 库确认框：这些 Agent 不读技能库，改成链接",
+    "placeholders": {
+      "agents": {
+        "type": "String"
+      }
+    }
+  },
+  "adoptDropped": "{agents} 直接读 Skill 库，自己目录里的那一项会删掉。",
+  "@adoptDropped": {
+    "description": "收进 Skill 库确认框：这些 Agent 直接读技能库，自己目录里那一项删掉",
+    "placeholders": {
+      "agents": {
+        "type": "String"
+      }
+    }
+  },
+  "adoptCompleted": "已收进 Skill 库",
+  "@adoptCompleted": {
+    "description": "收进 Skill 库成功后详情栏顶部绿色提示的标题",
+    "placeholders": {}
   }
 }
