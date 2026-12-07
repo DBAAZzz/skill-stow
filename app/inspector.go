@@ -1,7 +1,6 @@
 package main
 
 import (
-	"cmp"
 	"slices"
 	"strings"
 
@@ -57,7 +56,7 @@ func defectsCallout(c *ui.Context, s *library.Skill) {
 func (a *app) mineSkillPane(c *ui.Context, s *library.Skill) {
 	a.paneHeader(c, s, nil, func(fm *frostedMenu) { a.paneMenu(fm, s) })
 	if a.notice != nil && a.notice.skill == s.ID {
-		doneBox(c, cmp.Or(a.notice.title, locales.MergeCompleted()), a.notice.result)
+		doneBox(c, locales.MergeCompleted(), a.notice.result)
 		a.notice.started = true
 	}
 	if s.MissingDescription() {

@@ -38,7 +38,6 @@ func (a *app) collectDialog(c *ui.Context) {
 			if gains := a.lib.CollectGains(s); len(gains) > 0 {
 				ui.Text(c, locales.CollectAdditionalReaders()).FontSize(12).TextColor(colTextSecondary)
 				agentChips(c, gains)
-				ui.Text(c, locales.CollectDisableAfterward()).FontSize(12).TextColor(colTextMuted)
 			}
 		})
 	}, func() {

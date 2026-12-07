@@ -39,8 +39,8 @@ func TestInspectorOffersToMoveAScatteredSkillIntoTheLibrary(t *testing.T) {
 	a.selected = a.lib.Get("team")
 	tt.Frame()
 	tt.Advance(paneDuration)
-	hint := locales.InspectorAdoptHint("Claude Code", "~/.agents/skills")
-	if !tt.HasText(hint) {
+	hint := locales.InspectorAdoptHint("Claude Code")
+	if !tt.HasText(hint) || !tt.HasText(locales.InspectorAdoptOutcome("~/.agents/skills")) {
 		t.Fatalf("详情栏应提示收进 Skill 库：%q", tt.Texts())
 	}
 	shot(t, tt, "a1-adopt-hint")
@@ -49,14 +49,16 @@ func TestInspectorOffersToMoveAScatteredSkillIntoTheLibrary(t *testing.T) {
 	must(t, tt.Click(locales.ActionAdoptIntoLibrary()))
 	tt.Advance(300 * time.Millisecond)
 
-	// Then 先确认：写清移到哪、谁改成链接、谁的链接删掉
+	// Then 先确认：写清移到哪，各 Agent 那边怎么变
 	if !a.adoptOpen || !tt.HasText(locales.AdoptTitle("team")) {
 		t.Fatalf("应弹出确认框：%q", tt.Texts())
 	}
 	for _, want := range []string{
 		locales.AdoptMoveDescription("~/.agents/skills/team"),
-		locales.AdoptLinked(library.JoinAnd([]string{"Claude Code", "CodeBuddy"})),
-		locales.AdoptDropped(library.JoinAnd([]string{"Codex", "Gemini CLI"})),
+		locales.AdoptLinkedLabel(),
+		locales.AdoptDroppedLabel(),
+		library.AgentName("claude-code"),
+		library.AgentName("codex"),
 	} {
 		if !tt.HasText(want) {
 			t.Errorf("确认框缺少 %q：%q", want, tt.Texts())
@@ -73,15 +75,16 @@ func TestInspectorOffersToMoveAScatteredSkillIntoTheLibrary(t *testing.T) {
 	tt.ClickAt(cancel.X+cancel.W+40, cancel.Y+cancel.H/2)
 	tt.Advance(paneDuration)
 
-	// Then 进了 Skill 库，提示消失，顶部是完成提示
+	// Then 进了 Skill 库，详情栏的提示消失，结果在提示条里
 	if fi, err := os.Lstat(filepath.Join(home, ".agents/skills/team")); err != nil || !fi.IsDir() {
 		t.Fatalf("Skill 库里应有真实目录：%v", err)
 	}
 	if s := a.lib.Get("team"); s == nil || !s.Shared {
 		t.Fatal("重新扫描后应在 Skill 库里")
 	}
-	if tt.HasText(hint) || !tt.HasText(locales.AdoptCompleted()) {
-		t.Fatalf("应换成完成提示：%q", tt.Texts())
+	text := shownText(a, fromTidy)
+	if tt.HasText(hint) || text == "" || shownKind(a, fromTidy) != toastOK || !tt.HasText(text) {
+		t.Fatalf("结果应是成功的提示条：%q", tt.Texts())
 	}
 	shot(t, tt, "a3-adopt-done")
 }
