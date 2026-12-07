@@ -8102,9 +8102,13 @@
     "description": "收进 Skill 库确认框的变化表下面一句：多读到的 Agent 之后可以停用",
     "placeholders": {}
   },
-  "adoptCompleted": "已收进 Skill 库",
-  "@adoptCompleted": {
-    "description": "收进 Skill 库成功后详情栏顶部绿色提示的标题",
-    "placeholders": {}
+  "adoptCompletedToast": "已收进 Skill 库：{result}",
+  "@adoptCompletedToast": {
+    "description": "收进 Skill 库成功后提示条的一句话，result 是做了什么",
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
   }
 }

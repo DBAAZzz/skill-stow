@@ -1309,5 +1309,5 @@
   "adoptDroppedLabel": "フォルダ内の項目を削除",
   "adoptReadersLabel": "読み込めるようになる",
   "adoptReadersHint": "読み込ませたくない場合は、詳細パネルで無効にできます。",
-  "adoptCompleted": "ライブラリに移しました"
+  "adoptCompletedToast": "ライブラリに移しました：{result}"
 }

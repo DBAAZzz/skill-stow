@@ -18908,16 +18908,16 @@ func (msgs Messages) AdoptReadersHint() string {
 	return Catalog.Format(msgs.locale, "adoptReadersHint", nil)
 }
 
-// AdoptCompleted says "已收进 Skill 库"
+// AdoptCompletedToast says "已收进 Skill 库：{result}"
 // in the language the app shows.
 //
-// 收进 Skill 库成功后详情栏顶部绿色提示的标题
-func AdoptCompleted() string { return In(i18n.Locale()).AdoptCompleted() }
+// 收进 Skill 库成功后提示条的一句话，result 是做了什么
+func AdoptCompletedToast(result string) string { return In(i18n.Locale()).AdoptCompletedToast(result) }
 
-// AdoptCompleted says "已收进 Skill 库"
+// AdoptCompletedToast says "已收进 Skill 库：{result}"
 // in the language of msgs.
 //
-// 收进 Skill 库成功后详情栏顶部绿色提示的标题
-func (msgs Messages) AdoptCompleted() string {
-	return Catalog.Format(msgs.locale, "adoptCompleted", nil)
+// 收进 Skill 库成功后提示条的一句话，result 是做了什么
+func (msgs Messages) AdoptCompletedToast(result string) string {
+	return Catalog.Format(msgs.locale, "adoptCompletedToast", map[string]any{"result": result})
 }

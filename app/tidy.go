@@ -676,7 +676,6 @@ func (a *app) clearRecords(todo ...library.StaleRecord) {
 // 动画（f1-d）。选中别的技能或离开这一页时清掉。
 type mergeNotice struct {
 	skill    string   // 技能 ID
-	title    string   // 绿色提示的标题，空为「已收成一份」
 	result   string   // 做了什么
 	unlocked []string // 原来是副本、开关拨不动的 Agent
 	started  bool     // 动画已经开始

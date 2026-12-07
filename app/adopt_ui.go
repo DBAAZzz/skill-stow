@@ -77,7 +77,7 @@ func (a *app) adoptDialog(c *ui.Context) {
 	})
 }
 
-// adoptSkill 收进 Skill 库，重新扫描，回到详情栏，顶部是绿色提示。
+// adoptSkill 收进 Skill 库，重新扫描，回到详情栏，结果用提示条说。
 func (a *app) adoptSkill(s *library.Skill) {
 	a.tidy.msg, a.tidy.err, a.err, a.errAgent = "", "", "", ""
 	defer a.changed()
@@ -101,5 +101,5 @@ func (a *app) adoptSkill(s *library.Skill) {
 		a.err = err.Error()
 		return
 	}
-	a.notice = &mergeNotice{skill: id, title: locales.AdoptCompleted(), result: r.String()}
+	a.notify(fromTidy, toastOK, locales.AdoptCompletedToast(r.String()))
 }

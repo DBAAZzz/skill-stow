@@ -1309,5 +1309,5 @@
   "adoptDroppedLabel": "Запись в папке удалена",
   "adoptReadersLabel": "Тоже смогут читать",
   "adoptReadersHint": "При необходимости отключите их в инспекторе.",
-  "adoptCompleted": "Перемещено в библиотеку"
+  "adoptCompletedToast": "Перемещено в библиотеку: {result}"
 }

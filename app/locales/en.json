@@ -1309,5 +1309,5 @@
   "adoptDroppedLabel": "Their entry removed",
   "adoptReadersLabel": "Will read it too",
   "adoptReadersHint": "Turn them off in the inspector if you'd rather they didn't.",
-  "adoptCompleted": "Moved to the Library"
+  "adoptCompletedToast": "Moved to the Library: {result}"
 }

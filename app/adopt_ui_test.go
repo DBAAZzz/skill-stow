@@ -75,15 +75,16 @@ func TestInspectorOffersToMoveAScatteredSkillIntoTheLibrary(t *testing.T) {
 	tt.ClickAt(cancel.X+cancel.W+40, cancel.Y+cancel.H/2)
 	tt.Advance(paneDuration)
 
-	// Then 进了 Skill 库，提示消失，顶部是完成提示
+	// Then 进了 Skill 库，详情栏的提示消失，结果在提示条里
 	if fi, err := os.Lstat(filepath.Join(home, ".agents/skills/team")); err != nil || !fi.IsDir() {
 		t.Fatalf("Skill 库里应有真实目录：%v", err)
 	}
 	if s := a.lib.Get("team"); s == nil || !s.Shared {
 		t.Fatal("重新扫描后应在 Skill 库里")
 	}
-	if tt.HasText(hint) || !tt.HasText(locales.AdoptCompleted()) {
-		t.Fatalf("应换成完成提示：%q", tt.Texts())
+	text := shownText(a, fromTidy)
+	if tt.HasText(hint) || text == "" || shownKind(a, fromTidy) != toastOK || !tt.HasText(text) {
+		t.Fatalf("结果应是成功的提示条：%q", tt.Texts())
 	}
 	shot(t, tt, "a3-adopt-done")
 }
