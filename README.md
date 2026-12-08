@@ -91,17 +91,7 @@ Counts how often each skill was called, based on Claude Code and Codex session l
 ## Install
 
 1. Download `skill-stow-<version>.dmg` from [Releases](https://github.com/DBAAZzz/skill-stow/releases/latest), open it and drag Skill Stow into Applications.
-2. The first time you open it, macOS says it can't verify the developer. This is expected: the app isn't signed with an Apple Developer ID yet.
-   - macOS 15 and later: open the app once and click Done. Then go to System Settings › Privacy & Security, scroll to Security, click Open Anyway next to Skill Stow and confirm with your password.
-   - macOS 12 to 14: in Applications, Control-click Skill Stow, choose Open, then click Open.
-
-   After that it opens normally. A version you download and install by hand needs to be allowed once more.
-
-   Removing the download flag in Terminal does the same:
-
-   ```sh
-   xattr -dr com.apple.quarantine "/Applications/Skill Stow.app"
-   ```
+2. Open it. Skill Stow is signed with an Apple Developer ID and notarized by Apple, so macOS opens it right away.
 
 Versions after 0.1.1 update themselves: choose Skill Stow › Check for App Updates…, or click Check for Updates… in Settings › General › App Updates. The update window shows the release notes, downloads the new version (only the changed parts when it can), checks its signature and restarts the app. Turn on Check for Updates Automatically there to have it look each time the app starts and once a day after that.
 
