@@ -10,7 +10,11 @@
     "source": "zh-Hans"
   },
   "macos": {
-    "icon": "appicon/AppIcon.icns"
+    "icon": "appicon/AppIcon.icns",
+    "signingIdentity": "Developer ID Application: chuande zhong (8YVF9V2FN9)",
+    "notarize": {
+      "keychainProfile": "skill-stow-notary"
+    }
   },
   "updates": {
     "publicKey": "c2HKnc2047NjmoM6lsyUXOKRGax13NREkxcRFbY8g+w=",

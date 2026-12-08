@@ -68,11 +68,51 @@ jobs:
 
       - run: go test ./...
 
+      # 把 Developer ID 证书和公证凭据放进本次任务专用的钥匙串，mygo build 用它签名、公证并装订票据。
+      # 凭据名要和 app/mygo.json 的 macos.notarize.keychainProfile 一致；本机构建用登录钥匙串里的同名凭据。
+      - name: Import the signing certificate and notary credentials
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          for name in MACOS_CERTIFICATE MACOS_CERTIFICATE_PASSWORD APPLE_ID APPLE_TEAM_ID APPLE_APP_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::缺少仓库 secret $name，见 AGENTS.md「发版」"
+              exit 1
+            fi
+          done
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(openssl rand -base64 24)"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" \
+            -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/certificate.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain"
+          security list-keychains -d user -s "$keychain" login.keychain
+          profile="$(jq -r .macos.notarize.keychainProfile mygo.json)"
+          xcrun notarytool store-credentials "$profile" --keychain "$keychain" \
+            --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD"
+          jq --arg k "$keychain" '.macos.notarize.keychain = $k' mygo.json > "$RUNNER_TEMP/mygo.json"
+          mv "$RUNNER_TEMP/mygo.json" mygo.json
+
       - name: Build and upload to the draft release
         env:
           GH_TOKEN: ${{ github.token }}
           MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
         run: go tool mygo build -platform darwin/universal -upload
+
+      - name: Check Gatekeeper accepts the notarized app and disk image
+        run: |
+          xcrun stapler validate "build/darwin-universal/$DMG_NAME"
+          xcrun stapler validate "build/darwin-universal/$APP_NAME.app"
+          spctl --assess --type execute --verbose=2 "build/darwin-universal/$APP_NAME.app"
+          spctl --assess --type open --context context:primary-signature --verbose=2 "build/darwin-universal/$DMG_NAME"
 
       - name: Update draft release notes and verify assets
         env:

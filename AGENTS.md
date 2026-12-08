@@ -81,10 +81,21 @@ README 的截图在 `docs/screenshots/zh/`、`docs/screenshots/en/`，每个功�
 2. 准备发版时，在发版 PR 里通读并按需修改 `app/CHANGELOG.md` 的 `中文` / `English` 更新说明，Claude 没改写成功时要手动润色（签名构建要求有这一节，内容就是应用内更新窗口里的「更新说明」；用编号列表，不用 `-`，因为更新窗口会把无序列表画成 `•`）。一旦 PR 分支有人工提交，CI 不会再覆盖它。如果希望 GitHub Release 页面比应用内更新说明更详细，在同一个 PR 里加一个可选的 `docs/releases/v<版本>.md`（只写 `## 中文` 和 `## English` 两节变更正文，不用写安装说明和 SHA-256）。确认 CI 通过后合并该 PR。
 3. 发版 PR 合并到 `main` 后，`.github/workflows/release-pr.yml` 检测到 `app/mygo.json` 的新版本尚未打标，会自动打 `v<版本>` 标签并调用 `.github/workflows/release.yml`（也可以直接手工改版本后推 `v<版本>` 标签触发）依次完成：
    - 核对标签、`version` 和发布说明格式（`app/tools/releasenotes`）并跑完测试；
-   - 执行 `go tool mygo build -platform darwin/universal -upload`（私钥在仓库 secret `MYGO_UPDATER_PRIVATE_KEY`），建草稿 Release `v<版本>`，上传 `skill-stow-<版本>.dmg`、更新包 `.tar.gz`、`update-darwin-universal.json` 和 `SHA256SUMS`，能做时再加相对前几个版本的增量包 `.delta`（增量包按条件生成：没有可比的旧包、旧包下载失败、签名不符或补丁不比全包小时会跳过，构建照样成功）；
-   - 用 `.github/release-notes.tmpl.md` 拼上固定安装/放行说明和 dmg 的 SHA-256，自动更新草稿标题为 `Skill Stow <版本>` 并写入中英文说明（有 `docs/releases/v<版本>.md` 时优先用它，否则用 `app/CHANGELOG.md`）；
+   - 把 Developer ID 证书和公证凭据导入临时钥匙串（见下面「签名与公证」）；
+   - 执行 `go tool mygo build -platform darwin/universal -upload`（私钥在仓库 secret `MYGO_UPDATER_PRIVATE_KEY`），用 Developer ID 签名，把 .app 和 dmg 先后提交 Apple 公证并装订票据（每次几分钟），再用 `stapler` / `spctl` 核对；然后建草稿 Release `v<版本>`，上传 `skill-stow-<版本>.dmg`、更新包 `.tar.gz`、`update-darwin-universal.json` 和 `SHA256SUMS`，能做时再加相对前几个版本的增量包 `.delta`（增量包按条件生成：没有可比的旧包、旧包下载失败、签名不符或补丁不比全包小时会跳过，构建照样成功）；
+   - 用 `.github/release-notes.tmpl.md` 拼上固定安装说明和 dmg 的 SHA-256，自动更新草稿标题为 `Skill Stow <版本>` 并写入中英文说明（有 `docs/releases/v<版本>.md` 时优先用它，否则用 `app/CHANGELOG.md`）；
    - 自动核对 `update-darwin-universal.json` 里引用的全包和增量包都已上传到该草稿 Release。
 4. CI 完成后，去 GitHub 草稿页面预览确认，直接点 **Publish release**（或执行 `gh release edit v<版本> --draft=false`）；发布后已安装的应用才能检查到它，发出去就撤不回，所以不让 CI 自动发布。
+
+### 签名与公证
+
+`app/mygo.json` 的 `macos.signingIdentity` 是 Developer ID 证书，`macos.notarize.keychainProfile` 是 `notarytool` 存在钥匙串里的公证凭据名（`skill-stow-notary`）。本机登录钥匙串里两样都有，`go tool mygo build` 会自动签名并公证，只想快速出包时加 `-skip-notarize`。CI 需要这些仓库 secret：
+
+- `MACOS_CERTIFICATE`：钥匙串访问里导出的「Developer ID Application」证书（含私钥）`.p12`，`base64 -i cert.p12 | gh secret set MACOS_CERTIFICATE`
+- `MACOS_CERTIFICATE_PASSWORD`：导出 `.p12` 时设的密码
+- `APPLE_ID`、`APPLE_TEAM_ID`（`8YVF9V2FN9`）、`APPLE_APP_PASSWORD`（account.apple.com 生成的 App 专用密码）
+
+证书 2028-01-06 到期，续期后要重新导出并更新 `MACOS_CERTIFICATE`。
 
 发版前想本地预览渲染后的 Release 说明，可在 `app/` 下执行 `go run ./tools/releasenotes render -version <版本> -override ../docs/releases/v<版本>.md -dmg-name skill-stow-<版本>.dmg -sha256 <预览占位>`。CI 不可用时在本机构建：在 `app/` 下执行 `MYGO_UPDATER_PRIVATE_KEY="$(cat ~/Library/Application\ Support/mygo/update-keys/mygo-update.key)" go tool mygo build -platform darwin/universal -upload`，再运行 `app/tools/releasenotes` 更新草稿说明并核对附件。
 
