@@ -2,6 +2,16 @@
 
 每个版本一节，标题是 `## <版本>`。这一节就是应用内更新窗口里的「更新说明」，先写中文、再写英文。用编号列表，不用 `-`：更新窗口会把无序列表画成圆点。
 
+## 0.10.1
+
+中文
+
+1. 应用已通过 Apple 签名和公证，下载后双击即可打开，不用再手动放行
+
+English
+
+1. Skill Stow is now signed and notarized by Apple, so a downloaded copy opens with a double-click, no manual approval needed
+
 ## 0.10.0
 
 中文
