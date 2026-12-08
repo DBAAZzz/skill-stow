@@ -12,7 +12,7 @@
     <a class="btn" href="{{.Download}}">{{template "apple-mark"}}{{t "cta.download"}}</a>
     <a class="btn btn-ghost" href="{{.Repo}}">{{t "cta.github"}}</a>
   </div>
-  <p class="meta-line enter" style="--d:1.05s"><span>Free and open source</span><span>macOS 12 or later</span><span>v{{.Version}}</span><a href="#first-launch">First launch help</a></p>
+  <p class="meta-line enter" style="--d:1.05s"><span>Free and open source</span><span>macOS 12 or later</span><span>v{{.Version}}</span><span>Notarized by Apple</span></p>
   <div class="stage wrap">
     <div class="tilt">
       <div class="window">{{heroShot "main" "Skill Stow: the skill library with the inspector open, showing which agents have a skill turned on"}}</div>
@@ -95,7 +95,7 @@
     <details class="qa"><summary>Which agents are supported?</summary><div class="a"><p>Skill Stow scans skill folders for {{len .Agents}} agents, including Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf, Cline, Kiro, Trae and Qwen Code, plus custom folders added in Settings. Skill Stow can flip a single skill's switch for {{len .Native}} agents by writing their own config: {{range $i, $a := .Native}}{{if $i}}{{if last $i (len $.Native)}} and {{else}}, {{end}}{{end}}{{$a.Name}}{{end}}. <a href="{{link "/agents/"}}#toggle">See which agents can turn off a skill themselves</a>.</p></div></details>
     <details class="qa"><summary>How is it different from <code>npx skills</code>?</summary><div class="a"><p><code>npx skills</code> installs skills from the command line. Skill Stow shows everything installed across agents and projects, groups skills installed with <code>npx skills</code> into collections, and adds per-agent switches, offline security checks, updates with a diff, and cleanup. The two work side by side.</p></div></details>
     <details class="qa"><summary>When does it change files on my Mac?</summary><div class="a"><p>Only when you act. Turning a skill off edits only the skill entries in that agent's config file. Adding, updating, deleting and Tidy Up change your skill folders, and anything removed goes to the Trash.</p></div></details>
-    <details class="qa" id="first-launch"><summary>macOS says it can't open Skill Stow. What do I do?</summary><div class="a"><p>The app isn't signed with an Apple Developer ID yet, so macOS asks once on first launch. On macOS 15 or later, open the app once, then click Open Anyway in System Settings › Privacy &amp; Security. On macOS 12 to 14, Control-click the app in Applications and choose Open. Later updates install from Skill Stow › Check for App Updates…, or you can <a href="{{.Repo}}#running-from-source">build it from source</a>.</p></div></details>
+    <details class="qa" id="first-launch"><summary>Will macOS block Skill Stow?</summary><div class="a"><p>No. The app is signed with an Apple Developer ID and notarized by Apple, so a downloaded copy opens with a double-click. Later updates install from Skill Stow › Check for App Updates…, or you can <a href="{{.Repo}}#running-from-source">build it from source</a>.</p></div></details>
     <details class="qa"><summary>Is there a Windows or Linux version?</summary><div class="a"><p>No. Skill Stow is a native macOS app for macOS 12 or later, on Apple Silicon and Intel.</p></div></details>
   </div>
 </section>

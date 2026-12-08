@@ -91,17 +91,7 @@
 ## 安装
 
 1. 从 [Releases](https://github.com/DBAAZzz/skill-stow/releases/latest) 下载 `skill-stow-<版本>.dmg`，打开后把 Skill Stow 拖进「应用程序」。
-2. 第一次打开时，macOS 会提示无法验证开发者。应用还没有用 Apple 开发者证书签名，这个提示是预期的：
-   - macOS 15 及以后：先双击打开一次，在提示里点「完成」；然后打开「系统设置 › 隐私与安全性」，滚到「安全性」，点 Skill Stow 旁边的「仍要打开」，输入密码确认。
-   - macOS 12 到 14：在「应用程序」里按住 Control 点 Skill Stow，选「打开」，再点「打开」。
-
-   放行一次之后正常双击即可。手动下载安装的新版本要再放行一次。
-
-   也可以在终端里去掉下载标记，效果相同：
-
-   ```sh
-   xattr -dr com.apple.quarantine "/Applications/Skill Stow.app"
-   ```
+2. 双击打开即可。应用用 Apple 开发者 ID 签名并通过了 Apple 公证，macOS 不会拦。
 
 0.1.1 之后的版本可以自己更新：选「Skill Stow › 检查应用更新…」，或在「设置 › 通用 › 应用更新」里点「检查更新…」。更新窗口会显示更新说明，下载新版本（能只下载变化的部分时只下载那部分），校验签名后重新启动应用。在那里打开「自动检查更新」，就会在每次启动和之后每天检查一次。
 
