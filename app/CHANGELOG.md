@@ -2,6 +2,20 @@
 
 每个版本一节，标题是 `## <版本>`。这一节就是应用内更新窗口里的「更新说明」，先写中文、再写英文。用编号列表，不用 `-`：更新窗口会把无序列表画成圆点。
 
+## 0.11.0
+
+中文
+
+1. 设置里新增隐私开关，默认每天发送一次匿名使用统计，可随时关闭
+2. 统计只含随机安装 ID、应用版本和日期，记录保留 90 天
+3. 应用已通过 Apple 公证，首次打开不再需要手动放行
+
+English
+
+1. A new Privacy switch in Settings sends anonymous usage stats once a day by default, and you can turn it off anytime.
+2. The stats include only a random install ID, the app version and the date, and are kept for 90 days.
+3. Skill Stow is now notarized by Apple, so it opens the first time without manual approval.
+
 ## 0.10.1
 
 中文
