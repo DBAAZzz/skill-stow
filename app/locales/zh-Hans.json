@@ -7390,6 +7390,9 @@
   "@settingsViewAppUpdate": {
     "description": "设置 › 通用 › 应用更新：有新版本时的按钮，打开更新窗口"
   },
+  "settingsPrivacy": "隐私",
+  "settingsAnalytics": "分享匿名使用统计",
+  "settingsAnalyticsHint": "为统计活跃安装数和留存率，每个使用日仅发送随机安装 ID、应用版本和日期。记录保留 90 天。关闭后删除本机 ID。",
   "settingsAutoCheckAppUpdates": "自动检查更新",
   "@settingsAutoCheckAppUpdates": {
     "description": "设置 › 通用 › 应用更新：后台自动检查的开关"

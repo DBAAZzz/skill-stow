@@ -307,6 +307,20 @@ func (a *app) generalTab(c *ui.Context) {
 	})
 
 	a.appUpdateGroup(c)
+	groupLabel(c, locales.SettingsPrivacy(), false)
+	setBox(c, func() {
+		setRow(c).Children(func() {
+			rowText(c, locales.SettingsAnalytics(), locales.SettingsAnalyticsHint(), false)
+			on := a.analytics.Enabled()
+			if toggle(c, &on, locales.SettingsAnalytics()).Changed() {
+				err := a.analytics.SetEnabled(on)
+				a.settingsDo(err, false)
+				if err == nil && on {
+					a.reportActivity()
+				}
+			}
+		})
+	})
 	a.supportGroup(c)
 }
 
