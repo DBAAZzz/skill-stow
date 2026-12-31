@@ -1,0 +1,23 @@
+{
+  "name": "skill-stow-analytics",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "stats.skillstow.xyz", "custom_domain": true }],
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [{ "name": "CLEANUP", "class_name": "Cleanup" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Cleanup"] }],
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "710042", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "skill-stow-analytics",
+      "database_id": "be24ef70-1ce9-4ed1-81e6-66fac2847c1b"
+    }
+  ]
+}

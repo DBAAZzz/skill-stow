@@ -4,7 +4,7 @@ English · [中文](README.zh-CN.md)
 
 **One Mac app for the skills of every AI agent you use.** See which agent reads which skill, turn skills on or off per agent, add and update them with a security check first, and clean up the copies and broken links that pile up across `~/.claude`, `~/.codex`, `~/.cursor` and the rest.
 
-Free and open source (MIT). macOS 12 or later, Apple Silicon and Intel. No account, no telemetry. [Download the latest version](https://github.com/DBAAZzz/skill-stow/releases/latest), then see [Install](#install) for the first launch. Website: [skillstow.xyz](https://skillstow.xyz).
+Free and open source (MIT). macOS 12 or later, Apple Silicon and Intel. No account required. Anonymous usage statistics are on by default and can be turned off. [Download the latest version](https://github.com/DBAAZzz/skill-stow/releases/latest), then see [Install](#install) for the first launch. Website: [skillstow.xyz](https://skillstow.xyz).
 
 ![Skill Stow: the My Skills library with the inspector open](docs/screenshots/en/main.png)
 
@@ -125,9 +125,13 @@ The app keeps its own settings, records and an event log (`logs/`, capped at abo
 
 ## Privacy and network
 
-There is no telemetry, analytics or account. Usage stats are read from session logs on your Mac and never leave it, and the security check runs offline.
+No account is required. The Usage page counts skill invocations from local session logs. Both the logs and those counts stay on your Mac. Security checks run offline.
 
-The app only goes online for these:
+**Share anonymous usage statistics** defaults to on for new installations and upgrades without a saved preference. You can turn it off anytime in Settings › General › Privacy. While enabled, the app sends a random installation ID, app version and date to `stats.skillstow.xyz` when you launch the app, bring it to the foreground or turn sharing back on, at most once per UTC day. The report excludes skill contents, file paths, session logs and hardware identifiers.
+
+The [statistics service](analytics/README.md) uses a hash of the ID to count active installations and measure retention. Reports from the same installation can be linked across days. Cloudflare processes the connection and uses the source IP for rate limiting. The statistics database stores no IP addresses. A daily cleanup keeps the last 90 UTC dates. Turning sharing off stops reporting and deletes the local ID. Previous reports expire on schedule. Turning sharing back on generates a new ID.
+
+Other network activity includes the following.
 
 - **Adding a skill from a link**: reads the skill from GitHub (`api.github.com`, `raw.githubusercontent.com`, `codeload.github.com`), from skills.sh (file snapshot and security audit), or from the website you entered.
 - **Checking for or installing skill updates**: asks GitHub for the latest commit. This only happens when you click Check for Skill Updates.

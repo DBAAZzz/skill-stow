@@ -17074,6 +17074,36 @@ func (msgs Messages) SettingsViewAppUpdate() string {
 	return Catalog.Format(msgs.locale, "settingsViewAppUpdate", nil)
 }
 
+// SettingsPrivacy says "隐私"
+// in the language the app shows.
+func SettingsPrivacy() string { return In(i18n.Locale()).SettingsPrivacy() }
+
+// SettingsPrivacy says "隐私"
+// in the language of msgs.
+func (msgs Messages) SettingsPrivacy() string {
+	return Catalog.Format(msgs.locale, "settingsPrivacy", nil)
+}
+
+// SettingsAnalytics says "分享匿名使用统计"
+// in the language the app shows.
+func SettingsAnalytics() string { return In(i18n.Locale()).SettingsAnalytics() }
+
+// SettingsAnalytics says "分享匿名使用统计"
+// in the language of msgs.
+func (msgs Messages) SettingsAnalytics() string {
+	return Catalog.Format(msgs.locale, "settingsAnalytics", nil)
+}
+
+// SettingsAnalyticsHint says "为统计活跃安装数和留存率，每个使用日仅发送随机安装 ID…"
+// in the language the app shows.
+func SettingsAnalyticsHint() string { return In(i18n.Locale()).SettingsAnalyticsHint() }
+
+// SettingsAnalyticsHint says "为统计活跃安装数和留存率，每个使用日仅发送随机安装 ID…"
+// in the language of msgs.
+func (msgs Messages) SettingsAnalyticsHint() string {
+	return Catalog.Format(msgs.locale, "settingsAnalyticsHint", nil)
+}
+
 // SettingsAutoCheckAppUpdates says "自动检查更新"
 // in the language the app shows.
 //

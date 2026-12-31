@@ -44,10 +44,11 @@ type app struct {
 	clock     func() time.Time // 提示音限频用的时钟，nil 是 time.Now（测试里拨动）
 	lastChime time.Time        // 上一次放提示音的时间（sound.go）
 
-	toasts   toastStack   // 内容区顶部的提示条（toast.go）
-	sup      supportState // 支持与诊断（support.go）
-	appUpd   appUpdater   // 应用自身的版本更新（app_update.go）
-	paneRoom float32      // 这一帧详情栏占的宽度，没开为 0：提示条在它左边居中
+	toasts    toastStack   // 内容区顶部的提示条（toast.go）
+	sup       supportState // 支持与诊断（support.go）
+	analytics *library.Analytics
+	appUpd    appUpdater // 应用自身的版本更新（app_update.go）
+	paneRoom  float32    // 这一帧详情栏占的宽度，没开为 0：提示条在它左边居中
 
 	scope       string // 侧边栏选中的范围（library.Scope）或项目（projectPrefix + 路径）
 	mode        int    // viewCards / viewBoard
@@ -178,6 +179,7 @@ func newApp(lib *library.Library) *app {
 		cardScrolls:  map[string]*cardScrollState{},
 		projectsOpen: true,
 		appUpd:       noAppUpdates{},
+		analytics:    lib.NewAnalytics(),
 	}
 	a.restoreScope()
 	a.set.scannedAt = time.Now()

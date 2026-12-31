@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"runtime"
 	"sync"
+	"time"
 
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
@@ -392,7 +393,17 @@ func (a *app) handleActivate(hasVisibleWindows bool) {
 	}
 }
 
+func (a *app) reportActivity() {
+	if !a.live || a.quitting || !a.analytics.Enabled() {
+		return
+	}
+	if send := a.analytics.DailyReport(time.Now(), appVersion()); send != nil {
+		go send()
+	}
+}
+
 func (a *app) handleDidBecomeActive() {
+	a.reportActivity()
 	a.triggerWatchIfStale(activateWatchCooldown)
 	if a.sec.svc != nil {
 		a.sec.svc.CheckMeta(false)
@@ -408,6 +419,7 @@ func (a *app) shutdown() {
 		return
 	}
 	a.quitting = true
+	a.analytics.Stop()
 	a.lib.LogAppQuit()
 	a.discardDeletion()
 	a.stopWatch()
@@ -438,6 +450,7 @@ func (a *app) startLive(forceWelcome bool) {
 	// 开场盖在主窗口上，第一帧就要在，不先闪一下主界面
 	a.wel.open = a.needsWelcome(forceWelcome)
 	a.openMainWindow()
+	a.reportActivity()
 	// 界面换语言时下一帧就重画，但窗口标题和原生菜单是给系统的，要跟着改
 	mygo.App.OnLocaleChanged(func(string) {
 		a.retitleWindows()

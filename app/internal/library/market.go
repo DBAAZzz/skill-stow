@@ -968,7 +968,7 @@ func (m *MarketClient) writeCachedList(path string, res *MarketListResult) {
 	if path == "" || res == nil {
 		return
 	}
-	_ = writeAtomicCacheJSON(path, listCacheEnvelope{
+	_ = writeAtomicJSON(path, listCacheEnvelope{
 		Items:      res.Items,
 		HasMore:    res.HasMore,
 		NextCursor: res.NextCursor,
@@ -1001,32 +1001,7 @@ func (m *MarketClient) writeExtrasEnvelope(env *extrasEnvelope) {
 	if p == "" || env == nil {
 		return
 	}
-	_ = writeAtomicCacheJSON(p, env)
-}
-
-func writeAtomicCacheJSON(file string, v any) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	dir := filepath.Dir(file)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
-	tmp, err := os.CreateTemp(dir, ".market-*")
-	if err != nil {
-		return err
-	}
-	tmpName := tmp.Name()
-	defer os.Remove(tmpName)
-	if _, err := tmp.Write(b); err != nil {
-		tmp.Close()
-		return err
-	}
-	if err := tmp.Close(); err != nil {
-		return err
-	}
-	return os.Rename(tmpName, file)
+	_ = writeAtomicJSON(p, env)
 }
 
 func (m *MarketClient) indexSkillsShItems(view MarketView, items []MarketItem) {
