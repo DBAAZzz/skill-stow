@@ -2,6 +2,20 @@
 
 每个版本一节，标题是 `## <版本>`。这一节就是应用内更新窗口里的「更新说明」，先写中文、再写英文。用编号列表，不用 `-`：更新窗口会把无序列表画成圆点。
 
+## 0.11.0
+
+中文
+
+1. 新增匿名使用统计，默认开启，可在“设置 › 通用 › 隐私”关闭
+2. 每个使用日最多发送一次随机安装 ID、应用版本和日期，记录保留 90 天
+3. 关闭统计会删除本机安装 ID，重启或升级后仍保持关闭
+
+English
+
+1. Anonymous usage statistics are on by default and can be turned off in Settings › General › Privacy
+2. Only a random installation ID, app version and date are sent at most once per active day, and records are kept for 90 days
+3. Turning off sharing deletes the local installation ID and keeps sharing off across restarts and updates
+
 ## 0.10.1
 
 中文
