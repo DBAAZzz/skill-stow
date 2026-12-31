@@ -4,7 +4,7 @@
 
 **一个 Mac 应用，管好你用的所有 AI Agent 的 Skill。** 哪个 Agent 读得到哪个 Skill 一目了然；可以按 Agent 单独开关，添加和更新前先过一遍安全检查；散落在 `~/.claude`、`~/.codex`、`~/.cursor` 等目录里的重复副本和断掉的链接，也能一次清理干净。
 
-免费开源（MIT）。支持 macOS 12 及以上，Apple Silicon 和 Intel 都能用。不用注册账号，没有遥测。[下载最新版](https://github.com/DBAAZzz/skill-stow/releases/latest)，第一次打开的步骤见[安装](#安装)。官网：[skillstow.xyz](https://skillstow.xyz/zh/)。
+免费开源（MIT）。支持 macOS 12 及以上，Apple Silicon 和 Intel 都能用。无需账号，匿名使用统计默认开启，可随时关闭。[下载最新版](https://github.com/DBAAZzz/skill-stow/releases/latest)，第一次打开的步骤见[安装](#安装)。官网：[skillstow.xyz](https://skillstow.xyz/zh/)。
 
 ![Skill Stow：「我的 Skill」与右侧详情栏](docs/screenshots/zh/main.png)
 
@@ -125,9 +125,13 @@ Agent 自己能停用 Skill 的（Pi、Cline、GitHub Copilot 等），应用中
 
 ## 隐私与联网
 
-没有遥测、统计上报，也不需要账号。使用情况是从本机的会话记录里统计的，不会传出去；安全检查在本机离线完成。
+无需账号。「使用情况」页面从本机的会话记录里统计 Skill 调用次数，记录和统计结果都留在本机。安全检查在本机离线完成。
 
-只有下面这些情况会联网：
+新安装或升级后，若没有保存过统计偏好，「分享匿名使用统计」默认开启。可随时在「设置 › 通用 › 隐私」关闭。启用期间，应用会在启动、回到前台或重新开启统计时向 `stats.skillstow.xyz` 发送随机安装 ID、应用版本和当天日期，每个 UTC 日最多尝试一次。不会发送 Skill 内容、文件路径、会话记录或硬件标识。
+
+[统计服务](analytics/README.md)用安装 ID 的哈希值按天去重，统计活跃安装数和留存率。同一 ID 的记录可以跨天关联。Cloudflare 处理网络请求并按来源 IP 限流，统计库不保存 IP。明细每日清理，保留最近 90 个 UTC 日。关闭开关会停止发送并删除本机 ID，已接收的记录按期清理。重新开启会生成新 ID。
+
+其他联网场景包括：
 
 - **从链接添加 Skill**：从 GitHub（`api.github.com`、`raw.githubusercontent.com`、`codeload.github.com`）、skills.sh（文件快照和安全审计）或你填的网站读取 Skill。
 - **检查或安装 Skill 更新**：向 GitHub 查询最新的 commit。只在你点「检查 Skill 更新」时进行。

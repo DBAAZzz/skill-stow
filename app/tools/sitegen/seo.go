@@ -150,7 +150,7 @@ func writeRobots(c config) error {
 func writeLLMs(c config, pages []rendered) error {
 	var b bytes.Buffer
 	b.WriteString("# Skill Stow\n\n")
-	b.WriteString("> Free, open-source Mac app that manages the skills (SKILL.md folders) of 32 AI coding agents, including Claude Code, Codex, Cursor and Gemini CLI: see which agent reads which skill, turn skills on or off per agent, run an offline security check before installing, update with a diff, and clean up duplicates and broken links. macOS 12+, no account, no telemetry. MIT licensed.\n\n")
+	b.WriteString("> Free, open-source Mac app that manages the skills (SKILL.md folders) of 32 AI coding agents, including Claude Code, Codex, Cursor and Gemini CLI: see which agent reads which skill, turn skills on or off per agent, run an offline security check before installing, update with a diff, and clean up duplicates and broken links. macOS 12+, no account required, usage statistics on by default with an opt-out. MIT licensed.\n\n")
 	fmt.Fprintf(&b, "- Download: %s\n- Source code: %s\n- 中文版: %s/zh/\n", downloadURL, repoURL, c.Base)
 	section := func(title string, keep func(rendered) bool) {
 		fmt.Fprintf(&b, "\n## %s\n\n", title)
